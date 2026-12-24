@@ -30,6 +30,7 @@ Thumbs.db
 data/uploads/*.csv
 !data/uploads/.gitkeep
 
-# Exclude presentation binaries and Office lock files
+# Exclude presentation binaries, Office lock files, and local agent rules
 *.pptx
 ~$*
+.agents/
