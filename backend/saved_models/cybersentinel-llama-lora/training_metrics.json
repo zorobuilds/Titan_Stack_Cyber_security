@@ -1,0 +1,10 @@
+{
+  "base_model_id": "unsloth/Llama-3.2-3B-Instruct-bnb-4bit",
+  "local_base_dir": "D:\\copy_jiit\\backend\\saved_models\\llama_base",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "max_steps": 120,
+  "train_loss": 0.36507633328437805,
+  "eval_loss": 0.10568298399448395,
+  "training_time_seconds": 2261.45,
+  "peak_vram_gb": 3.68
+}
