@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" data-icon-style="preserve-color">
+  <rect x="2" y="2" width="92" height="60" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+  <!-- Air-gapped Vault Shield + Padlock + AI core -->
+  <path d="M48 11 L68 18 V32 C68 43 59 51 48 54 C37 51 28 43 28 32 V18 Z" fill="#EA580C"/>
+  <path d="M48 15 L64 21 V32 C64 40.5 57 47 48 49.5 C39 47 32 40.5 32 32 V21 Z" fill="#FB923C"/>
+  <!-- Padlock inside shield -->
+  <rect x="41" y="30" width="14" height="11" rx="2.5" fill="#FFFFFF"/>
+  <path d="M44 30 V26 C44 23.8 45.8 22 48 22 C50.2 22 52 23.8 52 26 V30" stroke="#FFFFFF" stroke-width="2.4" fill="none"/>
+  <circle cx="48" cy="35.5" r="1.8" fill="#EA580C"/>
+  <!-- Offline indicator bars -->
+  <circle cx="17" cy="22" r="3" fill="#F97316"/>
+  <circle cx="79" cy="22" r="3" fill="#F97316"/>
+  <line x1="14" y1="42" x2="22" y2="42" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+  <line x1="74" y1="42" x2="82" y2="42" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+</svg>

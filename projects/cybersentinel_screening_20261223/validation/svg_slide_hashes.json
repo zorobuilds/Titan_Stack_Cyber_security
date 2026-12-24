@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "hashes": {
+    "svg_output/01_cover.svg": "06aeee06987eb606da212093cdf0e3da157c7b26e6c64fc68aaf8b765cf13e00",
+    "svg_output/02_problem_solution.svg": "381755a05c347b827671b661e199a620461782b308bd84683bf9d80b13e749e9",
+    "svg_output/03_whole_architecture.svg": "61c3d901f49d9cb949b2c5280204f5632e2bbc68121b9927fd19e735fd23ee44",
+    "svg_output/04_tech_stack_duallane.svg": "42ca2ab40cb4ee4ce951a248884f5110efa700d81347d5d01fcc9fc8c5f46ded",
+    "svg_output/05_features_userflow.svg": "d72b7872c434b878bfde7d225f1cafdc60358bd0e45764535c349a27b55c03be",
+    "svg_output/06_feasibility_challenges.svg": "ddbd3ce8c34651568570690c1d94cd39cac2fe7fbceb14470e7eefab9f21ba52",
+    "svg_output/07_impact_scalability.svg": "e2a1d21ea2ae30b1c79bf9d71bc145193c45445f0fd88b9066e2ef1470e6816f",
+    "svg_output/08_prototype_references.svg": "5e5f6c16aa3d48c3299a1fe9704b764a0042dc7a86a0f06c706481b0a2389d1b"
+  }
+}

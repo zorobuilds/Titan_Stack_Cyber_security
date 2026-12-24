@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial"><defs><marker id="arch-flow--arrow" orient="auto-start-reverse" markerWidth="4" markerHeight="4" refX="4" refY="2"><path d="M 0 0 L 4 2 L 0 4 Z" fill="#334155" /></marker></defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="header" data-pptx-bounds="62.75 24 1154 90.05">
+    <text x="64" y="35.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.3" font-weight="bold" font-style="normal" fill="#0284C7">SLIDE 04 · TECHNICAL APPROACH &amp; SYSTEM ARCHITECTURE</text>
+    <text x="64" y="69.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">Dual-Lane Execution &amp; Air-Gapped Tech Stack</text>
+    <text x="64" y="97.2" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#334155">Decoupling wire-speed vectorized ML (&lt;1 ms) from asynchronous offline QLoRA Llama intelligence.</text>
+    <rect x="1136" y="26" width="80" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+    <text x="1176" y="46.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">04 / 08</text>
+    <line x1="64" y1="112.8" x2="1216" y2="112.8" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="64" y1="112.8" x2="240" y2="112.8" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-opacity="1" />
+  </g>
+  <g id="arch-flow" data-pptx-bounds="64 120 1152 220" data-pptx-mermaid-expanded="flowchart"><g id="arch-flow--c7" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 27.79 0" data-pptx-start-shape-id="arch-flow--s1" data-pptx-start-site="3" data-pptx-end-shape-id="arch-flow--s2" data-pptx-end-site="1" fill="none" stroke="#334155" stroke-width="2" transform="matrix(1 0 0 1 271.45 211.82)">
+<path d="M 0 0 L 27.79 0" marker-end="url(#arch-flow--arrow)" />
+</g><g id="arch-flow--c8" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="bentConnector3" data-pptx-frame="0 0 74.84 40.17" data-pptx-start-shape-id="arch-flow--s2" data-pptx-start-site="3" data-pptx-end-shape-id="arch-flow--s3" data-pptx-end-site="1" data-pptx-av-adj1="val 19375" fill="none" stroke="#334155" stroke-width="2" transform="matrix(1 0 0 -1 497.34 211.82)">
+<path d="M 0 0 L 14.5 0 L 14.5 40.17 L 74.84 40.17" marker-end="url(#arch-flow--arrow)" />
+</g><g id="arch-flow--c9" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="bentConnector3" data-pptx-frame="0 0 77.35 40.18" data-pptx-start-shape-id="arch-flow--s2" data-pptx-start-site="3" data-pptx-end-shape-id="arch-flow--s4" data-pptx-end-site="1" data-pptx-av-adj1="val 18746" fill="none" stroke="#334155" stroke-width="2" transform="matrix(1 0 0 1 497.34 211.82)">
+<path d="M 0 0 L 14.5 0 L 14.5 40.18 L 77.35 40.18" marker-end="url(#arch-flow--arrow)" />
+</g><g id="arch-flow--c10" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="bentConnector3" data-pptx-frame="0 0 40.17 457.49" data-pptx-start-shape-id="arch-flow--s4" data-pptx-start-site="2" data-pptx-end-shape-id="arch-flow--s6" data-pptx-end-site="2" data-pptx-av-adj1="val -82848" fill="none" stroke="#334155" stroke-width="2" transform="matrix(0 -1 1 0 646.8 268.31)">
+<path d="M 0 0 L -33.28 0 L -33.28 457.49 L 40.17 457.49" marker-end="url(#arch-flow--arrow)" />
+</g><g id="arch-flow--c11" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="bentConnector3" data-pptx-frame="0 0 89 40.18" data-pptx-start-shape-id="arch-flow--s4" data-pptx-start-site="3" data-pptx-end-shape-id="arch-flow--s5" data-pptx-end-site="1" data-pptx-av-adj1="val 16292" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 5" transform="matrix(1 0 0 -1 718.9 252)">
+<path d="M 0 0 L 14.5 0 L 14.5 40.18 L 89 40.18" marker-end="url(#arch-flow--arrow)" />
+</g><g id="arch-flow--c12" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 27.79 0" data-pptx-start-shape-id="arch-flow--s5" data-pptx-start-site="3" data-pptx-end-shape-id="arch-flow--s6" data-pptx-end-site="1" fill="none" stroke="#334155" stroke-width="2" transform="matrix(1 0 0 1 968.42 211.82)">
+<path d="M 0 0 L 27.79 0" marker-end="url(#arch-flow--arrow)" />
+</g><g id="arch-flow--s1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="67.62483976 195.51206627 203.82397193 32.62355781" data-pptx-shape-name="A" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6">
+<path d="M 100.42 195.51 L 238.66 195.51 A 32.79 16.31 0 0 1 238.66 228.14 L 100.42 228.14 A 32.79 16.31 0 0 1 100.42 195.51 Z" />
+</g><text x="169.54" y="215.99" fill="#0F172A" font-size="12.08" font-weight="bold" text-anchor="middle">Ingress + Polars Rust</text><g id="arch-flow--s2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="diamond" data-pptx-frame="299.23924983 188.86652672 198.10040139 45.91463692" data-pptx-shape-name="B" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6">
+<path d="M 299.24 211.82 L 398.29 188.87 L 497.34 211.82 L 398.29 234.78 Z" />
+</g><text x="398.29" y="215.99" fill="#0F172A" font-size="12.08" font-weight="bold" text-anchor="middle">O1 Policy Gate</text><g id="arch-flow--s3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="572.17811372 155.33675896 149.23562909 32.62355781" data-pptx-shape-name="C" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6">
+<path d="M 596.19 155.34 L 697.4 155.34 A 24.01 16.31 0 0 1 697.4 187.96 L 596.19 187.96 A 24.01 16.31 0 0 1 596.19 155.34 Z" />
+</g><text x="646.8" y="175.82" fill="#0F172A" font-size="12.08" font-weight="bold" text-anchor="middle">Instant BLOCK</text><g id="arch-flow--s4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="rect" data-pptx-frame="574.68990294 235.68737358 144.21205067 32.62355781" data-pptx-shape-name="D" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6">
+<path d="M 574.69 235.69 L 718.9 235.69 L 718.9 268.31 L 574.69 268.31 Z" />
+</g><text x="646.8" y="256.17" fill="#0F172A" font-size="12.08" font-weight="bold" text-anchor="middle">Fast Path ML A1-A7</text><g id="arch-flow--s5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartPredefinedProcess" data-pptx-frame="807.89628692 195.51206627 160.5277763 32.62355781" data-pptx-shape-name="E" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6">
+<path d="M 807.9 195.51 L 968.42 195.51 L 968.42 228.14 L 807.9 228.14 Z" stroke="none" />
+<path d="M 827.96 195.51 L 827.96 228.14 M 948.36 195.51 L 948.36 228.14" fill="none" />
+<path d="M 807.9 195.51 L 968.42 195.51 L 968.42 228.14 L 807.9 228.14 Z" fill="none" />
+</g><text x="888.16" y="215.99" fill="#0F172A" font-size="12.08" font-weight="bold" text-anchor="middle">A8 Llama + Gate</text><g id="arch-flow--s6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="996.21450136 195.51206627 216.16065888 32.62355781" data-pptx-shape-name="F" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6">
+<path d="M 1030.99 195.51 L 1177.6 195.51 A 34.78 16.31 0 0 1 1177.6 228.14 L 1030.99 228.14 A 34.78 16.31 0 0 1 1030.99 195.51 Z" />
+</g><text x="1104.29" y="215.99" fill="#0F172A" font-size="12.08" font-weight="bold" text-anchor="middle">FastAPI WS + 3D Deck</text><g id="arch-flow--s13" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="521.5052496 163.25945039 41.00662477 16.77817496" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6">
+<path d="M 528.1 163.26 L 555.91 163.26 A 6.6 8.39 0 0 1 555.91 180.04 L 528.1 180.04 A 6.6 8.39 0 0 1 528.1 163.26 Z" />
+</g><text x="542.01" y="175.07" fill="#0F172A" font-size="9.91" text-anchor="middle">Match</text><g id="arch-flow--s14" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="524.53170888 243.61006501 37.46549542 16.77817496" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6">
+<path d="M 530.56 243.61 L 555.97 243.61 A 6.03 8.39 0 0 1 555.97 260.39 L 530.56 260.39 A 6.03 8.39 0 0 1 530.56 243.61 Z" />
+</g><text x="543.26" y="255.42" fill="#0F172A" font-size="9.91" text-anchor="middle">Allow</text><g id="arch-flow--s15" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="852.41868633 293.20149773 46.25338642 16.77817496" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6">
+<path d="M 859.86 293.2 L 891.23 293.2 A 7.44 8.39 0 0 1 891.23 309.98 L 859.86 309.98 A 7.44 8.39 0 0 1 859.86 293.2 Z" />
+</g><text x="875.55" y="305.01" fill="#0F172A" font-size="9.91" text-anchor="middle">Stream</text><g id="arch-flow--s16" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="744.32344659 203.4347577 52.65070637 16.77817496" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6">
+<path d="M 752.79 203.43 L 788.5 203.43 A 8.47 8.39 0 0 1 788.5 220.21 L 752.79 220.21 A 8.47 8.39 0 0 1 752.79 203.43 Z" />
+</g><text x="770.65" y="215.24" fill="#0F172A" font-size="9.91" text-anchor="middle">Escalate</text></g>
+  <g id="tech-stack-grid" data-pptx-bounds="63.4 349.4 1153.2 335.2">
+    <rect x="64" y="350" width="273" height="212" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <line x1="78" y1="358" x2="323" y2="358" fill="none" stroke="#0284C7" stroke-width="3" stroke-opacity="1" />
+    <use data-icon="tabler-outline/database" x="80" y="370" size="22" fill="#0284C7" stroke-width="2" />
+    <text x="110" y="384.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0284C7">DATA &amp; BACKEND</text>
+    <text x="80" y="420.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="80" dy="0"><tspan fill="#0F172A" font-weight="bold">Polars (Rust): </tspan><tspan fill="#334155">&lt;1.5 ms</tspan></tspan><tspan x="80" dy="25.5"><tspan fill="#334155">sanitize</tspan></tspan></text>
+    <text x="80" y="472.35" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="80" dy="0"><tspan fill="#0F172A" font-weight="bold">FastAPI WS: </tspan><tspan fill="#334155">/ws/replay &amp;</tspan></tspan><tspan x="80" dy="25.5"><tspan fill="#334155">copilot</tspan></tspan></text>
+    <text x="80" y="524.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="80" dy="0"><tspan fill="#0F172A" font-weight="bold">DuckDB State: </tspan><tspan fill="#334155">Causal seq</tspan></tspan><tspan x="80" dy="25.5"><tspan fill="#334155">store</tspan></tspan></text>
+    <line x1="200.5" y1="562" x2="200.5" y2="576" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="3 3" stroke-opacity="1" />
+    <rect x="64" y="576" width="273" height="108" rx="10" fill="#F0F9FF" stroke="#CBD5E1" stroke-width="1.2" />
+    <use data-icon="custom/s04_mini_data" x="76" y="588" width="96" height="64" data-icon-style="preserve-color" />
+    <use data-icon="simple-icons/rust" x="78" y="659" size="16" fill="#0284C7" stroke-width="2" />
+    <use data-icon="simple-icons/fastapi" x="102" y="659" size="16" fill="#0284C7" stroke-width="2" />
+    <use data-icon="simple-icons/duckdb" x="126" y="659" size="16" fill="#0284C7" stroke-width="2" />
+    <text x="182" y="598.2" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0284C7">WHAT IT DOES</text>
+    <text x="182" y="619.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Cleans 78 features<tspan x="182" dy="24">in &lt;1.5 ms.</tspan></text>
+    <rect x="357" y="350" width="273" height="212" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <line x1="371" y1="358" x2="616" y2="358" fill="none" stroke="#2563EB" stroke-width="3" stroke-opacity="1" />
+    <use data-icon="tabler-outline/bolt" x="373" y="370" size="22" fill="#2563EB" stroke-width="2" />
+    <text x="403" y="384.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#2563EB">FAST PATH ML (A1–A7)</text>
+    <text x="373" y="420.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="373" dy="0"><tspan fill="#0F172A" font-weight="bold">A1 XGBoost: </tspan><tspan fill="#334155">5-class ONNX</tspan></tspan></text>
+    <text x="373" y="446.85" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="373" dy="0"><tspan fill="#0F172A" font-weight="bold">A2 IsoForest: </tspan><tspan fill="#334155">240k Benign</tspan></tspan><tspan x="373" dy="25.5"><tspan fill="#334155">fit</tspan></tspan></text>
+    <text x="373" y="498.75" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="373" dy="0"><tspan fill="#0F172A" font-weight="bold">A6 PyTorch AE: </tspan><tspan fill="#334155">MSE + PSI</tspan></tspan><tspan x="373" dy="25.5"><tspan fill="#334155">drift</tspan></tspan></text>
+    <line x1="493.5" y1="562" x2="493.5" y2="576" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="3 3" stroke-opacity="1" />
+    <rect x="357" y="576" width="273" height="108" rx="10" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2" />
+    <use data-icon="custom/s04_mini_ml" x="369" y="588" width="96" height="64" data-icon-style="preserve-color" />
+    <use data-icon="simple-icons/python" x="371" y="659" size="16" fill="#2563EB" stroke-width="2" />
+    <use data-icon="simple-icons/pytorch" x="395" y="659" size="16" fill="#2563EB" stroke-width="2" />
+    <text x="475" y="598.2" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#2563EB">WHAT IT DOES</text>
+    <text x="475" y="619.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Scores &amp; blocks<tspan x="475" dy="24">every packet.</tspan></text>
+    <rect x="650" y="350" width="273" height="212" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <line x1="664" y1="358" x2="909" y2="358" fill="none" stroke="#C2410C" stroke-width="3" stroke-opacity="1" />
+    <use data-icon="tabler-outline/cpu" x="666" y="370" size="22" fill="#C2410C" stroke-width="2" />
+    <text x="696" y="384.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#C2410C">OFFLINE LLAMA (A8)</text>
+    <text x="666" y="420.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="666" dy="0"><tspan fill="#0F172A" font-weight="bold">QLoRA 3B GGUF: </tspan><tspan fill="#334155">4-bit</tspan></tspan><tspan x="666" dy="25.5"><tspan fill="#334155">local weights</tspan></tspan></text>
+    <text x="666" y="472.35" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="666" dy="0"><tspan fill="#0F172A" font-weight="bold">Zero Egress: </tspan><tspan fill="#334155">127.0.0.1</tspan></tspan><tspan x="666" dy="25.5"><tspan fill="#334155">loopback</tspan></tspan></text>
+    <text x="666" y="524.25" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="666" dy="0"><tspan fill="#0F172A" font-weight="bold">Pydantic Gate: </tspan><tspan fill="#334155">Regex IP</tspan></tspan><tspan x="666" dy="25.5"><tspan fill="#334155">check</tspan></tspan></text>
+    <line x1="786.5" y1="562" x2="786.5" y2="576" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="3 3" stroke-opacity="1" />
+    <rect x="650" y="576" width="273" height="108" rx="10" fill="#FFF7ED" stroke="#CBD5E1" stroke-width="1.2" />
+    <use data-icon="custom/s04_mini_llama" x="662" y="588" width="96" height="64" data-icon-style="preserve-color" />
+    <use data-icon="simple-icons/meta" x="664" y="659" size="16" fill="#C2410C" stroke-width="2" />
+    <text x="768" y="598.2" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#C2410C">WHAT IT DOES</text>
+    <text x="768" y="619.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Explains threats<tspan x="768" dy="24">air-gapped.</tspan></text>
+    <rect x="943" y="350" width="273" height="212" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <line x1="957" y1="358" x2="1202" y2="358" fill="none" stroke="#059669" stroke-width="3" stroke-opacity="1" />
+    <use data-icon="tabler-outline/network" x="959" y="370" size="22" fill="#059669" stroke-width="2" />
+    <text x="989" y="384.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">3D COMMAND DECK</text>
+    <text x="959" y="420.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="959" dy="0"><tspan fill="#0F172A" font-weight="bold">React 19 + TS: </tspan><tspan fill="#334155">12 live SOC</tspan></tspan><tspan x="959" dy="25.5"><tspan fill="#334155">views</tspan></tspan></text>
+    <text x="959" y="472.35" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="959" dy="0"><tspan fill="#0F172A" font-weight="bold">Three.js R3F: </tspan><tspan fill="#334155">3D alert bots</tspan></tspan></text>
+    <text x="959" y="498.75" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="959" dy="0"><tspan fill="#0F172A" font-weight="bold">Single Launch:</tspan></tspan><tspan x="959" dy="25.5"><tspan fill="#334155">run_system.py</tspan></tspan></text>
+    <line x1="1079.5" y1="562" x2="1079.5" y2="576" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="3 3" stroke-opacity="1" />
+    <rect x="943" y="576" width="273" height="108" rx="10" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.2" />
+    <use data-icon="custom/s04_mini_ui" x="955" y="588" width="96" height="64" data-icon-style="preserve-color" />
+    <use data-icon="simple-icons/react" x="957" y="659" size="16" fill="#059669" stroke-width="2" />
+    <use data-icon="simple-icons/threedotjs" x="981" y="659" size="16" fill="#059669" stroke-width="2" />
+    <text x="1061" y="598.2" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">WHAT IT DOES</text>
+    <text x="1061" y="619.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Renders live bots<tspan x="1061" dy="24">&amp; telemetry.</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 659.45 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CyberSentinel X v2.0 · HF_HUB_OFFLINE=1 &amp; TRANSFORMERS_OFFLINE=1 enforced at startup</text>
+  </g>
+</svg>

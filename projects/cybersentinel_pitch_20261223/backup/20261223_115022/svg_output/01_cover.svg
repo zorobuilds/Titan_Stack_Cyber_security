@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="cover" font-family="Segoe UI">
+  <defs>
+    <linearGradient x1="0" y1="0.5" x2="1" y2="0.5" id="gradient-1">
+      <stop offset="0%" stop-color="#141618" stop-opacity="0.68" />
+      <stop offset="16%" stop-color="#141618" stop-opacity="0.612" />
+      <stop offset="34%" stop-color="#141618" stop-opacity="0.4896" />
+      <stop offset="52%" stop-color="#141618" stop-opacity="0.3264" />
+      <stop offset="70%" stop-color="#141618" stop-opacity="0.17" />
+      <stop offset="86%" stop-color="#141618" stop-opacity="0.0544" />
+      <stop offset="100%" stop-color="#141618" stop-opacity="0" />
+    </linearGradient>
+    <filter id="shadow-1">
+      <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="#00E5FF" flood-opacity="0.45" />
+    </filter>
+    <marker id="marker-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10B981" />
+    </marker>
+    <marker id="marker-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#A855F7" />
+    </marker>
+    <marker id="marker-3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00E5FF" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#060B18" />
+  <image href="../images/canva_bg_neural.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <rect x="0" y="0" width="820" height="720" id="scrim-1" data-pptx-role="decoration" fill="url(#gradient-1)" />
+  <g id="hero-orbit" data-pptx-bounds="764.25 150 426.5 424.75">
+    <path fill="#00E5FF" stroke="none" fill-opacity="0.22" d="M 975 150 A 195 195 0 0 1 975 540 A 195 195 0 0 1 975 150 Z M 975 154 A 191 191 0 0 0 975 536 A 191 191 0 0 0 975 154 Z" />
+    <path fill="#A855F7" stroke="none" fill-opacity="0.45" d="M 975 200 A 145 145 0 1 1 838.74456999 295.40707922 L 841.56364785 296.43313965 A 142 142 0 1 0 975 203 Z" />
+    <path fill="#10B981" stroke="none" fill-opacity="0.35" d="M 975 250 A 95 95 0 0 1 975 440 A 95 95 0 0 1 975 250 Z M 975 254 A 91 91 0 0 0 975 436 A 91 91 0 0 0 975 254 Z" />
+    <g id="core-hex" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="hexagon" data-pptx-frame="925 295 100 100" fill="#131F38" stroke="#00E5FF" stroke-width="2.5" filter="url(#shadow-1)">
+      <path d="M 925 345 L 950 295 L 1000 295 L 1025 345 L 1000 395 L 950 395 Z" />
+    </g>
+    <use data-icon="tabler-outline/shield-up" x="951" y="321" size="48" fill="#00E5FF" stroke-width="2" />
+    <g id="n-fast" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="765 165 160 64" fill="#0D1528" stroke="#10B981" stroke-width="1.5">
+      <path d="M 765 165 L 914.33 165 L 925 175.67 L 925 229 L 765 229 Z" />
+    </g>
+    <text x="845" y="187.75" font-size="15" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#10B981">FAST PATH</text>
+    <text x="845" y="209.9" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#E2E8F0">&lt; 1 ms · A1-A7</text>
+    <g id="n-slow" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="1030 165 160 64" fill="#0D1528" stroke="#A855F7" stroke-width="1.5">
+      <path d="M 1030 165 L 1179.33 165 L 1190 175.67 L 1190 229 L 1030 229 Z" />
+    </g>
+    <text x="1110" y="187.75" font-size="15" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#A855F7">SLOW PATH</text>
+    <text x="1110" y="209.9" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#E2E8F0">Offline Llama A8</text>
+    <g id="n-deck" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="895 510 160 64" fill="#0D1528" stroke="#00E5FF" stroke-width="1.5">
+      <path d="M 895 510 L 1044.33 510 L 1055 520.67 L 1055 574 L 895 574 Z" />
+    </g>
+    <text x="975" y="532.75" font-size="15" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#00E5FF">3D COMMAND</text>
+    <text x="975" y="554.9" font-size="14" text-anchor="middle" font-weight="normal" font-style="normal" fill="#E2E8F0">Three.js + WS</text>
+    <line x1="845" y1="229" x2="945" y2="298" fill="none" stroke="#10B981" stroke-width="2" stroke-opacity="1" marker-end="url(#marker-1)" />
+    <line x1="1110" y1="229" x2="1005" y2="298" fill="none" stroke="#A855F7" stroke-width="2" stroke-opacity="1" marker-end="url(#marker-2)" />
+    <line x1="975" y1="395" x2="975" y2="510" fill="none" stroke="#00E5FF" stroke-width="2" stroke-opacity="1" marker-end="url(#marker-3)" />
+  </g>
+  <g id="hero-copy" data-pptx-bounds="70.5 94.5 628 497.1">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 95 510 42" fill="#131F38" stroke="#00E5FF" stroke-width="1">
+      <path d="M 72 102 A 7 7 0 0 1 79 95 L 575 95 A 7 7 0 0 1 582 102 L 582 130 A 7 7 0 0 1 575 137 L 79 137 A 7 7 0 0 1 72 130 Z" />
+    </g>
+    <text x="327" y="121.625" font-size="15" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#00E5FF">JAYPEE AGENTIC AI SUMMIT 2026 · TRACK 1</text>
+    <text x="72" y="205.9" font-size="54" text-anchor="start" font-weight="bold" font-style="normal" filter="url(#shadow-1)" fill="#F8FAFC">CyberSentinel X v2.0</text>
+    <text x="72" y="260.9" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#00E5FF">Autonomous 8-Agent Network Intrusion<tspan x="72" dy="39">Detection &amp; Air-Gapped Adaptive Defense</tspan></text>
+    <text x="72" y="346" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Wire-speed Polars + ML defense paired with a custom-trained<tspan x="72" dy="30">offline Llama copilot—zero data ever leaves the local machine.</tspan></text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="72 505 195 86" fill="#0D1528" stroke="#334155" stroke-width="1.2">
+      <path d="M 72 505 L 252.67 505 L 267 519.33 L 267 591 L 72 591 Z" />
+    </g>
+    <line x1="72" y1="505" x2="267" y2="505" fill="none" stroke="#10B981" stroke-width="3" stroke-opacity="1" />
+    <text x="88" y="543.8" font-size="28" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#10B981">99.998%</text>
+    <text x="88" y="572.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">Eval Accuracy</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="287 505 195 86" fill="#0D1528" stroke="#334155" stroke-width="1.2">
+      <path d="M 287 505 L 467.67 505 L 482 519.33 L 482 591 L 287 591 Z" />
+    </g>
+    <line x1="287" y1="505" x2="482" y2="505" fill="none" stroke="#00E5FF" stroke-width="3" stroke-opacity="1" />
+    <text x="303" y="543.8" font-size="28" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#00E5FF">8 Agents</text>
+    <text x="303" y="572.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">Fast + Slow Lanes</text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="502 505 195 86" fill="#0D1528" stroke="#334155" stroke-width="1.2">
+      <path d="M 502 505 L 682.67 505 L 697 519.33 L 697 591 L 502 591 Z" />
+    </g>
+    <line x1="502" y1="505" x2="697" y2="505" fill="none" stroke="#A855F7" stroke-width="3" stroke-opacity="1" />
+    <text x="518" y="543.8" font-size="28" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#A855F7">0 APIs</text>
+    <text x="518" y="572.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">100% Air-Gapped</text>
+  </g>
+  <g id="cover-footer" data-pptx-role="footer" data-pptx-bounds="72 652 1136 16.8" font-family="Consolas" font-size="14" font-weight="normal" font-style="normal">
+    <text x="72" y="663.9" text-anchor="start" fill="#94A3B8">CYBERSECURITY TRACK · 3-5 MIN HACKATHON PITCH &amp; LIVE DEMO</text>
+    <text x="1208" y="663.9" text-anchor="end" fill="#00E5FF">01 / 08</text>
+  </g>
+</svg>

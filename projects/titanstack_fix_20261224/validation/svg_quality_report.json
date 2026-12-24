@@ -1,0 +1,906 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "canonical_authoring": false,
+  "target": "D:\\copy_jiit\\projects\\titanstack_fix_20261224",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "7e89e680e409637f2ac48025d1b3853724fc32fa3d159cfcd132521390614249",
+    "file_count": 8,
+    "files": [
+      {
+        "file": "authoring-svg-flat/slide_01.svg",
+        "sha256": "f8e6ea82c1dcf84b81da7a5290ee79131aaae75907a36dffeb88e6a15aed31ab"
+      },
+      {
+        "file": "authoring-svg-flat/slide_02.svg",
+        "sha256": "55cb80229ab0e348833f935381394b0f4290eafd74a46716be07bf2ab38be677"
+      },
+      {
+        "file": "authoring-svg-flat/slide_03.svg",
+        "sha256": "576f7e30b9d31ef2c863e51232522d884e49474929a59d19f31bfc68c9423547"
+      },
+      {
+        "file": "authoring-svg-flat/slide_04.svg",
+        "sha256": "523549c2eceb724bafbd8a174c8236f97cf016f96498bfcda4d57bb5885f888a"
+      },
+      {
+        "file": "authoring-svg-flat/slide_05.svg",
+        "sha256": "91dfcd5923bbe5bef60556b98413d553631c6aa0c1af6760698c6e530d1ec0d3"
+      },
+      {
+        "file": "authoring-svg-flat/slide_06.svg",
+        "sha256": "ffd465dd944e34ecd6b28dd6548b406100d7bdae9128ae5d954ce74c9b5305f1"
+      },
+      {
+        "file": "authoring-svg-flat/slide_07.svg",
+        "sha256": "be5f7998d0bbec0da046da2cb57c1e67a11c4af79b816e15255e5c5f5ef433a3"
+      },
+      {
+        "file": "authoring-svg-flat/slide_08.svg",
+        "sha256": "cd4974191439bf601efa9b556827a01f3bb68229723cb3f1b5a20e4410916ee3"
+      }
+    ]
+  },
+  "summary": {
+    "total": 8,
+    "passed": 3,
+    "warnings": 0,
+    "errors": 5,
+    "file_errors": 5,
+    "file_warnings": 0,
+    "project_errors": 0,
+    "project_warnings": 0
+  },
+  "issue_types": {
+    "Other": 9,
+    "viewBox issues": 1
+  },
+  "categories": {
+    "blocking": {
+      "count": 10,
+      "issues": [
+        {
+          "file": "slide_02.svg",
+          "message": "<text> (x=84, y=644; text='Core Innovation: Two…') exceeds owning frame <g id=\"s02-innovation\"> data-pptx-bounds on the horizontal axis: estimated text (84.0, 629.5)-(1218.9, 650.0), frame (64.0, 606.0)-(1216.0, 670.0), overflow horizontal 0.3%; shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "<text> (x=136, y=538; text='Triggered on A3 disa…') overlaps <text> (x=824, y=538; text='Validates JSON schem…') inside <g id=\"s03-loop-and-slowlane\"> by 31.8px x 16.8px; separate colliding text"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "<text> (x=258, y=212; text='Checks active causal…') exceeds owning frame <g id=\"s03-ingress\"> data-pptx-bounds on the horizontal axis: estimated text (258.0, 199.2)-(407.2, 280.2), frame (64.0, 128.0)-(398.0, 428.0), overflow horizontal 2.7%; shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_04.svg",
+          "message": "<text> (x=65.36, y=216.8; text='78 fields/batch<1.5 …') exceeds owning frame <g id=\"shape-23\"> data-pptx-frame on the horizontal axis: estimated text (65.4, 203.2)-(181.8, 246.4), frame (65.4, 198.1)-(175.6, 246.8), overflow horizontal 5.6%; shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_04.svg",
+          "message": "<text> (x=433.36, y=168.8; text='<1 ms/flow detection') exceeds owning frame <g id=\"shape-28\"> data-pptx-frame on the horizontal axis: estimated text (433.4, 155.2)-(588.4, 174.4), frame (433.4, 152.8)-(584.2, 177.4), overflow horizontal 2.8%; shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_04.svg",
+          "message": "<text> (x=651.36, y=145.6; text='A3 + A4 Arbiter') exceeds owning frame <g id=\"shape-29\"> data-pptx-frame on the horizontal axis: estimated text (651.4, 132.0)-(776.7, 151.2), frame (651.4, 129.6)-(767.5, 154.2), overflow horizontal 7.9%; shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_04.svg",
+          "message": "<text> (x=871.36, y=168.8; text='Guarded rule → Gate') exceeds owning frame <g id=\"shape-32\"> data-pptx-frame on the horizontal axis: estimated text (871.4, 155.2)-(1034.7, 174.4), frame (871.4, 152.8)-(1013.6, 177.4), overflow horizontal 14.8%; shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_06.svg",
+          "message": "<text> (x=712, y=651; text='Leakage-free eval: I…') exceeds the root viewBox on the horizontal axis: content (712.0, 640.4)-(1311.0, 655.4), canvas (0.0, 0.0)-(1280.0, 720.0), overflow horizontal 2.4%, vertical 0.0%; move or reflow the text until its estimated bounds stay on-page; ≈6.7 px per Latin char at 12.5px without headroom; ≈192 chars fit in 1280 px"
+        },
+        {
+          "file": "slide_06.svg",
+          "message": "<text> (x=712, y=651; text='Leakage-free eval: I…') exceeds owning frame <g id=\"shape-74\"> data-pptx-frame on the horizontal axis: estimated text (712.0, 640.4)-(1350.2, 655.4), frame (711.4, 494.0)-(1196.0, 658.0), overflow horizontal 21.8% after 10.0% same-page source calibration (raw 31.8%); shorten or reflow the edited text, or enlarge its owning frame"
+        },
+        {
+          "file": "slide_07.svg",
+          "message": "<text> (x=430.36, y=193.6; text='Batch Prep Speed') exceeds owning frame <g id=\"shape-24\"> data-pptx-frame on the horizontal axis: estimated text (430.4, 180.0)-(577.3, 199.2), frame (430.4, 177.6)-(563.5, 202.2), overflow horizontal 10.3%; shorten or reflow the edited text, or enlarge its owning frame"
+        }
+      ]
+    },
+    "introduced": {
+      "count": 7,
+      "issues": [
+        {
+          "file": "slide_02.svg",
+          "message": "<text> (x=84, y=644; text='Core Innovation: Two…') exceeds <g id=\"s02-innovation\"> data-pptx-bounds on the horizontal axis: content (84.0, 629.5)-(1218.9, 650.0), container (64.0, 606.0)-(1216.0, 670.0), overflow horizontal 0.3%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈9.9 px per Latin char at 17px incl. headroom; ≈116 chars fit in 1152 px"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "slide_03.svg [s03-ingress] text exceeds rect right by 6.91px (4 lines, width 146.91px required, 140.00px available) — <text> (x=78, y=212; text='Streams CSV/Parquet7…')"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "slide_03.svg [s03-fastlane] text exceeds rect right by 6.74px (3 lines, width 228.74px required, 222.00px available) — <text> (x=714, y=227; text='Votes & resolves con…')"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "slide_03.svg [s03-fastlane] text exceeds rect right by 9.06px (3 lines, width 231.06px required, 222.00px available) — <text> (x=714, y=347; text='O(1) cross-midnight …')"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "slide_03.svg [s03-loop-and-slowlane] text exceeds rect right by 103.78px (1 line, width 719.78px required, 616.00px available) — <text> (x=136, y=538; text='Triggered on A3 disa…')"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "<text> (x=258, y=212; text='Checks active causal…') exceeds <g id=\"s03-ingress\"> data-pptx-bounds on the horizontal axis: content (258.0, 199.2)-(407.2, 280.2), container (64.0, 128.0)-(398.0, 428.0), overflow horizontal 2.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈8.3 px per Latin char at 15px incl. headroom; ≈40 chars fit in 334 px"
+        },
+        {
+          "file": "slide_03.svg",
+          "message": "<text> (x=770, y=438; text='AUTONOMOUS FEEDBACK …') exceeds <g id=\"s03-loop-and-slowlane\"> data-pptx-bounds on the vertical axis: content (560.8, 427.8)-(979.2, 442.2), container (64.0, 434.0)-(1216.0, 580.0), overflow horizontal 0.0%, vertical 4.2% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text"
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 0,
+    "totals": {
+      "text_elements": 0,
+      "image_placements": 0,
+      "shaped_clips": 0,
+      "nested_crops": 0,
+      "icons": 0,
+      "svg_geometry_elements": 0,
+      "preset_shapes": 0,
+      "expressive_preset_shapes": 0,
+      "page_frame_elements": 0,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "shaped_clips": 0,
+      "icons": 0,
+      "presets": 0,
+      "expressive_presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": null,
+    "relationship_none_pages": null,
+    "relationship_unparsed_pages": null,
+    "geometry_elements": {},
+    "preset_names": {},
+    "expressive_preset_names": {},
+    "native_objects": {},
+    "image_fit_modes": {
+      "meet": 0,
+      "slice": 0,
+      "none": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "typography": {
+    "total_visible_chars": 7362,
+    "p10_pt": 9.8,
+    "p50_pt": 12.0,
+    "p90_pt": 13.5,
+    "pct_below_11pt": 41.2,
+    "pct_below_12pt": 46.6,
+    "smallest_slides": [
+      {
+        "slide": "slide_03.svg",
+        "visible_chars": 1636,
+        "p50_pt": 10.5,
+        "pct_below_11pt": 71.6
+      },
+      {
+        "slide": "slide_06.svg",
+        "visible_chars": 947,
+        "p50_pt": 10.5,
+        "pct_below_11pt": 56.1
+      },
+      {
+        "slide": "slide_08.svg",
+        "visible_chars": 849,
+        "p50_pt": 12.0,
+        "pct_below_11pt": 39.9
+      }
+    ],
+    "densest_slides": [
+      {
+        "slide": "slide_03.svg",
+        "visible_chars": 1636,
+        "p50_pt": 10.5
+      },
+      {
+        "slide": "slide_02.svg",
+        "visible_chars": 1119,
+        "p50_pt": 12.8
+      },
+      {
+        "slide": "slide_06.svg",
+        "visible_chars": 947,
+        "p50_pt": 10.5
+      }
+    ],
+    "by_category": {
+      "body": {
+        "pct_chars": 87.3,
+        "p50_pt": 12.0
+      },
+      "footer_source": {
+        "pct_chars": 10.3,
+        "p50_pt": 9.8
+      },
+      "chart": {
+        "pct_chars": 2.4,
+        "p50_pt": 7.2
+      }
+    }
+  },
+  "font_usage": [
+    {
+      "family": "Consolas, sans-serif",
+      "language": null,
+      "slots": [
+        "latin"
+      ],
+      "digits": true
+    },
+    {
+      "family": "Arial, \"Microsoft YaHei\", sans-serif",
+      "language": null,
+      "slots": [
+        "latin"
+      ],
+      "digits": true
+    },
+    {
+      "family": "Arial",
+      "language": null,
+      "slots": [
+        "latin"
+      ],
+      "digits": true
+    },
+    {
+      "family": "+mn-lt, +mn-ea",
+      "language": null,
+      "slots": [
+        "latin"
+      ],
+      "digits": true
+    }
+  ],
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": [],
+    "visual_craft": []
+  },
+  "diagnostics": [
+    {
+      "page": "slide_02.svg",
+      "severity": "error",
+      "message": "<text> (x=84, y=644; text='Core Innovation: Two…') exceeds owning frame <g id=\"s02-innovation\"> data-pptx-bounds on the horizontal axis: estimated text (84.0, 629.5)-(1218.9, 650.0), frame (64.0, 606.0)-(1216.0, 670.0), overflow horizontal 0.3%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 84.0,
+        "actual_top": 629.55,
+        "actual_right": 1218.9395147552605,
+        "actual_bottom": 649.95,
+        "declared_left": 64.0,
+        "declared_top": 606.0,
+        "declared_right": 1216.0,
+        "declared_bottom": 670.0,
+        "minimum_required_width": 1155,
+        "minimum_required_height": 44
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_02.svg",
+      "severity": "warning",
+      "message": "<text> (x=84, y=644; text='Core Innovation: Two…') exceeds <g id=\"s02-innovation\"> data-pptx-bounds on the horizontal axis: content (84.0, 629.5)-(1218.9, 650.0), container (64.0, 606.0)-(1216.0, 670.0), overflow horizontal 0.3%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈9.9 px per Latin char at 17px incl. headroom; ≈116 chars fit in 1152 px",
+      "rule": "text_bounds_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Allow at least 1155×44px in data-pptx-bounds if space permits, or reflow <tspan> lines.",
+      "metrics": {
+        "actual_left": 84.0,
+        "actual_top": 629.55,
+        "actual_right": 1218.9395147552605,
+        "actual_bottom": 649.95,
+        "declared_left": 64.0,
+        "declared_top": 606.0,
+        "declared_right": 1216.0,
+        "declared_bottom": 670.0,
+        "minimum_required_width": 1155,
+        "minimum_required_height": 44
+      },
+      "element_id": null,
+      "group_id": "s02-innovation"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "error",
+      "message": "<text> (x=136, y=538; text='Triggered on A3 disa…') overlaps <text> (x=824, y=538; text='Validates JSON schem…') inside <g id=\"s03-loop-and-slowlane\"> by 31.8px x 16.8px; separate colliding text",
+      "rule": "text_overlap",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Separate the two text runs using x/y or reflow their <tspan> lines.",
+      "metrics": {
+        "overlap_px": 16.799999999999955,
+        "overlap_width_px": 31.776399999999967,
+        "overlap_height_px": 16.799999999999955
+      },
+      "element_id": null,
+      "group_id": "s03-loop-and-slowlane"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "error",
+      "message": "<text> (x=258, y=212; text='Checks active causal…') exceeds owning frame <g id=\"s03-ingress\"> data-pptx-bounds on the horizontal axis: estimated text (258.0, 199.2)-(407.2, 280.2), frame (64.0, 128.0)-(398.0, 428.0), overflow horizontal 2.7%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 258.0,
+        "actual_top": 199.25,
+        "actual_right": 407.15884231111113,
+        "actual_bottom": 280.25,
+        "declared_left": 64.0,
+        "declared_top": 128.0,
+        "declared_right": 398.0,
+        "declared_bottom": 428.0,
+        "minimum_required_width": 344,
+        "minimum_required_height": 153
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "warning",
+      "message": "slide_03.svg [s03-ingress] text exceeds rect right by 6.91px (4 lines, width 146.91px required, 140.00px available) — <text> (x=78, y=212; text='Streams CSV/Parquet7…')",
+      "rule": "text_container_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Increase the rectangle width, move the text left, or widen the text box and reflow the lines.",
+      "metrics": {
+        "host_kind": "rect",
+        "host_source": "inferred",
+        "host_bounds": [
+          64.0,
+          128.0,
+          154.0,
+          176.0
+        ],
+        "font_size": 15.0,
+        "line_count": 4,
+        "available_height": 104.75,
+        "required_height": 81.0,
+        "available_width": 140.0,
+        "required_width": 146.90816,
+        "last_baseline": 275.0,
+        "overflow_left_px": 0.0,
+        "overflow_right_px": 6.908160000000009,
+        "overflow_top_px": 0.0,
+        "overflow_bottom_px": 0.0
+      },
+      "element_id": null,
+      "group_id": "s03-ingress"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "warning",
+      "message": "slide_03.svg [s03-fastlane] text exceeds rect right by 6.74px (3 lines, width 228.74px required, 222.00px available) — <text> (x=714, y=227; text='Votes & resolves con…')",
+      "rule": "text_container_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Increase the rectangle width, move the text left, or widen the text box and reflow the lines.",
+      "metrics": {
+        "host_kind": "rect",
+        "host_source": "inferred",
+        "host_bounds": [
+          702.0,
+          182.0,
+          234.0,
+          104.0
+        ],
+        "font_size": 14.0,
+        "line_count": 3,
+        "available_height": 70.9,
+        "required_height": 54.79999999999998,
+        "available_width": 222.0,
+        "required_width": 228.73760000000004,
+        "last_baseline": 265.0,
+        "overflow_left_px": 0.0,
+        "overflow_right_px": 6.737600000000043,
+        "overflow_top_px": 0.0,
+        "overflow_bottom_px": 0.0
+      },
+      "element_id": null,
+      "group_id": "s03-fastlane"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "warning",
+      "message": "slide_03.svg [s03-fastlane] text exceeds rect right by 9.06px (3 lines, width 231.06px required, 222.00px available) — <text> (x=714, y=347; text='O(1) cross-midnight …')",
+      "rule": "text_container_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Increase the rectangle width, move the text left, or widen the text box and reflow the lines.",
+      "metrics": {
+        "host_kind": "rect",
+        "host_source": "inferred",
+        "host_bounds": [
+          702.0,
+          302.0,
+          234.0,
+          104.0
+        ],
+        "font_size": 14.0,
+        "line_count": 3,
+        "available_height": 70.89999999999998,
+        "required_height": 54.799999999999955,
+        "available_width": 222.0,
+        "required_width": 231.0616,
+        "last_baseline": 385.0,
+        "overflow_left_px": 0.0,
+        "overflow_right_px": 9.061599999999999,
+        "overflow_top_px": 0.0,
+        "overflow_bottom_px": 0.0
+      },
+      "element_id": null,
+      "group_id": "s03-fastlane"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "warning",
+      "message": "slide_03.svg [s03-loop-and-slowlane] text exceeds rect right by 103.78px (1 line, width 719.78px required, 616.00px available) — <text> (x=136, y=538; text='Triggered on A3 disa…')",
+      "rule": "text_container_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Increase the rectangle width, move the text left, or widen the text box and reflow the lines.",
+      "metrics": {
+        "host_kind": "rect",
+        "host_source": "inferred",
+        "host_bounds": [
+          84.0,
+          494.0,
+          668.0,
+          56.0
+        ],
+        "font_size": 14.0,
+        "line_count": 1,
+        "available_height": 23.899999999999977,
+        "required_height": 16.799999999999955,
+        "available_width": 616.0,
+        "required_width": 719.7764,
+        "last_baseline": 538.0,
+        "overflow_left_px": 0.0,
+        "overflow_right_px": 103.77639999999997,
+        "overflow_top_px": 0.0,
+        "overflow_bottom_px": 0.0
+      },
+      "element_id": null,
+      "group_id": "s03-loop-and-slowlane"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "warning",
+      "message": "<text> (x=258, y=212; text='Checks active causal…') exceeds <g id=\"s03-ingress\"> data-pptx-bounds on the horizontal axis: content (258.0, 199.2)-(407.2, 280.2), container (64.0, 128.0)-(398.0, 428.0), overflow horizontal 2.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈8.3 px per Latin char at 15px incl. headroom; ≈40 chars fit in 334 px",
+      "rule": "text_bounds_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Allow at least 344×153px in data-pptx-bounds if space permits, or reflow <tspan> lines.",
+      "metrics": {
+        "actual_left": 258.0,
+        "actual_top": 199.25,
+        "actual_right": 407.15884231111113,
+        "actual_bottom": 280.25,
+        "declared_left": 64.0,
+        "declared_top": 128.0,
+        "declared_right": 398.0,
+        "declared_bottom": 428.0,
+        "minimum_required_width": 344,
+        "minimum_required_height": 153
+      },
+      "element_id": null,
+      "group_id": "s03-ingress"
+    },
+    {
+      "page": "slide_03.svg",
+      "severity": "warning",
+      "message": "<text> (x=770, y=438; text='AUTONOMOUS FEEDBACK …') exceeds <g id=\"s03-loop-and-slowlane\"> data-pptx-bounds on the vertical axis: content (560.8, 427.8)-(979.2, 442.2), container (64.0, 434.0)-(1216.0, 580.0), overflow horizontal 0.0%, vertical 4.2% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text",
+      "rule": "text_bounds_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Move text x/y inside data-pptx-bounds or reflow its <tspan> lines.",
+      "metrics": {
+        "actual_left": 560.8000869565217,
+        "actual_top": 427.8,
+        "actual_right": 979.1999130434783,
+        "actual_bottom": 442.2,
+        "declared_left": 64.0,
+        "declared_top": 434.0,
+        "declared_right": 1216.0,
+        "declared_bottom": 580.0,
+        "minimum_required_width": 916,
+        "minimum_required_height": 15
+      },
+      "element_id": null,
+      "group_id": "s03-loop-and-slowlane"
+    },
+    {
+      "page": "slide_04.svg",
+      "severity": "error",
+      "message": "<text> (x=65.36, y=216.8; text='78 fields/batch<1.5 …') exceeds owning frame <g id=\"shape-23\"> data-pptx-frame on the horizontal axis: estimated text (65.4, 203.2)-(181.8, 246.4), frame (65.4, 198.1)-(175.6, 246.8), overflow horizontal 5.6%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 65.36,
+        "actual_top": 203.20000000000002,
+        "actual_right": 181.78700800000001,
+        "actual_bottom": 246.4,
+        "declared_left": 65.36,
+        "declared_top": 198.13,
+        "declared_right": 175.6,
+        "declared_bottom": 246.76999999999998,
+        "minimum_required_width": 117,
+        "minimum_required_height": 49
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_04.svg",
+      "severity": "error",
+      "message": "<text> (x=433.36, y=168.8; text='<1 ms/flow detection') exceeds owning frame <g id=\"shape-28\"> data-pptx-frame on the horizontal axis: estimated text (433.4, 155.2)-(588.4, 174.4), frame (433.4, 152.8)-(584.2, 177.4), overflow horizontal 2.8%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 433.36,
+        "actual_top": 155.20000000000002,
+        "actual_right": 588.438848,
+        "actual_bottom": 174.4,
+        "declared_left": 433.36,
+        "declared_top": 152.8,
+        "declared_right": 584.25,
+        "declared_bottom": 177.44,
+        "minimum_required_width": 156,
+        "minimum_required_height": 22
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_04.svg",
+      "severity": "error",
+      "message": "<text> (x=651.36, y=145.6; text='A3 + A4 Arbiter') exceeds owning frame <g id=\"shape-29\"> data-pptx-frame on the horizontal axis: estimated text (651.4, 132.0)-(776.7, 151.2), frame (651.4, 129.6)-(767.5, 154.2), overflow horizontal 7.9%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 651.36,
+        "actual_top": 132.0,
+        "actual_right": 776.684928,
+        "actual_bottom": 151.2,
+        "declared_left": 651.36,
+        "declared_top": 129.6,
+        "declared_right": 767.51,
+        "declared_bottom": 154.24,
+        "minimum_required_width": 126,
+        "minimum_required_height": 22
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_04.svg",
+      "severity": "error",
+      "message": "<text> (x=871.36, y=168.8; text='Guarded rule → Gate') exceeds owning frame <g id=\"shape-32\"> data-pptx-frame on the horizontal axis: estimated text (871.4, 155.2)-(1034.7, 174.4), frame (871.4, 152.8)-(1013.6, 177.4), overflow horizontal 14.8%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 871.36,
+        "actual_top": 155.20000000000002,
+        "actual_right": 1034.7349504000001,
+        "actual_bottom": 174.4,
+        "declared_left": 871.36,
+        "declared_top": 152.8,
+        "declared_right": 1013.63,
+        "declared_bottom": 177.44,
+        "minimum_required_width": 164,
+        "minimum_required_height": 22
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_06.svg",
+      "severity": "error",
+      "message": "<text> (x=712, y=651; text='Leakage-free eval: I…') exceeds the root viewBox on the horizontal axis: content (712.0, 640.4)-(1311.0, 655.4), canvas (0.0, 0.0)-(1280.0, 720.0), overflow horizontal 2.4%, vertical 0.0%; move or reflow the text until its estimated bounds stay on-page; ≈6.7 px per Latin char at 12.5px without headroom; ≈192 chars fit in 1280 px",
+      "rule": "text_canvas_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Move text x/y or reflow <tspan> lines inside the fixed viewBox.",
+      "metrics": {
+        "actual_left": 712.0,
+        "actual_top": 640.375,
+        "actual_right": 1311.0030933333333,
+        "actual_bottom": 655.375,
+        "declared_left": 0.0,
+        "declared_top": 0.0,
+        "declared_right": 1280.0,
+        "declared_bottom": 720.0,
+        "minimum_required_width": 1312,
+        "minimum_required_height": 656
+      },
+      "element_id": null,
+      "group_id": "shape-74"
+    },
+    {
+      "page": "slide_06.svg",
+      "severity": "error",
+      "message": "<text> (x=712, y=651; text='Leakage-free eval: I…') exceeds owning frame <g id=\"shape-74\"> data-pptx-frame on the horizontal axis: estimated text (712.0, 640.4)-(1350.2, 655.4), frame (711.4, 494.0)-(1196.0, 658.0), overflow horizontal 21.8% after 10.0% same-page source calibration (raw 31.8%); shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 712.0,
+        "actual_top": 640.375,
+        "actual_right": 1350.2105685333333,
+        "actual_bottom": 655.375,
+        "declared_left": 711.44,
+        "declared_top": 494.0,
+        "declared_right": 1196.0,
+        "declared_bottom": 658.0,
+        "minimum_required_width": 639,
+        "minimum_required_height": 162
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "slide_07.svg",
+      "severity": "error",
+      "message": "<text> (x=430.36, y=193.6; text='Batch Prep Speed') exceeds owning frame <g id=\"shape-24\"> data-pptx-frame on the horizontal axis: estimated text (430.4, 180.0)-(577.3, 199.2), frame (430.4, 177.6)-(563.5, 202.2), overflow horizontal 10.3%; shorten or reflow the edited text, or enlarge its owning frame",
+      "rule": "text_frame_overflow",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Reflow the edited text inside its owning frame or adjust the authored frame.",
+      "metrics": {
+        "actual_left": 430.36,
+        "actual_top": 180.0,
+        "actual_right": 577.267616,
+        "actual_bottom": 199.2,
+        "declared_left": 430.36,
+        "declared_top": 177.6,
+        "declared_right": 563.53,
+        "declared_bottom": 202.24,
+        "minimum_required_width": 147,
+        "minimum_required_height": 22
+      },
+      "element_id": null,
+      "group_id": null
+    }
+  ],
+  "files": [
+    {
+      "file": "slide_01.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_01.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 1,
+        "source_slide": 1,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 0,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 12,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "f8e6ea82c1dcf84b81da7a5290ee79131aaae75907a36dffeb88e6a15aed31ab"
+    },
+    {
+      "file": "slide_02.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_02.svg",
+      "exists": true,
+      "errors": [
+        "<text> (x=84, y=644; text='Core Innovation: Two…') exceeds owning frame <g id=\"s02-innovation\"> data-pptx-bounds on the horizontal axis: estimated text (84.0, 629.5)-(1218.9, 650.0), frame (64.0, 606.0)-(1216.0, 670.0), overflow horizontal 0.3%; shorten or reflow the edited text, or enlarge its owning frame"
+      ],
+      "warnings": [
+        "<text> (x=84, y=644; text='Core Innovation: Two…') exceeds <g id=\"s02-innovation\"> data-pptx-bounds on the horizontal axis: content (84.0, 629.5)-(1218.9, 650.0), container (64.0, 606.0)-(1216.0, 670.0), overflow horizontal 0.3%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈9.9 px per Latin char at 17px incl. headroom; ≈116 chars fit in 1152 px"
+      ],
+      "info": {
+        "output_page": 2,
+        "source_slide": 2,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 20,
+        "fonts": [
+          "Consolas, sans-serif"
+        ],
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 0,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": false,
+      "source_sha256": "55cb80229ab0e348833f935381394b0f4290eafd74a46716be07bf2ab38be677"
+    },
+    {
+      "file": "slide_03.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_03.svg",
+      "exists": true,
+      "errors": [
+        "<text> (x=136, y=538; text='Triggered on A3 disa…') overlaps <text> (x=824, y=538; text='Validates JSON schem…') inside <g id=\"s03-loop-and-slowlane\"> by 31.8px x 16.8px; separate colliding text",
+        "<text> (x=258, y=212; text='Checks active causal…') exceeds owning frame <g id=\"s03-ingress\"> data-pptx-bounds on the horizontal axis: estimated text (258.0, 199.2)-(407.2, 280.2), frame (64.0, 128.0)-(398.0, 428.0), overflow horizontal 2.7%; shorten or reflow the edited text, or enlarge its owning frame"
+      ],
+      "warnings": [
+        "slide_03.svg [s03-ingress] text exceeds rect right by 6.91px (4 lines, width 146.91px required, 140.00px available) — <text> (x=78, y=212; text='Streams CSV/Parquet7…')",
+        "slide_03.svg [s03-fastlane] text exceeds rect right by 6.74px (3 lines, width 228.74px required, 222.00px available) — <text> (x=714, y=227; text='Votes & resolves con…')",
+        "slide_03.svg [s03-fastlane] text exceeds rect right by 9.06px (3 lines, width 231.06px required, 222.00px available) — <text> (x=714, y=347; text='O(1) cross-midnight …')",
+        "slide_03.svg [s03-loop-and-slowlane] text exceeds rect right by 103.78px (1 line, width 719.78px required, 616.00px available) — <text> (x=136, y=538; text='Triggered on A3 disa…')",
+        "<text> (x=258, y=212; text='Checks active causal…') exceeds <g id=\"s03-ingress\"> data-pptx-bounds on the horizontal axis: content (258.0, 199.2)-(407.2, 280.2), container (64.0, 128.0)-(398.0, 428.0), overflow horizontal 2.7%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈8.3 px per Latin char at 15px incl. headroom; ≈40 chars fit in 334 px",
+        "<text> (x=770, y=438; text='AUTONOMOUS FEEDBACK …') exceeds <g id=\"s03-loop-and-slowlane\"> data-pptx-bounds on the vertical axis: content (560.8, 427.8)-(979.2, 442.2), container (64.0, 434.0)-(1216.0, 580.0), overflow horizontal 0.0%, vertical 4.2% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text"
+      ],
+      "info": {
+        "output_page": 3,
+        "source_slide": 3,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 37,
+        "fonts": [
+          "Consolas, sans-serif"
+        ],
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 0,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": false,
+      "source_sha256": "576f7e30b9d31ef2c863e51232522d884e49474929a59d19f31bfc68c9423547"
+    },
+    {
+      "file": "slide_04.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_04.svg",
+      "exists": true,
+      "errors": [
+        "<text> (x=65.36, y=216.8; text='78 fields/batch<1.5 …') exceeds owning frame <g id=\"shape-23\"> data-pptx-frame on the horizontal axis: estimated text (65.4, 203.2)-(181.8, 246.4), frame (65.4, 198.1)-(175.6, 246.8), overflow horizontal 5.6%; shorten or reflow the edited text, or enlarge its owning frame",
+        "<text> (x=433.36, y=168.8; text='<1 ms/flow detection') exceeds owning frame <g id=\"shape-28\"> data-pptx-frame on the horizontal axis: estimated text (433.4, 155.2)-(588.4, 174.4), frame (433.4, 152.8)-(584.2, 177.4), overflow horizontal 2.8%; shorten or reflow the edited text, or enlarge its owning frame",
+        "<text> (x=651.36, y=145.6; text='A3 + A4 Arbiter') exceeds owning frame <g id=\"shape-29\"> data-pptx-frame on the horizontal axis: estimated text (651.4, 132.0)-(776.7, 151.2), frame (651.4, 129.6)-(767.5, 154.2), overflow horizontal 7.9%; shorten or reflow the edited text, or enlarge its owning frame",
+        "<text> (x=871.36, y=168.8; text='Guarded rule → Gate') exceeds owning frame <g id=\"shape-32\"> data-pptx-frame on the horizontal axis: estimated text (871.4, 155.2)-(1034.7, 174.4), frame (871.4, 152.8)-(1013.6, 177.4), overflow horizontal 14.8%; shorten or reflow the edited text, or enlarge its owning frame"
+      ],
+      "warnings": [],
+      "info": {
+        "output_page": 4,
+        "source_slide": 4,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 9,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 35,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": false,
+      "source_sha256": "523549c2eceb724bafbd8a174c8236f97cf016f96498bfcda4d57bb5885f888a"
+    },
+    {
+      "file": "slide_05.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_05.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 5,
+        "source_slide": 5,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 2,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 27,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "91dfcd5923bbe5bef60556b98413d553631c6aa0c1af6760698c6e530d1ec0d3"
+    },
+    {
+      "file": "slide_06.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_06.svg",
+      "exists": true,
+      "errors": [
+        "<text> (x=712, y=651; text='Leakage-free eval: I…') exceeds the root viewBox on the horizontal axis: content (712.0, 640.4)-(1311.0, 655.4), canvas (0.0, 0.0)-(1280.0, 720.0), overflow horizontal 2.4%, vertical 0.0%; move or reflow the text until its estimated bounds stay on-page; ≈6.7 px per Latin char at 12.5px without headroom; ≈192 chars fit in 1280 px",
+        "<text> (x=712, y=651; text='Leakage-free eval: I…') exceeds owning frame <g id=\"shape-74\"> data-pptx-frame on the horizontal axis: estimated text (712.0, 640.4)-(1350.2, 655.4), frame (711.4, 494.0)-(1196.0, 658.0), overflow horizontal 21.8% after 10.0% same-page source calibration (raw 31.8%); shorten or reflow the edited text, or enlarge its owning frame"
+      ],
+      "warnings": [],
+      "info": {
+        "output_page": 6,
+        "source_slide": 6,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 9,
+        "fonts": [
+          "Arial, \"Microsoft YaHei\", sans-serif"
+        ],
+        "roundtrip_text_calibration": {
+          "factor": 0.1,
+          "measured_unchanged": 32,
+          "positive_unchanged": 1
+        }
+      },
+      "passed": false,
+      "source_sha256": "ffd465dd944e34ecd6b28dd6548b406100d7bdae9128ae5d954ce74c9b5305f1"
+    },
+    {
+      "file": "slide_07.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_07.svg",
+      "exists": true,
+      "errors": [
+        "<text> (x=430.36, y=193.6; text='Batch Prep Speed') exceeds owning frame <g id=\"shape-24\"> data-pptx-frame on the horizontal axis: estimated text (430.4, 180.0)-(577.3, 199.2), frame (430.4, 177.6)-(563.5, 202.2), overflow horizontal 10.3%; shorten or reflow the edited text, or enlarge its owning frame"
+      ],
+      "warnings": [],
+      "info": {
+        "output_page": 7,
+        "source_slide": 7,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 2,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 26,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": false,
+      "source_sha256": "be5f7998d0bbec0da046da2cb57c1e67a11c4af79b816e15255e5c5f5ef433a3"
+    },
+    {
+      "file": "slide_08.svg",
+      "path": "D:\\copy_jiit\\projects\\titanstack_fix_20261224\\authoring-svg-flat\\slide_08.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 8,
+        "source_slide": 8,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 4,
+        "fonts": [
+          "Consolas, sans-serif"
+        ],
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 14,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "cd4974191439bf601efa9b556827a01f3bb68229723cb3f1b5a20e4410916ee3"
+    }
+  ]
+}

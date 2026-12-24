@@ -1,0 +1,1 @@
+In the official two hundred flow test, seven automatically created rules stopped ninety-three percent of attacks with zero bytes sent to the cloud and all twenty-nine automated tests passing. Designed for defense teams, banks, hospitals, and campuses, it grows smoothly from hackathon testing to blocking entire attacker groups and plugging straight into live routers.

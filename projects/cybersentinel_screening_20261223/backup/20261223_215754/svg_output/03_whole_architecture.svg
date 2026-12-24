@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial">
+  <rect width="1280" height="720" fill="#DADADA" />
+  <image href="../images/s03_lego_arch_base.jpg" x="64" y="44" width="1152" height="648" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <g id="header" data-pptx-bounds="776 30 440.5 176.5">
+    <text x="776" y="41.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1" font-weight="bold" font-style="normal" fill="#0F766E">WHOLE SYSTEM ARCHITECTURE · 8 STAGES</text>
+    <text x="776" y="75.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">8-Agent Autonomous Pipeline</text>
+    <text x="776" y="105.2" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#334155">Strictly causal Fast Path (Stages 1–7) escalates edge<tspan x="776" dy="24">threats to air-gapped Llama (Stage 8).</tspan></text>
+    <rect x="1136" y="178" width="80" height="28" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+    <text x="1176" y="197.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">03 / 08</text>
+  </g>
+  <g id="stages-above" data-pptx-bounds="246 58.2 985.02 383.8" font-size="17" font-style="normal" text-anchor="start">
+    <text x="960" y="413.65" font-weight="bold" fill="#B91C1C">1. Polars Rust Sanitizer</text>
+    <text x="960" y="436.05" font-weight="normal" fill="#0F172A">78 feats cleaned &amp; seq (&lt;1.5 ms).</text>
+    <text x="734" y="268.15" font-weight="bold" fill="#6D28D9">3. A1 Threat Classifier</text>
+    <text x="734" y="290.55" font-weight="normal" fill="#0F172A">Balanced XGBoost (99.998%<tspan x="734" dy="25.5">acc).</tspan></text>
+    <text x="498" y="171.65" font-weight="bold" fill="#0369A1">5. A6 Autoencoder &amp; PSI</text>
+    <text x="498" y="194.05" font-weight="normal" fill="#0F172A">Benign PyTorch AE + drift alert.</text>
+    <text x="246" y="72.65" font-weight="bold" fill="#C2410C">7. A7 Guard &amp; A5 Defense</text>
+    <text x="246" y="95.05" font-weight="normal" fill="#0F172A">Allowlist + 1x→4x→20x backoff.</text>
+  </g>
+  <g id="stages-below" data-pptx-bounds="48 318 923.96 378.8" font-size="17" font-style="normal" text-anchor="start">
+    <text x="716" y="668.45" font-weight="bold" fill="#BE185D">2. O(1) Policy Gate</text>
+    <text x="716" y="690.85" font-weight="normal" fill="#0F172A">Min-heap evict; instant BLOCK.</text>
+    <text x="468" y="584.45" font-weight="bold" fill="#1D4ED8">4. A2 Anomaly Scorer</text>
+    <text x="468" y="606.85" font-weight="normal" fill="#0F172A">240k Benign IsoForest + Z-score.</text>
+    <text x="256" y="454.45" font-weight="bold" fill="#15803D">6. A3 Fusion &amp; A4 Deque</text>
+    <text x="256" y="476.85" font-weight="normal" fill="#0F172A">Consensus + UTC epoch<tspan x="256" dy="25.5">clusters.</tspan></text>
+    <text x="48" y="332.45" font-weight="bold" fill="#92400E">8. A8 Offline Llama</text>
+    <text x="48" y="354.85" font-weight="normal" fill="#0F172A">QLoRA 3B MITRE &amp; nftables.</text>
+  </g>
+  <g id="lane-legend" data-pptx-bounds="47.4 527.4 413.2 145.2">
+    <rect x="48" y="528" width="412" height="144" rx="10" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="64" y="553.9" font-size="14" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F766E">EXECUTION LANES</text>
+    <text x="64" y="582.45" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="64" dy="0"><tspan fill="#0F172A" font-weight="bold">Stages 1–7 (Fast Path): </tspan><tspan fill="#334155">&lt;1 ms/flow · all traffic</tspan></tspan><tspan x="64" dy="25.5"><tspan fill="#C2410C" font-weight="bold">Stage 8 (Slow Path): </tspan><tspan fill="#334155">Async 127.0.0.1 ·</tspan></tspan><tspan x="64" dy="25.5"><tspan fill="#334155">escalated</tspan></tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 718.43 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CyberSentinel X v2.0 · Every stage enforces strict temporal causality (act_seq &lt; t &lt;= exp_seq)</text>
+  </g>
+</svg>

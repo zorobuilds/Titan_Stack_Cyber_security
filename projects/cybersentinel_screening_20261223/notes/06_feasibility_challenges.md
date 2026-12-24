@@ -1,0 +1,1 @@
+CyberSentinel X runs comfortably on a standard laptop GPU with three point seven gigabytes of memory or on CPU with zero cloud bills. By balancing training on rare attacks, protecting safe IPs like DNS, fixing midnight timers, and keeping AI in the background, our model achieved ninety-nine point nine nine eight percent accuracy across one hundred fourteen thousand test flows.

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI">
+  <defs>
+    <linearGradient x1="0.85355339" y1="0.14644661" x2="0.14644661" y2="0.85355339" id="gradient-1">
+      <stop offset="0%" stop-color="#050A16" />
+      <stop offset="100%" stop-color="#0A1328" />
+    </linearGradient>
+    <pattern id="pattern-1" data-pptx-pattern="smGrid" patternUnits="userSpaceOnUse" width="12" height="12">
+      <rect width="12" height="12" fill="#FFFFFF" fill-opacity="0" />
+      <path fill="none" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.22" d="M3 0V12 M9 0V12 M0 3H12 M0 9H12" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#gradient-1)" />
+  <g id="bg-grid" data-pptx-role="footer" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="url(#pattern-1)" stroke="none" />
+  </g>
+  <g id="slide-header" data-pptx-bounds="70.5 42 1138.25 81.1">
+    <text x="72" y="53.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#F59E0B">06 · ENGINEERING DEPTH</text>
+    <text x="72" y="98.3" font-size="38" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Hard Technical Challenges &amp; How We Solved Them</text>
+    <line x1="72" y1="121.6" x2="1208" y2="121.6" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="72" y1="121.6" x2="220" y2="121.6" fill="none" stroke="#F59E0B" stroke-width="3" stroke-opacity="1" />
+  </g>
+  <g id="challenge-1" data-pptx-bounds="70 153 597.6 119.21">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="72 153.6 595 118" fill="#0D1528" stroke="#334155" stroke-width="1.2">
+      <path d="M 72 153.6 L 647.33 153.6 L 667 173.27 L 667 271.6 L 72 271.6 Z" />
+    </g>
+    <line x1="72" y1="167.6" x2="72" y2="253.6" fill="none" stroke="#10B981" stroke-width="4" stroke-opacity="1" />
+    <text x="94" y="184.6" font-size="20" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#10B981">01 · Benign-Only Anomaly Baseline</text>
+    <text x="94" y="214.9" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">v1 IsoForest sampled attacks; v2 trains strictly on 240k BENIGN<tspan x="94" dy="27">flows + signed_log1p + RobustScaler.</tspan></text>
+  </g>
+  <g id="challenge-2" data-pptx-bounds="70 295 597.6 119.21">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="72 295.6 595 118" fill="#0D1528" stroke="#334155" stroke-width="1.2">
+      <path d="M 72 295.6 L 647.33 295.6 L 667 315.27 L 667 413.6 L 72 413.6 Z" />
+    </g>
+    <line x1="72" y1="309.6" x2="72" y2="395.6" fill="none" stroke="#00E5FF" stroke-width="4" stroke-opacity="1" />
+    <text x="94" y="326.6" font-size="20" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#00E5FF">02 · O(1) Deque &amp; Cross-Midnight</text>
+    <text x="94" y="356.9" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Replaced O(H) scans with per-IP deques, min-heap policy expiry,<tspan x="94" dy="27">and unified UTC epoch parsing.</tspan></text>
+  </g>
+  <g id="challenge-3" data-pptx-bounds="70 437 597.6 119.2">
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="72 437.6 595 118" fill="#0D1528" stroke="#334155" stroke-width="1.2">
+      <path d="M 72 437.6 L 647.33 437.6 L 667 457.27 L 667 555.6 L 72 555.6 Z" />
+    </g>
+    <line x1="72" y1="451.6" x2="72" y2="537.6" fill="none" stroke="#A855F7" stroke-width="4" stroke-opacity="1" />
+    <text x="94" y="468.6" font-size="20" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#A855F7">03 · Polars Inf/NaN &amp; Guardrail</text>
+    <text x="94" y="498.9" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Clamped +/-Inf in Rust (&lt;1.5ms) and added A7 allowlist guard to<tspan x="94" dy="27">prevent self-inflicted DoS.</tspan></text>
+  </g>
+  <g id="eval-f1-card" data-pptx-bounds="691.4 147 517.2 453.2">
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="692 147.6 516 452" fill="#131F38" stroke="#334155" stroke-width="1.2">
+      <path d="M 692 222.93 A 75.33 75.33 0 0 1 767.33 147.6 L 1132.67 147.6 A 75.33 75.33 0 0 1 1208 222.93 L 1208 524.27 A 75.33 75.33 0 0 1 1132.67 599.6 L 767.33 599.6 A 75.33 75.33 0 0 1 692 524.27 Z" />
+    </g>
+    <text x="712" y="178.6" font-size="20" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Held-Out Eval F1-Score (114,185 Flows)</text>
+  </g>
+  <g id="eval-f1-chart" data-pptx-bounds="704 203.6 492 384" font-size="16" fill="#F8FAFC" text-anchor="start" font-weight="normal" font-style="normal" letter-spacing="0" stroke="none" stroke-width="1" fill-opacity="1" stroke-opacity="1" data-pptx-replace-with="chart" data-pptx-fallback-sha256="81f8e54e8b534d7529bf61d87e546a029d7b8031f3640f668859ec8ebf97f836"><metadata type="application/json">{"x":704,"y":203.6,"width":492,"height":384,"style":{"colors":["#10B981"],"font_family":"Segoe UI","axis_font_size":16,"axis_title_font_size":16,"legend_font_size":16},"categories":["BRUTE_FORCE","DDOS","BENIGN","DOS","PORT_SCAN"],"axis_titles":{"value":"Eval F1-Score (%)"},"plot_area":{"x":884.99,"y":218.0,"width":258.36,"height":304.8},"axes":{"category":{"label_position":"low","color":"#F8FAFC"},"value":{"minimum":0.0,"maximum":125.0,"major_unit":25.0,"number_format":"0\"%\"","label_position":"high","major_gridlines":false,"color":"#94A3B8","cross_between":"between"}},"type":"bar","grouping":"clustered","gap_width":80,"overlap":-12,"series":[{"name":"F1-Score (%)","values":[100.0,100.0,99.998,99.998,99.997]}],"data_labels":{"show_value":true,"number_format":"0.000\"%\"","position":"outside_end","font_size":16,"color":"#F8FAFC","bold":true},"name":"eval-f1-chart"}</metadata><g id="eval-f1-chart-chartArea"><!-- chart-plot-area: object=eval-f1-chart x=884.99 y=218 width=258.36 height=304.8 --><g id="eval-f1-chart-value-axis"><text x="950" y="580.4" text-anchor="middle" fill="#10B981" font-weight="bold">Eval F1-Score (%)</text><text x="884.99" y="548.4" text-anchor="middle" fill="#94A3B8">0%</text><line x1="884.99" x2="884.99" y1="218" y2="522.8" stroke="#94A3B8" stroke-width="1.35" /><text x="936.66" y="548.4" text-anchor="middle" fill="#94A3B8">25%</text><text x="988.33" y="548.4" text-anchor="middle" fill="#94A3B8">50%</text><text x="1040" y="548.4" text-anchor="middle" fill="#94A3B8">75%</text><text x="1091.67" y="548.4" text-anchor="middle" fill="#94A3B8">100%</text><text x="1143.35" y="548.4" text-anchor="middle" fill="#94A3B8">125%</text></g><g id="eval-f1-chart-grid" /><g id="eval-f1-chart-categories"><text x="704" y="252.48">BRUTE_FORCE</text><text x="704" y="313.44">DDOS</text><text x="704" y="374.4">BENIGN</text><text x="704" y="435.36">DOS</text><text x="704" y="496.32">PORT_SCAN</text></g><g id="eval-f1-chart-bars"><rect x="884.99" y="231.55" width="206.69" height="33.87" fill="#10B981" /><rect x="884.99" y="292.51" width="206.69" height="33.87" fill="#10B981" /><rect x="884.99" y="353.47" width="206.68" height="33.87" fill="#10B981" /><rect x="884.99" y="414.43" width="206.68" height="33.87" fill="#10B981" /><rect x="884.99" y="475.39" width="206.68" height="33.87" fill="#10B981" /><text x="1099.67" y="252.48" font-weight="bold">100.000%</text><text x="1099.67" y="313.44" font-weight="bold">100.000%</text><text x="1099.67" y="374.4" font-weight="bold">99.998%</text><text x="1099.67" y="435.36" font-weight="bold">99.998%</text><text x="1099.67" y="496.32" font-weight="bold">99.997%</text></g></g></g>
+  <g id="slide-footer" data-pptx-role="footer" data-pptx-bounds="71.5 671.5 1137 24.1">
+    <line x1="72" y1="672" x2="1208" y2="672" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="691.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">CYBERSENTINEL X v2.0 · JAYPEE AGENTIC AI SUMMIT 2026 (TRACK 1)</text>
+    <text x="1208" y="691.05" font-size="13" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#00E5FF">06 / 08</text>
+  </g>
+</svg>

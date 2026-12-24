@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial">
+  <defs>
+    <linearGradient x1="0" y1="0.5" x2="1" y2="0.5" id="gradient-1">
+      <stop offset="0%" stop-color="#070B14" stop-opacity="0.65" />
+      <stop offset="16%" stop-color="#070B14" stop-opacity="0.585" />
+      <stop offset="34%" stop-color="#070B14" stop-opacity="0.468" />
+      <stop offset="52%" stop-color="#070B14" stop-opacity="0.312" />
+      <stop offset="70%" stop-color="#070B14" stop-opacity="0.1625" />
+      <stop offset="86%" stop-color="#070B14" stop-opacity="0.052" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#070B14" />
+  <image href="../images/s07_impact_network.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <rect x="0" y="0" width="860" height="720" id="scrim-1" data-pptx-role="decoration" fill="url(#gradient-1)" />
+  <g id="header" data-pptx-bounds="62.75 28 1154 92.45">
+    <text x="64" y="39.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#06B6D4">SLIDE 07 · IMPACT, BENEFITS &amp; SCALABILITY</text>
+    <text x="64" y="75.5" font-size="30" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Verified Defense Impact &amp; Enterprise Scale Path</text>
+    <text x="64" y="103.6" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#CBD5E1">Zero-egress autonomous protection moving seamlessly from hackathon benchmark to live SOC infrastructure.</text>
+    <rect x="1136" y="30" width="80" height="30" rx="15" fill="#0D1526" stroke="#1E3A5F" stroke-width="1" />
+    <text x="1176" y="50.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#22D3EE">07 / 08</text>
+    <line x1="64" y1="119.2" x2="1216" y2="119.2" fill="none" stroke="#1E3A5F" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="64" y1="119.2" x2="240" y2="119.2" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-opacity="1" />
+  </g>
+  <g id="impact-kpis" data-pptx-bounds="63.4 136.4 729.2 115.2">
+    <rect x="64" y="137" width="170" height="114" rx="10" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="76" y1="147" x2="222" y2="147" fill="none" stroke="#10B981" stroke-width="2.5" stroke-opacity="1" />
+    <text x="76" y="179.1" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#10B981">93%</text>
+    <text x="76" y="205.75" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Malicious Blocked</text>
+    <text x="76" y="226.05" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">93/100 in 200-flow test</text>
+    <rect x="250" y="137" width="170" height="114" rx="10" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="262" y1="147" x2="408" y2="147" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="1" />
+    <text x="262" y="179.1" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#22D3EE">&lt;1.5 ms</text>
+    <text x="262" y="205.75" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Rust Sanitization</text>
+    <text x="262" y="226.05" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">78 features via Polars</text>
+    <rect x="436" y="137" width="170" height="114" rx="10" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="448" y1="147" x2="594" y2="147" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-opacity="1" />
+    <text x="448" y="179.1" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#0EA5E9">0 Bytes</text>
+    <text x="448" y="205.75" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Cloud Egress</text>
+    <text x="448" y="226.05" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">100% air-gapped<tspan x="448" dy="19.5">runtime</tspan></text>
+    <rect x="622" y="137" width="170" height="114" rx="10" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="634" y1="147" x2="780" y2="147" fill="none" stroke="#F97316" stroke-width="2.5" stroke-opacity="1" />
+    <text x="634" y="179.1" font-size="26" text-anchor="start" font-weight="bold" font-style="normal" fill="#F97316">29 / 29</text>
+    <text x="634" y="205.75" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Pytest Passing</text>
+    <text x="634" y="226.05" font-size="13" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">Verified in 12.46s</text>
+  </g>
+  <g id="target-audience" data-pptx-bounds="63.4 264.4 729.2 109.2">
+    <rect x="64" y="265" width="728" height="108" rx="10" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.2" />
+    <use data-icon="tabler-outline/shield" x="84" y="285" size="26" fill="#22D3EE" stroke-width="2" />
+    <text x="122" y="294.9" font-size="14" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#22D3EE">TARGET AUDIENCE &amp; MEASURABLE BENEFITS</text>
+    <text x="122" y="322.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">Air-gapped Defense/Gov SOCs, FinTech &amp; campus NOCs gain sub-ms<tspan x="122" dy="27">containment without exposing topologies to cloud APIs.</tspan></text>
+  </g>
+  <g id="scalability-tiers" data-pptx-bounds="63.5 389 729 214.5">
+    <text x="64" y="400.9" font-size="14" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#10B981">SCALABILITY &amp; DEPLOYMENT PATH</text>
+    <rect x="64" y="415" width="728" height="52" rx="8" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1" />
+    <rect x="64" y="425" width="4" height="32" rx="2" fill="#06B6D4" stroke="none" />
+    <text x="80" y="446.25" font-size="14" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#06B6D4">MODE 1 · COMPETITION</text>
+    <text x="308" y="447.75" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">Strict SOURCE_IP 25-flow TTL &amp; 4 verified CSVs.</text>
+    <rect x="64" y="483" width="728" height="52" rx="8" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1" />
+    <rect x="64" y="493" width="4" height="32" rx="2" fill="#0EA5E9" stroke="none" />
+    <text x="80" y="514.25" font-size="14" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0EA5E9">MODE 2 · PRODUCTION</text>
+    <text x="308" y="501.7" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">Config switch unlocks /24 CIDR, 1x→4x→20x backoff<tspan x="308" dy="27">&amp; A7.</tspan></text>
+    <rect x="64" y="551" width="728" height="52" rx="8" fill="#0D1526" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1" />
+    <rect x="64" y="561" width="4" height="32" rx="2" fill="#10B981" stroke="none" />
+    <text x="80" y="582.25" font-size="14" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#10B981">PHASE 4 · LIVE INGRESS</text>
+    <text x="308" y="583.75" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">NFStream / eBPF NIC capture + safe nftables hook.</text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 875.08 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">CyberSentinel X v2.0 · Official 200-flow replay: 7 causal policies (POL-001..POL-007), 93% malicious flows blocked</text>
+  </g>
+</svg>

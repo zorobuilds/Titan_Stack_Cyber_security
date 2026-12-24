@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI">
+  <defs>
+    <marker id="marker-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0369A1" />
+    </marker>
+    <marker id="marker-2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626" />
+    </marker>
+    <marker id="marker-3" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
+    </marker>
+    <marker id="marker-4" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7C3AED" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="bg-grid" data-pptx-role="background" data-pptx-bounds="0 0 1280 720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45">
+    <line x1="80" y1="0" x2="80" y2="720" />
+    <line x1="160" y1="0" x2="160" y2="720" />
+    <line x1="240" y1="0" x2="240" y2="720" />
+    <line x1="320" y1="0" x2="320" y2="720" />
+    <line x1="400" y1="0" x2="400" y2="720" />
+    <line x1="480" y1="0" x2="480" y2="720" />
+    <line x1="560" y1="0" x2="560" y2="720" />
+    <line x1="640" y1="0" x2="640" y2="720" />
+    <line x1="720" y1="0" x2="720" y2="720" />
+    <line x1="800" y1="0" x2="800" y2="720" />
+    <line x1="880" y1="0" x2="880" y2="720" />
+    <line x1="960" y1="0" x2="960" y2="720" />
+    <line x1="1040" y1="0" x2="1040" y2="720" />
+    <line x1="1120" y1="0" x2="1120" y2="720" />
+    <line x1="1200" y1="0" x2="1200" y2="720" />
+    <line x1="0" y1="80" x2="1280" y2="80" />
+    <line x1="0" y1="160" x2="1280" y2="160" />
+    <line x1="0" y1="240" x2="1280" y2="240" />
+    <line x1="0" y1="320" x2="1280" y2="320" />
+    <line x1="0" y1="400" x2="1280" y2="400" />
+    <line x1="0" y1="480" x2="1280" y2="480" />
+    <line x1="0" y1="560" x2="1280" y2="560" />
+    <line x1="0" y1="640" x2="1280" y2="640" />
+  </g>
+  <g id="slide-header" data-pptx-bounds="70.5 42 1138.25 81.1">
+    <text x="72" y="53.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#0369A1">03 · END-TO-END WORKFLOWS</text>
+    <text x="72" y="98.3" font-size="38" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">Causal Packet Flow &amp; Multi-Agent Decision Flowchart</text>
+    <line x1="72" y1="121.6" x2="1208" y2="121.6" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="72" y1="121.6" x2="220" y2="121.6" fill="none" stroke="#0369A1" stroke-width="3" stroke-opacity="1" />
+  </g>
+  <g id="brilliant-flow-card" data-pptx-bounds="71.3 142.9 569.4 497.4">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="72 143.6 568 496" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4">
+      <path d="M 72 226.27 A 82.67 82.67 0 0 1 154.67 143.6 L 557.33 143.6 A 82.67 82.67 0 0 1 640 226.27 L 640 556.93 A 82.67 82.67 0 0 1 557.33 639.6 L 154.67 639.6 A 82.67 82.67 0 0 1 72 556.93 Z" />
+    </g>
+    <text x="92" y="170.9" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0369A1">CAUSAL REPLAY &amp; USER WORKFLOW</text>
+    <image href="../images/user_data_flow.png" x="84" y="193.6" width="544" height="412" preserveAspectRatio="xMidYMid meet" />
+  </g>
+  <g id="agent-flowchart" data-pptx-bounds="657.3 142.9 551.4 497.4">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="658 143.6 550 496" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4">
+      <path d="M 658 226.27 A 82.67 82.67 0 0 1 740.67 143.6 L 1125.33 143.6 A 82.67 82.67 0 0 1 1208 226.27 L 1208 556.93 A 82.67 82.67 0 0 1 1125.33 639.6 L 740.67 639.6 A 82.67 82.67 0 0 1 658 556.93 Z" />
+    </g>
+    <text x="678" y="170.9" font-size="18" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">AGENT DECISION &amp; ESCALATION FLOWCHART</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="682 203.6 224 54" fill="#F1F5F9" stroke="#0369A1" stroke-width="1.5">
+      <path d="M 718.04 203.6 L 869.96 203.6 A 36.04 27 0 0 1 869.96 257.6 L 718.04 257.6 A 36.04 27 0 0 1 718.04 203.6 Z" />
+    </g>
+    <text x="794" y="237.35" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">Flow + 78 Feats</text>
+    <line x1="906" y1="230.6" x2="956" y2="230.6" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-opacity="1" marker-end="url(#marker-1)" />
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartDecision" data-pptx-frame="956 195.6 226 70" fill="#F1F5F9" stroke="#B45309" stroke-width="1.5">
+      <path d="M 956 230.6 L 1069 195.6 L 1182 230.6 L 1069 265.6 Z" />
+    </g>
+    <text x="1069" y="237.35" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#B45309">O(1) Gate?</text>
+    <line x1="956" y1="245.6" x2="800" y2="293.6" fill="none" stroke="#DC2626" stroke-width="2" stroke-opacity="1" marker-end="url(#marker-2)" />
+    <text x="790" y="271.2" font-size="16" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#DC2626">Matched</text>
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="682 293.6 224 56" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5">
+      <path d="M 718.04 293.6 L 869.96 293.6 A 36.04 28 0 0 1 869.96 349.6 L 718.04 349.6 A 36.04 28 0 0 1 718.04 293.6 Z" />
+    </g>
+    <text x="794" y="328.35" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#DC2626">Instant BLOCK</text>
+    <line x1="1069" y1="265.6" x2="1069" y2="293.6" fill="none" stroke="#059669" stroke-width="2.2" stroke-opacity="1" marker-end="url(#marker-3)" />
+    <text x="1078" y="282.2" font-size="16" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">Allowed</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartProcess" data-pptx-frame="956 293.6 226 56" fill="#F1F5F9" stroke="#059669" stroke-width="1.5">
+      <path d="M 956 293.6 L 1182 293.6 L 1182 349.6 L 956 349.6 Z" />
+    </g>
+    <text x="1069" y="328.35" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">A1 + A2 + A6 ML</text>
+    <line x1="1069" y1="349.6" x2="1069" y2="379.6" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-opacity="1" marker-end="url(#marker-1)" />
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartDecision" data-pptx-frame="944 379.6 250 74" fill="#F1F5F9" stroke="#0369A1" stroke-width="1.5">
+      <path d="M 944 416.6 L 1069 379.6 L 1194 416.6 L 1069 453.6 Z" />
+    </g>
+    <text x="1069" y="423.35" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0369A1">A3 Fusion?</text>
+    <line x1="944" y1="416.6" x2="906" y2="416.6" fill="none" stroke="#059669" stroke-width="2.2" stroke-opacity="1" marker-end="url(#marker-3)" />
+    <text x="794" y="393.2" font-size="16" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#059669">Agreed</text>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartProcess" data-pptx-frame="682 409.6 224 72" fill="#F1F5F9" stroke="#059669" stroke-width="1.5">
+      <path d="M 682 409.6 L 906 409.6 L 906 481.6 L 682 481.6 Z" />
+    </g>
+    <text x="794" y="438.85" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">A4 Deque<tspan x="794" dy="27">A7+A5 Policy</tspan></text>
+    <line x1="1069" y1="453.6" x2="1069" y2="507.6" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-opacity="1" marker-end="url(#marker-4)" />
+    <text x="1078" y="481.2" font-size="16" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#7C3AED">Disagreed /<tspan x="1078" dy="24">Zero-Day</tspan></text>
+    <g id="preset-9" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="flowChartTerminator" data-pptx-frame="682 507.6 500 82" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6">
+      <path d="M 762.44 507.6 L 1101.56 507.6 A 80.44 41 0 0 1 1101.56 589.6 L 762.44 589.6 A 80.44 41 0 0 1 762.44 507.6 Z" />
+    </g>
+    <text x="932" y="541.85" font-size="18" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">Async Agent 8: Offline Llama-3.2-3B<tspan x="932" dy="27">MITRE ATT&amp;CK + nftables / Suricata</tspan></text>
+  </g>
+  <g id="slide-footer" data-pptx-role="footer" data-pptx-bounds="71.5 671.5 1137 24.1">
+    <line x1="72" y1="672" x2="1208" y2="672" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="691.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CYBERSENTINEL X v2.0 · JAYPEE AGENTIC AI SUMMIT 2026 (TRACK 1)</text>
+    <text x="1208" y="691.05" font-size="13" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#0369A1">03 / 07</text>
+  </g>
+</svg>

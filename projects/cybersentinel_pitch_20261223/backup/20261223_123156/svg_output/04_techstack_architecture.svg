@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI">
+  <defs>
+    <marker id="marker-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00E5FF" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#060B18" />
+  <image href="../images/canva_bg_s4_3ddeck.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <g id="bg-scrim" data-pptx-role="footer" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="#060913" stroke="none" fill-opacity="0.3" />
+  </g>
+  <g id="slide-header" data-pptx-bounds="70.5 42 1138.25 81.1">
+    <text x="72" y="53.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#00E5FF">04 · TECH STACK &amp; ARCHITECTURE</text>
+    <text x="72" y="98.3" font-size="38" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Full-Stack Pipeline: Rust, ML/Llama &amp; 3D Deck</text>
+    <line x1="72" y1="121.6" x2="1208" y2="121.6" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="72" y1="121.6" x2="220" y2="121.6" fill="none" stroke="#00E5FF" stroke-width="3" stroke-opacity="1" />
+  </g>
+  <g id="brilliant-arch-diagram" data-pptx-bounds="72 139.6 1136 437">
+    <image href="../images/system_architecture.png" x="72" y="139.6" width="1136" height="437" preserveAspectRatio="xMidYMid meet" />
+  </g>
+  <g id="tech-stack-pipeline" data-pptx-bounds="70.25 584.25 1139.5 76.45">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="72 586 266 74" fill="#131F38" stroke="#F59E0B" stroke-width="1.4">
+      <path d="M 72 586 L 325.67 586 L 338 598.33 L 338 660 L 72 660 Z" />
+    </g>
+    <line x1="72" y1="586" x2="338" y2="586" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-opacity="1" />
+    <text x="86" y="610.3" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">1. Polars + PyArrow</text>
+    <text x="86" y="638.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Rust · 78 feats &lt;1.5ms</text>
+    <line x1="340" y1="623" x2="360" y2="623" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="1" marker-end="url(#marker-1)" />
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="362 586 266 74" fill="#131F38" stroke="#10B981" stroke-width="1.4">
+      <path d="M 362 586 L 615.67 586 L 628 598.33 L 628 660 L 362 660 Z" />
+    </g>
+    <line x1="362" y1="586" x2="628" y2="586" fill="none" stroke="#10B981" stroke-width="3.5" stroke-opacity="1" />
+    <text x="376" y="610.3" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">2. XGBoost + PyTorch</text>
+    <text x="376" y="638.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">IsoForest · AE · Deque</text>
+    <line x1="630" y1="623" x2="650" y2="623" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="1" marker-end="url(#marker-1)" />
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="652 586 266 74" fill="#131F38" stroke="#A855F7" stroke-width="1.4">
+      <path d="M 652 586 L 905.67 586 L 918 598.33 L 918 660 L 652 660 Z" />
+    </g>
+    <line x1="652" y1="586" x2="918" y2="586" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-opacity="1" />
+    <text x="666" y="610.3" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">3. QLoRA Llama-3.2</text>
+    <text x="666" y="638.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">127.0.0.1 · Pydantic</text>
+    <line x1="920" y1="623" x2="940" y2="623" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-opacity="1" marker-end="url(#marker-1)" />
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="942 586 266 74" fill="#131F38" stroke="#00E5FF" stroke-width="1.4">
+      <path d="M 942 586 L 1195.67 586 L 1208 598.33 L 1208 660 L 942 660 Z" />
+    </g>
+    <line x1="942" y1="586" x2="1208" y2="586" fill="none" stroke="#00E5FF" stroke-width="3.5" stroke-opacity="1" />
+    <text x="956" y="610.3" font-size="18" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">4. FastAPI + Three.js</text>
+    <text x="956" y="638.45" font-size="17" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">React 19 · WebSockets</text>
+  </g>
+  <g id="slide-footer" data-pptx-role="footer" data-pptx-bounds="71.5 671.5 1137 24.1">
+    <line x1="72" y1="672" x2="1208" y2="672" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="691.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">CYBERSENTINEL X v2.0 · JAYPEE AGENTIC AI SUMMIT 2026 (TRACK 1)</text>
+    <text x="1208" y="691.05" font-size="13" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#00E5FF">04 / 07</text>
+  </g>
+</svg>

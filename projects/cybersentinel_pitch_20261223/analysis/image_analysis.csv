@@ -1,0 +1,10 @@
+No,Filename,Width,Height,AspectRatio,PixelAspectRatio,SourceDisplayRatio,RatioSource,Format,HasTransparentPixels,UsageCount,DisplayRatioVariants,AssetKind,SvgRenderable,PptxNativeSupported,SizeKB,Category
+1,canva_bg_neural.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,630.4,Wide landscape
+2,canva_bg_s2_duallane.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,491.6,Wide landscape
+3,canva_bg_s3_blueprint.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,449.2,Wide landscape
+4,canva_bg_s4_3ddeck.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,553.5,Wide landscape
+5,canva_bg_s5_benchmarks.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,503.0,Wide landscape
+6,canva_bg_s6_network.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,566.8,Wide landscape
+7,canva_bg_s7_closing.png,1280,720,1.78,1.78,,native,PNG,False,1,,bitmap,True,True,388.6,Wide landscape
+8,system_architecture.png,2244,864,2.60,2.60,,native,PNG,True,1,,bitmap,True,True,201.6,Ultra-wide
+9,user_data_flow.png,1124,844,1.33,1.33,,native,PNG,True,1,,bitmap,True,True,106.6,Standard landscape

@@ -1,0 +1,1 @@
+On the left is our working three-D Command Deck with twelve built-in screens and AI chat, ready to launch with a single Python command. Backed by CICIDS2017 datasets, MITRE threat guides, and twenty-nine passing tests, CyberSentinel X is ready for your questions and live demo.

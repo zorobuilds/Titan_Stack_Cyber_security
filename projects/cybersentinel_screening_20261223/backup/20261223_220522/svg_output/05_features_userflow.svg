@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial">
+  <defs>
+    <marker id="user-journey--arrow" orient="auto" markerWidth="5" markerHeight="5" refX="5" refY="2.5">
+      <path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#CBD5E1" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="header" data-pptx-bounds="62.75 24 1154 90.05">
+    <text x="64" y="35.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.3" font-weight="bold" font-style="normal" fill="#0284C7">SLIDE 05 · KEY FEATURES &amp; USER FLOW</text>
+    <text x="64" y="69.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">End-to-End Analyst Journey &amp; Core MVP Capabilities</text>
+    <text x="64" y="97.2" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#334155">From raw telemetry upload to real-time 3D bot visualization, AI incident briefs, and exportable firewall rules.</text>
+    <rect x="1136" y="26" width="80" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+    <text x="1176" y="46.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">05 / 08</text>
+    <line x1="64" y1="112.8" x2="1216" y2="112.8" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="64" y1="112.8" x2="240" y2="112.8" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-opacity="1" />
+  </g>
+  <g id="user-journey" data-pptx-bounds="64 124 1152 242" stroke="none" stroke-width="1" text-anchor="start" font-weight="normal" font-style="normal" letter-spacing="0">
+    <g id="user-journey--edge-1" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 24 0" data-pptx-shape-name="step1 → step2" fill="none" stroke="#CBD5E1" stroke-width="2" transform="matrix(1 0 0 1 354.41 245)">
+      <path d="M 0 0 L 24 0" marker-end="url(#user-journey--arrow)" />
+    </g>
+    <g id="user-journey--edge-2" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 24 0" data-pptx-shape-name="step2 → step3" fill="none" stroke="#CBD5E1" stroke-width="2" transform="matrix(1 0 0 1 661.59 245)">
+      <path d="M 0 0 L 24 0" marker-end="url(#user-journey--arrow)" />
+    </g>
+    <g id="user-journey--edge-3" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 24 0" data-pptx-shape-name="step3 → step4" fill="none" stroke="#CBD5E1" stroke-width="2" transform="matrix(1 0 0 1 948.87 245)">
+      <path d="M 0 0 L 24 0" marker-end="url(#user-journey--arrow)" />
+    </g>
+    <g id="user-journey--node-1">
+      <circle cx="209.2" cy="168.05" r="39" fill="#B3DAEE" id="user-journey--shape-1" />
+      <circle cx="209.2" cy="168.05" r="34.77" fill="#FFFFFF" />
+      <circle cx="209.2" cy="168.05" r="32.5" fill="#0284C7" />
+      <use x="191.65" y="150.5" width="35.1" height="35.1" fill="#080D12" data-icon="tabler-outline/file-upload" stroke-width="2" />
+      <text x="209.2" y="237.35" fill="#0378B5" font-size="18" font-weight="bold" text-anchor="middle">STEP 01</text>
+      <text x="209.2" y="267.8" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">Ingest &amp; Sanitize</text>
+      <text x="209.2" y="297.75" fill="#334155" font-size="18" text-anchor="middle">CSV / Parquet / PCAP<tspan x="209.2" dy="25.2">cleaned by Polars Rust</tspan><tspan x="209.2" dy="25.2">(&lt;1.5 ms).</tspan></text>
+    </g>
+    <g id="user-journey--node-2">
+      <circle cx="520" cy="180.65" r="39" fill="#BED0F9" id="user-journey--shape-2" />
+      <circle cx="520" cy="180.65" r="34.77" fill="#FFFFFF" />
+      <circle cx="520" cy="180.65" r="32.5" fill="#2563EB" />
+      <use x="502.45" y="163.1" width="35.1" height="35.1" fill="#FFFFFF" data-icon="tabler-outline/radar-2" stroke-width="2" />
+      <text x="520" y="249.95" fill="#2563EB" font-size="18" font-weight="bold" text-anchor="middle">STEP 02</text>
+      <text x="520" y="280.4" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">Causal Fast Scan</text>
+      <text x="520" y="310.35" fill="#334155" font-size="18" text-anchor="middle">Seq-sorted O(1) gate, ML<tspan x="520" dy="25.2">batch &amp; A4 deque clusters.</tspan></text>
+    </g>
+    <g id="user-journey--node-3">
+      <circle cx="817.23" cy="168.05" r="39" fill="#EDC6B6" id="user-journey--shape-3" />
+      <circle cx="817.23" cy="168.05" r="34.77" fill="#FFFFFF" />
+      <circle cx="817.23" cy="168.05" r="32.5" fill="#C2410C" />
+      <use x="799.68" y="150.5" width="35.1" height="35.1" fill="#FFFFFF" data-icon="tabler-outline/robot" stroke-width="2" />
+      <text x="817.23" y="237.35" fill="#C2410C" font-size="18" font-weight="bold" text-anchor="middle">STEP 03</text>
+      <text x="817.23" y="267.8" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">3D Deck &amp; Copilot</text>
+      <text x="817.23" y="297.75" fill="#334155" font-size="18" text-anchor="middle">Live 3D bots + Agent 8<tspan x="817.23" dy="25.2">Llama MITRE &amp; rule</tspan><tspan x="817.23" dy="25.2">brief.</tspan></text>
+    </g>
+    <g id="user-journey--node-4">
+      <circle cx="1094.44" cy="180.65" r="39" fill="#B4E0D2" id="user-journey--shape-4" />
+      <circle cx="1094.44" cy="180.65" r="34.77" fill="#FFFFFF" />
+      <circle cx="1094.44" cy="180.65" r="32.5" fill="#059669" />
+      <use x="1076.89" y="163.1" width="35.1" height="35.1" fill="#080D12" data-icon="tabler-outline/file-export" stroke-width="2" />
+      <text x="1094.44" y="249.95" fill="#067B58" font-size="18" font-weight="bold" text-anchor="middle">STEP 04</text>
+      <text x="1094.44" y="280.4" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">Export &amp; Contain</text>
+      <text x="1094.44" y="310.35" fill="#334155" font-size="18" text-anchor="middle">Download 4 CSVs or<tspan x="1094.44" dy="25.2">dry-run nftables rules.</tspan></text>
+    </g>
+  </g>
+  <g id="mvp-features" data-pptx-bounds="63.4 377.4 1153.2 297.2">
+    <rect x="64" y="378" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="64" y="394" width="4" height="108" rx="2" fill="#0284C7" stroke="none" />
+    <rect x="84" y="400" width="54" height="54" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2" />
+    <use data-icon="tabler-outline/clock-play" x="95" y="411" size="32" fill="#0284C7" stroke-width="2" />
+    <rect x="472" y="396" width="140" height="26" rx="13" fill="#E0F2FE" stroke="none" />
+    <use data-icon="tabler-outline/check" x="482" y="401" size="16" fill="#0284C7" stroke-width="2" />
+    <text x="502" y="413.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0284C7">CAUSAL SEQ</text>
+    <text x="152" y="412.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0284C7">01 STRICT CAUSAL REPLAY ENGINE</text>
+    <text x="152" y="443.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Zero future leakage (act_seq &lt; t &lt;= exp_seq) with<tspan x="152" dy="27">play, pause, step &amp; seek over /ws/replay.</tspan></text>
+    <rect x="652" y="378" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="652" y="394" width="4" height="108" rx="2" fill="#2563EB" stroke="none" />
+    <rect x="672" y="400" width="54" height="54" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+    <use data-icon="tabler-outline/cube" x="683" y="411" size="32" fill="#2563EB" stroke-width="2" />
+    <rect x="1060" y="396" width="140" height="26" rx="13" fill="#DBEAFE" stroke="none" />
+    <use data-icon="tabler-outline/network" x="1070" y="401" size="16" fill="#2563EB" stroke-width="2" />
+    <text x="1090" y="413.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#2563EB">THREE.JS 3D</text>
+    <text x="740" y="412.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#2563EB">02 3D WEBGL MULTI-AGENT DECK</text>
+    <text x="740" y="443.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">12 live React 19 + Three.js views with threat-reactive<tspan x="740" dy="27">alert bots and orbit controls.</tspan></text>
+    <rect x="64" y="534" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="64" y="550" width="4" height="108" rx="2" fill="#C2410C" stroke="none" />
+    <rect x="84" y="556" width="54" height="54" rx="12" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2" />
+    <use data-icon="tabler-outline/shield-check" x="95" y="567" size="32" fill="#C2410C" stroke-width="2" />
+    <rect x="472" y="552" width="140" height="26" rx="13" fill="#FFEDD5" stroke="none" />
+    <use data-icon="tabler-outline/lock" x="482" y="557" size="16" fill="#C2410C" stroke-width="2" />
+    <text x="502" y="569.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#C2410C">0 CLOUD BYTES</text>
+    <text x="152" y="568.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#C2410C">03 AIR-GAPPED INCIDENT COPILOT</text>
+    <text x="152" y="599.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Offline QLoRA Llama-3.2-3B drawer synthesizes<tspan x="152" dy="27">MITRE tags, Suricata &amp; nftables rules.</tspan></text>
+    <rect x="652" y="534" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="652" y="550" width="4" height="108" rx="2" fill="#059669" stroke="none" />
+    <rect x="672" y="556" width="54" height="54" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1.2" />
+    <use data-icon="tabler-outline/adjustments" x="683" y="567" size="32" fill="#059669" stroke-width="2" />
+    <rect x="1060" y="552" width="140" height="26" rx="13" fill="#D1FAE5" stroke="none" />
+    <use data-icon="tabler-outline/layers-union" x="1070" y="557" size="16" fill="#059669" stroke-width="2" />
+    <text x="1090" y="569.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">LIVE SWITCH</text>
+    <text x="740" y="568.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">04 DUAL-MODE GOVERNANCE</text>
+    <text x="740" y="599.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Toggle competition (SOURCE_IP) to production (/24<tspan x="740" dy="27">CIDR, 1x→4x→20x backoff, A7 guard).</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 774.25 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CyberSentinel X v2.0 · Lazy-loaded paginated APIs (include_features=false) keep browser UI responsive</text>
+  </g>
+</svg>

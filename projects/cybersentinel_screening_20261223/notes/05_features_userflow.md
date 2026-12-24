@@ -1,0 +1,1 @@
+Using CyberSentinel X takes four easy steps: upload a CSV or network file, let the fast AI scan every packet in strict time order, view live three-D bots and ask the local AI assistant why an alert fired, and export clean reports or safe block rules. Users can also switch between hackathon test mode and full company protection in one click.

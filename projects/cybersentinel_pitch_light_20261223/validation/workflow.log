@@ -1,0 +1,109 @@
+
+=== 2026-12-23T15:01:07.025Z NOTE id=7a01d10cff74 ===
+Project initialized: profile=quick; path=D:\copy_jiit\projects\cybersentinel_pitch_light_20261223
+
+=== 2026-12-23T15:02:22.745Z PYTHON run=520fa31adede ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--native-charts-and-tables", "--with-notes", "--no-animations", "--json"]
+
+=== 2026-12-23T15:02:24.916Z PYTHON run=3287c1e34620 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\data_visual_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223"]
+=== 2026-12-23T15:02:26.171Z END run=3287c1e34620 elapsed_ms=1254 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:02:26.498Z PYTHON run=f34bd0969002 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--quick-generate", "--no-animations", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T15:02:29.296Z END run=f34bd0969002 elapsed_ms=2798 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T15:02:29.422Z END run=520fa31adede elapsed_ms=6677 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:02:46.531Z PYTHON run=c329743dd1ea ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--native-charts-and-tables", "--with-notes", "--no-animations", "--json"]
+
+=== 2026-12-23T15:02:48.451Z PYTHON run=8d24d9e5b6a1 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\data_visual_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223"]
+=== 2026-12-23T15:02:50.152Z END run=8d24d9e5b6a1 elapsed_ms=1700 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:02:50.499Z PYTHON run=769a8f409160 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--quick-generate", "--no-animations", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T15:02:53.266Z END run=769a8f409160 elapsed_ms=2767 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:02:53.681Z PYTHON run=5847aeb57302 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 7/7 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T15:02:53.734Z END run=5847aeb57302 elapsed_ms=52 output_lines=16 retained=3 omitted=13 ===
+
+=== 2026-12-23T15:02:54.109Z PYTHON run=c07f73ddafaf ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--no-animations", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=7 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=1
+    [PPTX] D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\preview\draft.report.json
+=== 2026-12-23T15:02:58.453Z END run=c07f73ddafaf elapsed_ms=4343 output_lines=49 retained=6 omitted=43 ===
+
+=== 2026-12-23T15:02:59.153Z PYTHON run=dea618a32ef3 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T15:03:00.072Z END run=dea618a32ef3 elapsed_ms=918 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T15:03:00.122Z END run=c329743dd1ea elapsed_ms=13591 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:03:11.934Z PYTHON run=399bc89b9c50 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--native-charts-and-tables", "--with-notes", "--no-animations", "--json"]
+
+=== 2026-12-23T15:03:13.767Z PYTHON run=5cad7863602d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\data_visual_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223"]
+=== 2026-12-23T15:03:15.370Z END run=5cad7863602d elapsed_ms=1602 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:03:15.726Z PYTHON run=63eb1f363c27 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--quick-generate", "--no-animations", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T15:03:18.553Z END run=63eb1f363c27 elapsed_ms=2826 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:03:18.832Z PYTHON run=9d11481aee13 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 7/7 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T15:03:18.861Z END run=9d11481aee13 elapsed_ms=29 output_lines=16 retained=3 omitted=13 ===
+
+=== 2026-12-23T15:03:19.205Z PYTHON run=997908f80671 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--no-animations", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed quality_gate=passed slides=7 warning_categories=0
+    [PPTX] D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\preview\draft.report.json
+=== 2026-12-23T15:03:23.292Z END run=997908f80671 elapsed_ms=4086 output_lines=48 retained=5 omitted=43 ===
+
+=== 2026-12-23T15:03:23.940Z PYTHON run=e42efda68100 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T15:03:24.880Z END run=e42efda68100 elapsed_ms=940 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T15:03:24.920Z END run=399bc89b9c50 elapsed_ms=12986 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:03:31.020Z PYTHON run=339ef9cea2ff ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_pitch_light_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\exports\cybersentinel_pitch_light_20261223_203333_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_pitch_light_20261223\validation\cybersentinel_pitch_light_20261223_203333_native_charts_tables.report.json
+=== 2026-12-23T15:03:33.547Z END run=339ef9cea2ff elapsed_ms=2527 output_lines=2 retained=2 omitted=0 ===

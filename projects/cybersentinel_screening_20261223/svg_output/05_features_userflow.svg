@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial">
+  <defs>
+    <marker id="user-journey--arrow" orient="auto" markerWidth="5" markerHeight="5" refX="5" refY="2.5">
+      <path d="M 0 0 L 5 2.5 L 0 5 Z" fill="#CBD5E1" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="header" data-pptx-bounds="62.75 24 1154 90.05">
+    <text x="64" y="35.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.3" font-weight="bold" font-style="normal" fill="#0284C7">SLIDE 05 · KEY FEATURES &amp; USER FLOW</text>
+    <text x="64" y="69.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">How Users Operate CyberSentinel X</text>
+    <text x="64" y="97.2" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#334155">Four simple steps from uploading network logs to viewing 3D alerts and blocking attackers.</text>
+    <rect x="1136" y="26" width="80" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+    <text x="1176" y="46.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">05 / 08</text>
+    <line x1="64" y1="112.8" x2="1216" y2="112.8" fill="none" stroke="#E2E8F0" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="64" y1="112.8" x2="240" y2="112.8" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-opacity="1" />
+  </g>
+  <g id="user-journey" data-pptx-bounds="64 124 1152 242" stroke="none" stroke-width="1" text-anchor="start" font-weight="normal" font-style="normal" letter-spacing="0">
+    <g id="user-journey--edge-1" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 24 0" data-pptx-shape-name="step1 → step2" fill="none" stroke="#CBD5E1" stroke-width="2" transform="matrix(1 0 0 1 336.86 245)">
+      <path d="M 0 0 L 24 0" marker-end="url(#user-journey--arrow)" />
+    </g>
+    <g id="user-journey--edge-2" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 24 0" data-pptx-shape-name="step2 → step3" fill="none" stroke="#CBD5E1" stroke-width="2" transform="matrix(1 0 0 1 637.52 245)">
+      <path d="M 0 0 L 24 0" marker-end="url(#user-journey--arrow)" />
+    </g>
+    <g id="user-journey--edge-3" data-pptx-authoring="preset" data-pptx-object="connector" data-pptx-prst="straightConnector1" data-pptx-frame="0 0 24 0" data-pptx-shape-name="step3 → step4" fill="none" stroke="#CBD5E1" stroke-width="2" transform="matrix(1 0 0 1 920.89 245)">
+      <path d="M 0 0 L 24 0" marker-end="url(#user-journey--arrow)" />
+    </g>
+    <g id="user-journey--node-1">
+      <circle cx="200.43" cy="180.65" r="39" fill="#B3DAEE" id="user-journey--shape-1" />
+      <circle cx="200.43" cy="180.65" r="34.77" fill="#FFFFFF" />
+      <circle cx="200.43" cy="180.65" r="32.5" fill="#0284C7" />
+      <use x="182.88" y="163.1" width="35.1" height="35.1" fill="#080D12" data-icon="tabler-outline/file-upload" stroke-width="2" />
+      <text x="200.43" y="249.95" fill="#0378B5" font-size="18" font-weight="bold" text-anchor="middle">STEP 01</text>
+      <text x="200.43" y="280.4" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">Upload Logs</text>
+      <text x="200.43" y="310.35" fill="#334155" font-size="18" text-anchor="middle">Drop a CSV or network<tspan x="200.43" dy="25.2">file, or run the built-in test.</tspan></text>
+    </g>
+    <g id="user-journey--node-2">
+      <circle cx="499.19" cy="168.05" r="39" fill="#BED0F9" id="user-journey--shape-2" />
+      <circle cx="499.19" cy="168.05" r="34.77" fill="#FFFFFF" />
+      <circle cx="499.19" cy="168.05" r="32.5" fill="#2563EB" />
+      <use x="481.64" y="150.5" width="35.1" height="35.1" fill="#FFFFFF" data-icon="tabler-outline/radar-2" stroke-width="2" />
+      <text x="499.19" y="237.35" fill="#2563EB" font-size="18" font-weight="bold" text-anchor="middle">STEP 02</text>
+      <text x="499.19" y="267.8" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">Auto Scan</text>
+      <text x="499.19" y="297.75" fill="#334155" font-size="18" text-anchor="middle">Fast AI checks every<tspan x="499.19" dy="25.2">packet in order without</tspan><tspan x="499.19" dy="25.2">delay.</tspan></text>
+    </g>
+    <g id="user-journey--node-3">
+      <circle cx="791.2" cy="180.65" r="39" fill="#EDC6B6" id="user-journey--shape-3" />
+      <circle cx="791.2" cy="180.65" r="34.77" fill="#FFFFFF" />
+      <circle cx="791.2" cy="180.65" r="32.5" fill="#C2410C" />
+      <use x="773.65" y="163.1" width="35.1" height="35.1" fill="#FFFFFF" data-icon="tabler-outline/robot" stroke-width="2" />
+      <text x="791.2" y="249.95" fill="#C2410C" font-size="18" font-weight="bold" text-anchor="middle">STEP 03</text>
+      <text x="791.2" y="280.4" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">3D View &amp; AI</text>
+      <text x="791.2" y="310.35" fill="#334155" font-size="18" text-anchor="middle">Watch 3D bots react and<tspan x="791.2" dy="25.2">ask our local AI why.</tspan></text>
+    </g>
+    <g id="user-journey--node-4">
+      <circle cx="1080.44" cy="168.05" r="39" fill="#B4E0D2" id="user-journey--shape-4" />
+      <circle cx="1080.44" cy="168.05" r="34.77" fill="#FFFFFF" />
+      <circle cx="1080.44" cy="168.05" r="32.5" fill="#059669" />
+      <use x="1062.89" y="150.5" width="35.1" height="35.1" fill="#080D12" data-icon="tabler-outline/file-export" stroke-width="2" />
+      <text x="1080.44" y="237.35" fill="#067B58" font-size="18" font-weight="bold" text-anchor="middle">STEP 04</text>
+      <text x="1080.44" y="267.8" fill="#0F172A" font-size="19" font-weight="bold" text-anchor="middle">Block &amp; Export</text>
+      <text x="1080.44" y="297.75" fill="#334155" font-size="18" text-anchor="middle">Download clean CSV<tspan x="1080.44" dy="25.2">reports or safe block</tspan><tspan x="1080.44" dy="25.2">rules.</tspan></text>
+    </g>
+  </g>
+  <g id="mvp-features" data-pptx-bounds="63.4 377.4 1153.2 297.2">
+    <rect x="64" y="378" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="64" y="394" width="4" height="108" rx="2" fill="#0284C7" stroke="none" />
+    <rect x="84" y="400" width="54" height="54" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2" />
+    <use data-icon="tabler-outline/clock-play" x="95" y="411" size="32" fill="#0284C7" stroke-width="2" />
+    <rect x="462" y="396" width="150" height="26" rx="13" fill="#E0F2FE" stroke="none" />
+    <use data-icon="tabler-outline/check" x="472" y="401" size="16" fill="#0284C7" stroke-width="2" />
+    <text x="492" y="413.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0284C7">NO FUTURE LEAKS</text>
+    <text x="152" y="412.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#0284C7">01 FAIR TIME-ORDER REPLAY</text>
+    <text x="152" y="443.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Scans traffic strictly one step at a time with play,<tspan x="152" dy="27">pause, and speed controls.</tspan></text>
+    <rect x="652" y="378" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="652" y="394" width="4" height="108" rx="2" fill="#2563EB" stroke="none" />
+    <rect x="672" y="400" width="54" height="54" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+    <use data-icon="tabler-outline/cube" x="683" y="411" size="32" fill="#2563EB" stroke-width="2" />
+    <rect x="1050" y="396" width="150" height="26" rx="13" fill="#DBEAFE" stroke="none" />
+    <use data-icon="tabler-outline/network" x="1060" y="401" size="16" fill="#2563EB" stroke-width="2" />
+    <text x="1080" y="413.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#2563EB">3D DASHBOARD</text>
+    <text x="740" y="412.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#2563EB">02 LIVE 3D COMMAND DECK</text>
+    <text x="740" y="443.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">12 clear screens with interactive 3D bots that light up<tspan x="740" dy="27">red when an attack hits.</tspan></text>
+    <rect x="64" y="534" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="64" y="550" width="4" height="108" rx="2" fill="#C2410C" stroke="none" />
+    <rect x="84" y="556" width="54" height="54" rx="12" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2" />
+    <use data-icon="tabler-outline/shield-check" x="95" y="567" size="32" fill="#C2410C" stroke-width="2" />
+    <rect x="462" y="552" width="150" height="26" rx="13" fill="#FFEDD5" stroke="none" />
+    <use data-icon="tabler-outline/lock" x="472" y="557" size="16" fill="#C2410C" stroke-width="2" />
+    <text x="492" y="569.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#C2410C">100% OFFLINE</text>
+    <text x="152" y="568.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#C2410C">03 PRIVATE AI ASSISTANT</text>
+    <text x="152" y="599.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Built-in Llama explains each threat clearly and<tspan x="152" dy="27">suggests safe firewall rules.</tspan></text>
+    <rect x="652" y="534" width="564" height="140" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+    <rect x="652" y="550" width="4" height="108" rx="2" fill="#059669" stroke="none" />
+    <rect x="672" y="556" width="54" height="54" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1.2" />
+    <use data-icon="tabler-outline/adjustments" x="683" y="567" size="32" fill="#059669" stroke-width="2" />
+    <rect x="1050" y="552" width="150" height="26" rx="13" fill="#D1FAE5" stroke="none" />
+    <use data-icon="tabler-outline/layers-union" x="1060" y="557" size="16" fill="#059669" stroke-width="2" />
+    <text x="1080" y="569.5" font-size="12" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">FLEXIBLE</text>
+    <text x="740" y="568.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#059669">04 TWO EASY MODES</text>
+    <text x="740" y="599.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#0F172A">Switch with one click between hackathon testing<tspan x="740" dy="27">mode and full company protection.</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 657.29 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CyberSentinel X v2.0 · Simple web interface works smoothly even on large traffic files</text>
+  </g>
+</svg>

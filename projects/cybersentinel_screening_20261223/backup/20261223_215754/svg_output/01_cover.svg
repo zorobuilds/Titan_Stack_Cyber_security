@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="cover" font-family="Arial">
+  <defs>
+    <linearGradient x1="1" y1="0.5" x2="0" y2="0.5" id="gradient-1">
+      <stop offset="0%" stop-color="#020406" stop-opacity="0.82" />
+      <stop offset="16%" stop-color="#020406" stop-opacity="0.738" />
+      <stop offset="34%" stop-color="#020406" stop-opacity="0.5904" />
+      <stop offset="52%" stop-color="#020406" stop-opacity="0.3936" />
+      <stop offset="70%" stop-color="#020406" stop-opacity="0.205" />
+      <stop offset="86%" stop-color="#020406" stop-opacity="0.0656" />
+      <stop offset="100%" stop-color="#020406" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#020406" />
+  <image href="../images/s01_cover_base.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <g id="cover-scrim" data-pptx-bounds="520 672 240 48">
+    <rect x="520" y="672" width="240" height="48" fill="#020406" stroke="none" />
+  </g>
+  <rect x="580" y="0" width="700" height="720" id="scrim-1" data-pptx-role="decoration" fill="url(#gradient-1)" />
+  <g id="hero-title" data-pptx-bounds="646.5 71.5 570.1 309.1">
+    <rect x="648" y="72" width="568" height="34" rx="6" fill="#0A1628" stroke="#06B6D4" stroke-width="1" />
+    <text x="662" y="93.875" font-size="13" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#22D3EE">JAYPEE AGENTIC AI SUMMIT 2026 · TRACK 1: CYBERSECURITY</text>
+    <text x="648" y="176.5" font-size="50" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="648" dy="0"><tspan fill="#F8FAFC" font-weight="bold">CyberSentinel </tspan><tspan fill="#22D3EE" font-weight="bold">X v2.0</tspan></tspan></text>
+    <text x="648" y="225" font-size="20" text-anchor="start" font-weight="normal" font-style="normal" fill="#CBD5E1">Autonomous 8-Agent Air-Gapped Network Intrusion<tspan x="648" dy="30">Detection &amp; Adaptive Defense Platform</tspan></text>
+    <line x1="648" y1="280" x2="860" y2="280" fill="none" stroke="#06B6D4" stroke-width="3" stroke-opacity="1" />
+    <rect x="648" y="298" width="178" height="82" rx="8" fill="#0D1526" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="660" y1="308" x2="814" y2="308" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-opacity="1" />
+    <text x="660" y="338.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">99.998%</text>
+    <text x="660" y="361.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">Eval Accuracy</text>
+    <rect x="843" y="298" width="178" height="82" rx="8" fill="#0D1526" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="855" y1="308" x2="1009" y2="308" fill="none" stroke="#10B981" stroke-width="2.5" stroke-opacity="1" />
+    <text x="855" y="338.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">8 Agents</text>
+    <text x="855" y="361.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">Fast + Slow Lanes</text>
+    <rect x="1038" y="298" width="178" height="82" rx="8" fill="#0D1526" stroke="#1E3A5F" stroke-width="1.2" />
+    <line x1="1050" y1="308" x2="1204" y2="308" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-opacity="1" />
+    <text x="1050" y="338.4" font-size="24" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">0 Bytes</text>
+    <text x="1050" y="361.9" font-size="14" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">Cloud Egress</text>
+  </g>
+  <g id="team-details" data-pptx-bounds="647.4 475.4 569.2 187.2">
+    <rect x="648" y="476" width="568" height="186" rx="10" fill="#09111E" fill-opacity="0.92" stroke="#06B6D4" stroke-width="1.2" />
+    <use data-icon="tabler-outline/shield" x="668" y="494" size="28" fill="#22D3EE" stroke-width="2" />
+    <text x="706" y="508.75" font-size="15" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#22D3EE">TEAM &amp; SUBMISSION DETAILS</text>
+    <text x="668" y="547.3" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#F8FAFC">Team: [Team Name] · PS ID: Track 1 (Cybersecurity)<tspan x="668" dy="27">Leader: [Leader Name] (ML &amp; Fast Path Backend)</tspan><tspan x="668" dy="27">Members: [Member 2] (3D UI) · [Member 3] (Offline LLM)</tspan><tspan x="668" dy="27">College: Jaypee Institute of Information Technology (JIIT)</tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="648 682 479.54 15.6">
+    <text x="648" y="693.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">01 / 08 · Polars Rust + XGBoost/PyTorch + Offline Llama-3.2-3B</text>
+  </g>
+</svg>

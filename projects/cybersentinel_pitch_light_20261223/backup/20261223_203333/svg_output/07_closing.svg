@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="ending" font-family="Segoe UI">
+  <defs>
+    <filter id="shadow-1">
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#0369A1" flood-opacity="0.45" />
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#F8FAFC" />
+  <g id="bg-grid" data-pptx-role="background" data-pptx-bounds="0 0 1280 720">
+    <line x1="80" y1="0" x2="80" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="160" y1="0" x2="160" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="240" y1="0" x2="240" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="320" y1="0" x2="320" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="400" y1="0" x2="400" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="480" y1="0" x2="480" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="560" y1="0" x2="560" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="640" y1="0" x2="640" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="720" y1="0" x2="720" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="800" y1="0" x2="800" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="880" y1="0" x2="880" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="960" y1="0" x2="960" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="1040" y1="0" x2="1040" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="1120" y1="0" x2="1120" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="1200" y1="0" x2="1200" y2="720" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="80" x2="1280" y2="80" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="160" x2="1280" y2="160" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="240" x2="1280" y2="240" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="320" x2="1280" y2="320" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="400" x2="1280" y2="400" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="480" x2="1280" y2="480" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="560" x2="1280" y2="560" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <line x1="0" y1="640" x2="1280" y2="640" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.45" />
+    <rect x="0" y="0" width="1280" height="6" fill="#0369A1" stroke="none" />
+  </g>
+  <g id="closing-hero" data-pptx-bounds="249.47 30 781.06 420">
+    <path fill="#0369A1" stroke="none" fill-opacity="0.14" d="M 640 30 A 210 210 0 0 1 640 450 A 210 210 0 0 1 640 30 Z M 640 33 A 207 207 0 0 0 640 447 A 207 207 0 0 0 640 33 Z" />
+    <path fill="#7C3AED" stroke="none" fill-opacity="0.28" d="M 640 80 A 160 160 0 1 1 482.43075952 267.78370843 L 485.38518278 267.26276389 A 157 157 0 1 0 640 83 Z" />
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="460 92 360 40" fill="#F1F5F9" stroke="#0369A1" stroke-width="1.2">
+      <path d="M 460 98.67 A 6.67 6.67 0 0 1 466.67 92 L 813.33 92 A 6.67 6.67 0 0 1 820 98.67 L 820 125.33 A 6.67 6.67 0 0 1 813.33 132 L 466.67 132 A 6.67 6.67 0 0 1 460 125.33 Z" />
+    </g>
+    <text x="640" y="117.625" font-size="15" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0369A1">THANK YOU · LIVE DEMO READY</text>
+    <text x="640" y="210.9" font-size="54" text-anchor="middle" font-weight="bold" font-style="normal" filter="url(#shadow-1)" fill="#0F172A">CyberSentinel X v2.0</text>
+    <text x="640" y="260.4" font-size="24" text-anchor="middle" font-weight="normal" font-style="normal" fill="#334155">Sub-millisecond multi-agent detection meets 100% air-gapped Llama<tspan x="640" dy="36">reasoning.</tspan></text>
+  </g>
+  <g id="closing-recap" data-pptx-bounds="134.25 344.25 1011.5 119.5">
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="135 345 310 118" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5">
+      <path d="M 135 345 L 425.33 345 L 445 364.67 L 445 463 L 135 463 Z" />
+    </g>
+    <text x="290" y="392.2" font-size="32" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0369A1">8 Agents</text>
+    <text x="290" y="427.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#334155">Fast Path + Offline Copilot</text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="485 345 310 118" fill="#FFFFFF" stroke="#059669" stroke-width="1.5">
+      <path d="M 485 345 L 775.33 345 L 795 364.67 L 795 463 L 485 463 Z" />
+    </g>
+    <text x="640" y="392.2" font-size="32" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#059669">99.998%</text>
+    <text x="640" y="427.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#334155">Eval Accuracy (114k Flows)</text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="835 345 310 118" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5">
+      <path d="M 835 345 L 1125.33 345 L 1145 364.67 L 1145 463 L 835 463 Z" />
+    </g>
+    <text x="990" y="392.2" font-size="32" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#7C3AED">0 APIs</text>
+    <text x="990" y="427.3" font-size="18" text-anchor="middle" font-weight="normal" font-style="normal" fill="#334155">Zero Cloud Data Exposure</text>
+  </g>
+  <g id="closing-cta" data-pptx-bounds="389 514 502 64">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="390 515 500 62" fill="#F1F5F9" stroke="#059669" stroke-width="2">
+      <path d="M 390 525.33 A 10.33 10.33 0 0 1 400.33 515 L 879.67 515 A 10.33 10.33 0 0 1 890 525.33 L 890 566.67 A 10.33 10.33 0 0 1 879.67 577 L 400.33 577 A 10.33 10.33 0 0 1 390 566.67 Z" />
+    </g>
+    <text x="640" y="553.5" font-size="20" text-anchor="middle" font-weight="bold" font-style="normal" fill="#059669">Questions? Let's Launch the 3D Command Deck</text>
+  </g>
+  <g id="closing-footer" data-pptx-role="footer" data-pptx-bounds="72 652 1136 16.8" font-family="Consolas" font-size="14" font-weight="normal" font-style="normal">
+    <text x="72" y="663.9" text-anchor="start" fill="#64748B">CYBERSENTINEL X v2.0 · TRACK 1: CYBERSECURITY</text>
+    <text x="1208" y="663.9" text-anchor="end" fill="#0369A1">07 / 07</text>
+  </g>
+</svg>

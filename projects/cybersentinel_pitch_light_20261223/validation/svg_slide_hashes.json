@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "hashes": {
+    "svg_output/01_cover.svg": "656ae03f11ea69eb97de1fe47c9680733e51f0f48b1783deb46bcbe2c1b07407",
+    "svg_output/02_problem_solution.svg": "97a451a0b3e95640e0469823c13b6c654e2612c4375418dd8be3ce2104dd9e7c",
+    "svg_output/03_workflow_diagrams.svg": "fae447cbf151e0ceec2abbbe499a5c20f78afedbb712b26889667c1e1e76d696",
+    "svg_output/04_techstack_architecture.svg": "a9a8054d6e41f3cf399ba737d29e804054f0c7ca2ffb0c92a1b787ab9e678cbd",
+    "svg_output/05_challenges.svg": "7dabde2692a7653ac53d8a0e48aaac29464dde6e433d21deb23f1518d74a4980",
+    "svg_output/06_impact.svg": "c9b3f32f4c468a5351a3e0af833904afa9dafd6a014ebfc6c40c2bba26df1076",
+    "svg_output/07_closing.svg": "36ce696f36a114e7a79def935ee68aa342b899f9fb3ccf93777a5b31d0d6ffb5"
+  }
+}

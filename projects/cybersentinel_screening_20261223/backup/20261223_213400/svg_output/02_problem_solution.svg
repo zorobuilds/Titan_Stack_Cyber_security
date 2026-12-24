@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <image href="../images/s02_probsol_base.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <g id="header" data-pptx-bounds="64 22 1152.5 55.6">
+    <text x="64" y="33.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.2" font-weight="bold" font-style="normal" fill="#C2410C">SLIDES 02–03 · PROBLEM GAPS &amp; PROPOSED SOLUTION (USP)</text>
+    <text x="64" y="67.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">Solving Cloud Telemetry Leaks, Class Skew &amp; Inline LLM Latency</text>
+    <rect x="1136" y="26" width="80" height="30" rx="15" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="1176" y="46.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">02 / 08</text>
+  </g>
+  <g id="problems-column" data-pptx-bounds="48 150.9 248.47 482.2" font-size="18" font-style="normal" text-anchor="start">
+    <text x="48" y="166.2" font-weight="bold" fill="#0F172A">Problem 01 · Cloud Data<tspan x="48" dy="27">Leak</tspan></text>
+    <text x="48" y="218.8" font-weight="normal" fill="#334155">Flow logs sent to cloud LLMs<tspan x="48" dy="27">expose internal IPs &amp; violate</tspan><tspan x="48" dy="27">air-gap rules.</tspan></text>
+    <text x="48" y="343.2" font-weight="bold" fill="#0F172A">Problem 02 · 1.21% Class<tspan x="48" dy="27">Skew</tspan></text>
+    <text x="48" y="395.8" font-weight="normal" fill="#334155">Brute-force is 1.21% of 456k<tspan x="48" dy="27">flows; naive ML misses</tspan><tspan x="48" dy="27">minority &amp; zero-days.</tspan></text>
+    <text x="48" y="520.2" font-weight="bold" fill="#0F172A">Problem 03 · Latency &amp;<tspan x="48" dy="27">Self-DoS</tspan></text>
+    <text x="48" y="572.8" font-weight="normal" fill="#334155">Inline LLMs stall floods;<tspan x="48" dy="27">spoofed 8.8.8.8 IPs cause</tspan><tspan x="48" dy="27">self-DoS; midnight resets.</tspan></text>
+  </g>
+  <g id="solutions-column" data-pptx-bounds="924 150.9 290.53 482.2" font-size="18" font-style="normal" text-anchor="start">
+    <text x="924" y="166.2" font-weight="bold" fill="#C2410C">Solution 01 · Air-Gapped Dual<tspan x="924" dy="27">Lane</tspan></text>
+    <text x="924" y="218.8" font-weight="normal" fill="#334155">Sub-1ms Polars+ML Fast Path +<tspan x="924" dy="27">async local QLoRA Llama on</tspan><tspan x="924" dy="27">127.0.0.1.</tspan></text>
+    <text x="924" y="343.2" font-weight="bold" fill="#C2410C">Solution 02 · Benign-Only +<tspan x="924" dy="27">Fusion</tspan></text>
+    <text x="924" y="395.8" font-weight="normal" fill="#334155">Balanced XGBoost (1.00 F1) +<tspan x="924" dy="27">Benign IsoForest &amp; PyTorch AE +</tspan><tspan x="924" dy="27">A3 Fusion.</tspan></text>
+    <text x="924" y="520.2" font-weight="bold" fill="#C2410C">Solution 03 · Causal Guarded<tspan x="924" dy="27">Defense</tspan></text>
+    <text x="924" y="572.8" font-weight="normal" fill="#334155">O(1) UTC epoch deques,<tspan x="924" dy="27">min-heap future rules &amp; A7</tspan><tspan x="924" dy="27">Allowlist Guard.</tspan></text>
+  </g>
+  <g id="usp-strip" data-pptx-bounds="47.5 635.5 1185 43">
+    <rect x="48" y="636" width="1184" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="64" y="663.375" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="64" dy="0"><tspan fill="#0F766E" font-weight="bold">USP: </tspan><tspan fill="#0F172A">Wire-speed deterministic blocking (&lt;1 ms) + semantic MITRE &amp; nftables synthesis on 3.68 GB VRAM — zero external APIs.</tspan></tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 786.26 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CyberSentinel X v2.0 · Target Users: Air-Gapped Enterprise SOCs, Critical Infrastructure &amp; Campus NOCs</text>
+  </g>
+</svg>

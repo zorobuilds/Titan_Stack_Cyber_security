@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><defs><marker id="marrow-s2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7" /></marker></defs><rect x="0" y="0" width="1280" height="720" fill="#F8FAFC" />
+<g id="s02-header" data-pptx-bounds="64 22 1152 92">
+  <text x="64" y="36" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#0284C7" font-weight="bold" letter-spacing="1.3">SLIDE 02 · THE PROBLEM &amp; OUR SOLUTION</text>
+  <text x="64" y="70" text-anchor="start" font-size="28" fill="#0F172A" font-weight="bold">Security AI shouldn’t leak your data</text>
+  <text x="64" y="97" text-anchor="start" font-size="16" fill="#334155">Why conventional cloud and rule-based tools fail private networks — and how CyberSentinel X solves all three.</text>
+  <rect x="1136" y="26" width="80" height="30" rx="15" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+  <text x="1176" y="46" text-anchor="middle" font-family="Consolas, sans-serif" font-size="14" fill="#0F172A" font-weight="bold">02 / 08</text>
+  <line x1="64" y1="113" x2="1216" y2="113" stroke="#E2E8F0" stroke-width="1.5" />
+  <line x1="64" y1="113" x2="240" y2="113" stroke="#0284C7" stroke-width="2.5" />
+</g>
+<g id="s02-problems" data-pptx-bounds="64 134 540 462">
+  <text x="64" y="152" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#C2410C" font-weight="bold" letter-spacing="1.2">THE GAPS IN CURRENT SECURITY TOOLS</text>
+  <rect x="64" y="168" width="540" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="64" y="184" width="4" height="98" rx="2" fill="#DC2626" />
+  <rect x="82" y="188" width="46" height="46" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2" />
+  <use data-icon="tabler-outline/alert-triangle" x="92" y="198" width="26" height="26" fill="#DC2626" />
+  <text x="144" y="204" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#DC2626" font-weight="bold">PROBLEM 01 · CLOUD PRIVACY RISK</text>
+  <text x="144" y="232" text-anchor="start" font-size="17" fill="#0F172A"><tspan x="144" dy="0">Sending flow logs to external LLM APIs exposes</tspan><tspan x="144" dy="25">internal IPs, ports, and attack forensics.</tspan></text>
+
+  <rect x="64" y="314" width="540" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="64" y="330" width="4" height="98" rx="2" fill="#C2410C" />
+  <rect x="82" y="334" width="46" height="46" rx="10" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2" />
+  <use data-icon="tabler-outline/bug" x="92" y="344" width="26" height="26" fill="#C2410C" />
+  <text x="144" y="350" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#C2410C" font-weight="bold">PROBLEM 02 · MISSED RARE &amp; NEW ATTACKS</text>
+  <text x="144" y="378" text-anchor="start" font-size="17" fill="#0F172A"><tspan x="144" dy="0">Rare brute-force (1.2%) and novel zero-day flows</tspan><tspan x="144" dy="25">slip past unbalanced classifiers and static signatures.</tspan></text>
+
+  <rect x="64" y="460" width="540" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="64" y="476" width="4" height="98" rx="2" fill="#D97706" />
+  <rect x="82" y="480" width="46" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2" />
+  <use data-icon="tabler-outline/bolt" x="92" y="490" width="26" height="26" fill="#D97706" />
+  <text x="144" y="496" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#B45309" font-weight="bold">PROBLEM 03 · SLOW &amp; UNSAFE AUTO-BLOCKING</text>
+  <text x="144" y="524" text-anchor="start" font-size="17" fill="#0F172A"><tspan x="144" dy="0">Heavy LLMs stall inline checks; unguarded auto-blocks</tspan><tspan x="144" dy="25">can cut off trusted DNS, gateways, or databases.</tspan></text>
+</g>
+<g id="s02-connectors" data-pptx-bounds="612 225 56 308">
+  <path d="M 612 233 L 664 233" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#marrow-s2)" />
+  <path d="M 612 379 L 664 379" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#marrow-s2)" />
+  <path d="M 612 525 L 664 525" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#marrow-s2)" />
+</g>
+<g id="s02-solutions" data-pptx-bounds="676 134 540 462">
+  <text x="676" y="152" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#059669" font-weight="bold" letter-spacing="1.2">OUR 8-AGENT AIR-GAPPED SOLUTION</text>
+  <rect x="676" y="168" width="540" height="130" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2" />
+  <rect x="676" y="184" width="4" height="98" rx="2" fill="#0284C7" />
+  <rect x="694" y="188" width="46" height="46" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2" />
+  <use data-icon="tabler-outline/lock" x="704" y="198" width="26" height="26" fill="#0284C7" />
+  <text x="756" y="204" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#0284C7" font-weight="bold">SOLUTION 01 · 100% OFFLINE LOCAL RUNTIME</text>
+  <text x="756" y="232" text-anchor="start" font-size="17" fill="#0F172A"><tspan x="756" dy="0">Local ONNX/XGBoost + fine-tuned Llama-3.2-3B GGUF</tspan><tspan x="756" dy="25">run on-device — 0 bytes ever sent to the cloud.</tspan></text>
+
+  <rect x="676" y="314" width="540" height="130" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2" />
+  <rect x="676" y="330" width="4" height="98" rx="2" fill="#2563EB" />
+  <rect x="694" y="334" width="46" height="46" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
+  <use data-icon="tabler-outline/cpu" x="704" y="344" width="26" height="26" fill="#2563EB" />
+  <text x="756" y="350" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#2563EB" font-weight="bold">SOLUTION 02 · CONSENSUS VOTING + ZERO-DAY AI</text>
+  <text x="756" y="378" text-anchor="start" font-size="17" fill="#0F172A"><tspan x="756" dy="0">Class-weighted XGBoost (A1) + benign IsoForest (A2)</tspan><tspan x="756" dy="25">&amp; Autoencoder (A6) arbitrate via Evidence Fusion (A3).</tspan></text>
+
+  <rect x="676" y="460" width="540" height="130" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" />
+  <rect x="676" y="476" width="4" height="98" rx="2" fill="#059669" />
+  <rect x="694" y="480" width="46" height="46" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.2" />
+  <use data-icon="tabler-outline/shield-check" x="704" y="490" width="26" height="26" fill="#059669" />
+  <text x="756" y="496" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#059669" font-weight="bold">SOLUTION 03 · SUB-MS FAST LANE + ASSET GUARD</text>
+  <text x="756" y="524" text-anchor="start" font-size="17" fill="#0F172A"><tspan x="756" dy="0">&lt;1.5 ms/batch Polars prep + &lt;1 ms/flow ML defense;</tspan><tspan x="756" dy="25">Asset Guard (A7) protects DNS &amp; critical servers.</tspan></text>
+</g>
+<g id="s02-innovation" data-pptx-bounds="64 606 1152 64">
+  <rect x="64" y="606" width="1152" height="64" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4" />
+  <text x="84" y="644" text-anchor="start" font-size="17" fill="#0F172A"><tspan fill="#0284C7" font-weight="bold">Core Innovation: </tspan><tspan>Two-speed autonomous defense (&lt;1 ms/flow ML Fast Lane + async offline Llama-3.2-3B) on one laptop with zero internet.</tspan></text>
+</g>
+<g id="s02-footer" data-pptx-bounds="64 684 1152 22">
+  <text x="64" y="698" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#64748B">CyberSentinel X v2.0 · Built for private company networks, banks, hospitals, and campuses</text>
+</g></svg>

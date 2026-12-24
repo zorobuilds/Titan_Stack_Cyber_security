@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Arial">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <image href="../images/s02_probsol_base.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <g id="header" data-pptx-bounds="64 22 1152.5 55.6">
+    <text x="64" y="33.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.2" font-weight="bold" font-style="normal" fill="#C2410C">SLIDES 02–03 · THE PROBLEM &amp; OUR SOLUTION</text>
+    <text x="64" y="67.8" font-size="28" text-anchor="start" font-weight="bold" font-style="normal" fill="#0F172A">Fast, Private Cyber Defense Without Cloud Leaks</text>
+    <rect x="1136" y="26" width="80" height="30" rx="15" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="1176" y="46.25" font-size="14" font-family="Consolas" text-anchor="middle" font-weight="bold" font-style="normal" fill="#0F172A">02 / 08</text>
+  </g>
+  <g id="problems-column" data-pptx-bounds="48 164.4 260.94 455.2" font-size="18" font-style="normal" text-anchor="start">
+    <text x="48" y="179.7" font-weight="bold" fill="#0F172A">Problem 01 · Privacy Risk</text>
+    <text x="48" y="205.3" font-weight="normal" fill="#334155">Sending network logs to cloud<tspan x="48" dy="27">AI leaks private company IPs</tspan><tspan x="48" dy="27">and data.</tspan></text>
+    <text x="48" y="356.7" font-weight="bold" fill="#0F172A">Problem 02 · Missed Attacks</text>
+    <text x="48" y="382.3" font-weight="normal" fill="#334155">Rare attacks like password<tspan x="48" dy="27">brute-force (1.2%) get missed</tspan><tspan x="48" dy="27">by basic tools.</tspan></text>
+    <text x="48" y="533.7" font-weight="bold" fill="#0F172A">Problem 03 · Slow &amp; Unsafe</text>
+    <text x="48" y="559.3" font-weight="normal" fill="#334155">Heavy AI slows traffic down;<tspan x="48" dy="27">wrong blocks can shut down</tspan><tspan x="48" dy="27">your own DNS.</tspan></text>
+  </g>
+  <g id="solutions-column" data-pptx-bounds="924 177.9 295.85 428.2" font-size="18" font-style="normal" text-anchor="start">
+    <text x="924" y="193.2" font-weight="bold" fill="#C2410C">Solution 01 · 100% Offline AI</text>
+    <text x="924" y="218.8" font-weight="normal" fill="#334155">Everything runs on your own<tspan x="924" dy="27">machine—zero data ever leaves.</tspan></text>
+    <text x="924" y="370.2" font-weight="bold" fill="#C2410C">Solution 02 · Smart AI Team</text>
+    <text x="924" y="395.8" font-weight="normal" fill="#334155">Fast ML spots known &amp; brand-new<tspan x="924" dy="27">attacks using clean baselines.</tspan></text>
+    <text x="924" y="547.2" font-weight="bold" fill="#C2410C">Solution 03 · Safe Auto-Block</text>
+    <text x="924" y="572.8" font-weight="normal" fill="#334155">Blocks attackers in &lt;1 ms while<tspan x="924" dy="27">keeping trusted servers safe.</tspan></text>
+  </g>
+  <g id="usp-strip" data-pptx-bounds="47.5 635.5 1185 43">
+    <rect x="48" y="636" width="1184" height="42" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="64" y="663.375" font-size="17" text-anchor="start" font-weight="normal" font-style="normal" fill="#1A1917"><tspan x="64" dy="0"><tspan fill="#0F766E" font-weight="bold">Why We Stand Out: </tspan><tspan fill="#0F172A">Instant attack blocking (&lt;1 ms) + built-in AI assistant on a normal laptop, with zero internet needed.</tspan></tspan></text>
+  </g>
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="64 686 680.19 15.6">
+    <text x="64" y="697.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#64748B">CyberSentinel X v2.0 · Built for private company networks, banks, hospitals, and campuses</text>
+  </g>
+</svg>

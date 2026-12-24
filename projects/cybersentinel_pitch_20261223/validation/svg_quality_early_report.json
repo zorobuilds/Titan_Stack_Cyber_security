@@ -1,0 +1,657 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "early",
+  "canonical_authoring": true,
+  "target": "D:\\copy_jiit\\projects\\cybersentinel_pitch_20261223",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "22960321591709db782dcbf38428776cf03cc35057bda1d8c138d66ef22a0da2",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "b97306dbb74f0725211050ffde14ffab662e6910e3c72168bd8025272ac311f1"
+      },
+      {
+        "file": "02_problem.svg",
+        "sha256": "2d3f73efe61f5e77eaadcf7f306a7336ae17476ff8b038160da1b75a99743a1f"
+      },
+      {
+        "file": "03_solution.svg",
+        "sha256": "76a27edacb457f81ac8c7f15e7b3903a308d6de744cc3caf566c1b9340a3285f"
+      },
+      {
+        "file": "04_architecture.svg",
+        "sha256": "f130b278e6d4461bb44a85027056a1b818ace920efd8e3519981fc5209d1f09a"
+      },
+      {
+        "file": "05_live_demo.svg",
+        "sha256": "a5537a6e6bb9fa218ae54ad1d347c537d27b1dfc42f82b55ace8fa9d8f43bee9"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 2,
+    "warnings": 3,
+    "errors": 0,
+    "file_errors": 0,
+    "file_warnings": 3,
+    "project_errors": 0,
+    "project_warnings": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 3,
+      "issues": [
+        {
+          "file": "03_solution.svg",
+          "message": "Top-heavy 362 × 170px box at (846, 470.6) has 21.0px top padding and 62.9px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack."
+        },
+        {
+          "file": "04_architecture.svg",
+          "message": "Body font median 12 pt (balanced, target 13.5 pt), 59.83% of 117 body characters below 12.75 pt (30% limit)."
+        },
+        {
+          "file": "05_live_demo.svg",
+          "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 5.58% of 394 body characters below 12.75 pt (30% limit)."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 74,
+      "image_placements": 2,
+      "shaped_clips": 0,
+      "nested_crops": 0,
+      "icons": 12,
+      "svg_geometry_elements": 43,
+      "preset_shapes": 32,
+      "expressive_preset_shapes": 18,
+      "page_frame_elements": 0,
+      "marker_uses": 3,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 5,
+      "filter_uses": 2,
+      "text_effects": 1
+    },
+    "pages_with": {
+      "images": 2,
+      "shaped_clips": 0,
+      "icons": 4,
+      "presets": 5,
+      "expressive_presets": 5,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 5,
+      "filter_uses": 1,
+      "text_effects": 1
+    },
+    "relationship_pages": null,
+    "relationship_none_pages": null,
+    "relationship_unparsed_pages": null,
+    "geometry_elements": {
+      "circle": 0,
+      "ellipse": 0,
+      "line": 30,
+      "path": 3,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 10
+    },
+    "preset_names": {
+      "hexagon": 1,
+      "roundRect": 14,
+      "snip1Rect": 17
+    },
+    "expressive_preset_names": {
+      "hexagon": 1,
+      "snip1Rect": 17
+    },
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_fit_modes": {
+      "meet": 2,
+      "slice": 0,
+      "none": 0
+    },
+    "image_page_max_frame_share_range": [
+      0.299,
+      0.5437
+    ]
+  },
+  "typography": {
+    "total_visible_chars": 2420,
+    "p10_pt": 9.8,
+    "p50_pt": 13.5,
+    "p90_pt": 19.5,
+    "pct_below_11pt": 23.9,
+    "pct_below_12pt": 29.7,
+    "smallest_slides": [
+      {
+        "slide": "04_architecture.svg",
+        "visible_chars": 258,
+        "p50_pt": 11.2,
+        "pct_below_11pt": 30.2
+      },
+      {
+        "slide": "05_live_demo.svg",
+        "visible_chars": 451,
+        "p50_pt": 12.8,
+        "pct_below_11pt": 17.5
+      },
+      {
+        "slide": "02_problem.svg",
+        "visible_chars": 592,
+        "p50_pt": 15.0,
+        "pct_below_11pt": 29.6
+      }
+    ],
+    "densest_slides": [
+      {
+        "slide": "03_solution.svg",
+        "visible_chars": 724,
+        "p50_pt": 15.0
+      },
+      {
+        "slide": "02_problem.svg",
+        "visible_chars": 592,
+        "p50_pt": 15.0
+      },
+      {
+        "slide": "05_live_demo.svg",
+        "visible_chars": 451,
+        "p50_pt": 12.8
+      }
+    ],
+    "by_category": {
+      "body": {
+        "pct_chars": 84.9,
+        "p50_pt": 15.0
+      },
+      "footer_source": {
+        "pct_chars": 15.1,
+        "p50_pt": 9.8
+      }
+    }
+  },
+  "font_usage": [
+    {
+      "family": "Consolas",
+      "language": "en-US",
+      "slots": [
+        "latin"
+      ],
+      "digits": true
+    },
+    {
+      "family": "Segoe UI",
+      "language": "en-US",
+      "slots": [
+        "latin"
+      ],
+      "digits": true
+    }
+  ],
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": [],
+    "visual_craft": []
+  },
+  "diagnostics": [
+    {
+      "page": "03_solution.svg",
+      "severity": "warning",
+      "message": "Top-heavy 362 × 170px box at (846, 470.6) has 21.0px top padding and 62.9px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack.",
+      "rule": "top_heavy_box_content",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Use s.measure_text() to shrink the box or vertically center the stack.",
+      "metrics": {
+        "box_bounds": [
+          846.0,
+          470.6,
+          362.0,
+          170.0
+        ],
+        "top_pad": 21.0,
+        "bottom_pad": 62.90000000000009,
+        "line_count": 3
+      },
+      "element_id": "preset-7",
+      "group_id": "secret-sauce"
+    },
+    {
+      "page": "04_architecture.svg",
+      "severity": "warning",
+      "message": "Body font median 12 pt (balanced, target 13.5 pt), 59.83% of 117 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 117,
+        "body_median_pt": 12.0,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 59.83,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    },
+    {
+      "page": "05_live_demo.svg",
+      "severity": "warning",
+      "message": "Body font median 12.75 pt (balanced, target 13.5 pt), 5.58% of 394 body characters below 12.75 pt (30% limit).",
+      "rule": "readability_body_small_text",
+      "repair_kind": "layout_decision",
+      "fix_hint": "Target 18-22 px (13.5-16.5 pt, start 20 px) for balanced body prose on 1280x720; tighten wording or move detail to Speaker Notes instead of shrinking text.",
+      "metrics": {
+        "consumption_mode": "balanced",
+        "body_total": 394,
+        "body_median_pt": 12.75,
+        "median_threshold_pt": 13.5,
+        "small_threshold_pt": 12.75,
+        "body_below_pct": 5.58,
+        "limit_pct": 30
+      },
+      "element_id": null,
+      "group_id": null
+    }
+  ],
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "D:\\copy_jiit\\projects\\cybersentinel_pitch_20261223\\svg_output\\01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 1,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 2,
+            "text_effects": 1
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 3
+            },
+            "preset_shapes": 8,
+            "preset_names": {
+              "hexagon": 1,
+              "roundRect": 1,
+              "snip1Rect": 6
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 3
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 2
+      },
+      "passed": true,
+      "source_sha256": "b97306dbb74f0725211050ffde14ffab662e6910e3c72168bd8025272ac311f1"
+    },
+    {
+      "file": "02_problem.svg",
+      "path": "D:\\copy_jiit\\projects\\cybersentinel_pitch_20261223\\svg_output\\02_problem.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 19,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 9,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 9,
+            "preset_names": {
+              "roundRect": 6,
+              "snip1Rect": 3
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI"
+        ],
+        "text_elements": 19,
+        "tspan_elements": 13
+      },
+      "passed": true,
+      "source_sha256": "2d3f73efe61f5e77eaadcf7f306a7336ae17476ff8b038160da1b75a99743a1f"
+    },
+    {
+      "file": "03_solution.svg",
+      "path": "D:\\copy_jiit\\projects\\cybersentinel_pitch_20261223\\svg_output\\03_solution.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Top-heavy 362 × 170px box at (846, 470.6) has 21.0px top padding and 62.9px bottom padding. Use s.measure_text() to shrink the box or vertically center the stack."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 0,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 5,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 7,
+            "preset_names": {
+              "roundRect": 5,
+              "snip1Rect": 2
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 9
+      },
+      "passed": true,
+      "source_sha256": "76a27edacb457f81ac8c7f15e7b3903a308d6de744cc3caf566c1b9340a3285f"
+    },
+    {
+      "file": "04_architecture.svg",
+      "path": "D:\\copy_jiit\\projects\\cybersentinel_pitch_20261223\\svg_output\\04_architecture.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12 pt (balanced, target 13.5 pt), 59.83% of 117 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 1,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 1,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [
+              "system_architecture.png"
+            ],
+            "max_frame_share": 0.5437
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 4,
+            "preset_names": {
+              "roundRect": 1,
+              "snip1Rect": 3
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 0,
+        "overlapping_root_bounds": [
+          "<g id=\"brilliant-arch-diagram\"> data-pptx-bounds overlaps <g id=\"arch-highlights\"> data-pptx-bounds by 1137.2px x 5.0px"
+        ]
+      },
+      "passed": true,
+      "source_sha256": "f130b278e6d4461bb44a85027056a1b818ace920efd8e3519981fc5209d1f09a"
+    },
+    {
+      "file": "05_live_demo.svg",
+      "path": "D:\\copy_jiit\\projects\\cybersentinel_pitch_20261223\\svg_output\\05_live_demo.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Body font median 12.75 pt (balanced, target 13.5 pt), 5.58% of 394 body characters below 12.75 pt (30% limit)."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 1,
+            "shaped_clips": 0,
+            "nested_crops": 0,
+            "fit_modes": {
+              "meet": 1,
+              "slice": 0,
+              "none": 0
+            },
+            "files": [
+              "user_data_flow.png"
+            ],
+            "max_frame_share": 0.299
+          },
+          "icons": 3,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 1,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 4,
+            "preset_names": {
+              "roundRect": 1,
+              "snip1Rect": 3
+            },
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas",
+          "Segoe UI"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 6
+      },
+      "passed": true,
+      "source_sha256": "a5537a6e6bb9fa218ae54ad1d347c537d27b1dfc42f82b55ace8fa9d8f43bee9"
+    }
+  ]
+}

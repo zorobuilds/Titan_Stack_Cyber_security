@@ -1,0 +1,1050 @@
+
+=== 2026-12-23T15:52:27.633Z NOTE id=53c0757d3ec7 ===
+Project initialized: profile=quick; path=D:\copy_jiit\projects\cybersentinel_screening_20261223
+
+=== 2026-12-23T15:53:49.946Z PYTHON run=b412e29f8ff4 ===
+cwd: D:\copy_jiit
+argv: ["C:\\msys64\\ucrt64\\bin\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\icon_sync.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "tabler-outline/shield", "tabler-outline/shield-up", "tabler-outline/cpu", "tabler-outline/lock", "tabler-outline/server", "tabler-outline/network", "tabler-outline/terminal-2", "tabler-outline/database", "tabler-outline/bolt", "tabler-outline/alert-circle", "tabler-outline/chart-bar", "tabler-outline/check", "tabler-outline/arrow-right", "tabler-outline/code-ai", "tabler-outline/layers-union"]
+stderr:
+  [OK] 15 icon(s) in D:\copy_jiit\projects\cybersentinel_screening_20261223\icons:
+       + tabler-outline/shield
+       + tabler-outline/shield-up
+       + tabler-outline/cpu
+       + tabler-outline/lock
+       + tabler-outline/server
+       + tabler-outline/network
+       + tabler-outline/terminal-2
+       + tabler-outline/database
+stderr-tail:
+       + tabler-outline/check
+       + tabler-outline/arrow-right
+       + tabler-outline/code-ai
+       + tabler-outline/layers-union
+=== 2026-12-23T15:53:49.996Z END run=b412e29f8ff4 elapsed_ms=50 output_lines=16 retained=13 omitted=3 ===
+
+=== 2026-12-23T15:54:37.695Z PYTHON run=fc467f094a97 ===
+cwd: D:\copy_jiit
+argv: ["C:\\msys64\\ucrt64\\bin\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\analyze_images.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\images"]
+=== 2026-12-23T15:54:37.695Z END run=fc467f094a97 elapsed_ms=0 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:54:50.323Z PYTHON run=dfa3c802efc2 ===
+cwd: D:\copy_jiit
+argv: ["C:\\msys64\\ucrt64\\bin\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\analyze_images.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\images"]
+=== 2026-12-23T15:54:50.323Z END run=dfa3c802efc2 elapsed_ms=0 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:55:15.074Z PYTHON run=b4a3bc3f36b5 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\analyze_images.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\images"]
+stdout:
+  [REPORT] Image analysis CSV: D:\copy_jiit\projects\cybersentinel_screening_20261223\analysis\image_analysis.csv
+=== 2026-12-23T15:55:15.487Z END run=b4a3bc3f36b5 elapsed_ms=413 output_lines=29 retained=1 omitted=28 ===
+
+=== 2026-12-23T15:59:25.993Z PYTHON run=d8657d8d4aad ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stderr:
+  {"ok": false, "error": "04_tech_stack_duallane.svg: line 2: expected ] for B"}
+=== 2026-12-23T15:59:28.077Z END run=d8657d8d4aad elapsed_ms=2083 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-12-23T15:59:28.803Z PYTHON run=8f354b2cfcc5 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\data_visual_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T15:59:31.043Z END run=8f354b2cfcc5 elapsed_ms=2239 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:59:32.076Z PYTHON run=3e2c16611f54 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan"]
+=== 2026-12-23T15:59:34.196Z END run=3e2c16611f54 elapsed_ms=2120 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:59:35.168Z PYTHON run=788b8dae58b2 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T15:59:37.531Z END run=788b8dae58b2 elapsed_ms=2362 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:59:52.325Z PYTHON run=a0858a3848d9 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stderr:
+  {"ok": false, "error": "04_tech_stack_duallane.svg: Enlarge the frame or split the diagram"}
+=== 2026-12-23T15:59:54.310Z END run=a0858a3848d9 elapsed_ms=1985 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-12-23T15:59:55.228Z PYTHON run=ad121c1d1c95 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T15:59:57.280Z END run=ad121c1d1c95 elapsed_ms=2051 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T15:59:58.024Z PYTHON run=b7faa39b0df2 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:00:00.309Z PYTHON run=7301e4184d2d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stderr:
+  {"ok": false, "error": "04_tech_stack_duallane.svg: Enlarge the frame or split the diagram"}
+=== 2026-12-23T16:00:02.279Z END run=7301e4184d2d elapsed_ms=1970 output_lines=1 retained=1 omitted=0 ===
+=== 2026-12-23T16:00:02.399Z END run=b7faa39b0df2 elapsed_ms=4375 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:17.659Z PYTHON run=5eb4a690c241 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stderr:
+  {"ok": false, "error": "04_tech_stack_duallane.svg: line 2: expected ]) for A"}
+=== 2026-12-23T16:00:19.792Z END run=5eb4a690c241 elapsed_ms=2133 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-12-23T16:00:20.864Z PYTHON run=09ad460aad98 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:00:22.641Z END run=09ad460aad98 elapsed_ms=1777 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:23.308Z PYTHON run=8e9bee112ceb ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:00:25.581Z PYTHON run=10c8efe5b6dc ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stderr:
+  {"ok": false, "error": "04_tech_stack_duallane.svg: line 2: expected ]) for A"}
+=== 2026-12-23T16:00:27.383Z END run=10c8efe5b6dc elapsed_ms=1802 output_lines=1 retained=1 omitted=0 ===
+=== 2026-12-23T16:00:27.471Z END run=8e9bee112ceb elapsed_ms=4162 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:38.786Z PYTHON run=405fda7dc7fb ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:00:40.709Z END run=405fda7dc7fb elapsed_ms=1923 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:41.586Z PYTHON run=cb2e85f77ea6 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:00:43.542Z END run=cb2e85f77ea6 elapsed_ms=1956 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:44.369Z PYTHON run=7d9d8c676e59 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:00:46.660Z PYTHON run=7ab6ab237e98 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:00:51.047Z END run=7ab6ab237e98 elapsed_ms=4387 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:51.483Z PYTHON run=e72a42863baf ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:00:51.547Z END run=e72a42863baf elapsed_ms=63 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:00:52.047Z PYTHON run=0172c50e148f ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:00:54.067Z END run=0172c50e148f elapsed_ms=2019 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:00:54.523Z PYTHON run=ea4a721c84a1 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=23
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:01:01.721Z END run=ea4a721c84a1 elapsed_ms=7197 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:01:02.493Z PYTHON run=254e6a6ed77a ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:01:04.128Z END run=254e6a6ed77a elapsed_ms=1634 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:01:04.180Z END run=7d9d8c676e59 elapsed_ms=19811 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:01:58.318Z PYTHON run=7d5e78fe1e67 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:02:00.360Z END run=7d5e78fe1e67 elapsed_ms=2042 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:01.083Z PYTHON run=39fe168622cc ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\data_visual_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:02:03.203Z END run=39fe168622cc elapsed_ms=2120 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:04.287Z PYTHON run=37d511a4aab6 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:02:06.137Z END run=37d511a4aab6 elapsed_ms=1850 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:06.878Z PYTHON run=799db0a033ad ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:02:09.424Z PYTHON run=ccd5d78adb59 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:02:14.691Z END run=ccd5d78adb59 elapsed_ms=5267 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:15.286Z PYTHON run=9282f7a2b205 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:02:15.360Z END run=9282f7a2b205 elapsed_ms=74 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:02:15.989Z PYTHON run=629a24e282df ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:02:18.238Z END run=629a24e282df elapsed_ms=2248 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:18.765Z PYTHON run=2b4ec99764c9 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=17
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:02:25.746Z END run=2b4ec99764c9 elapsed_ms=6981 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:02:26.500Z PYTHON run=3e0771b464c3 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:02:28.000Z END run=3e0771b464c3 elapsed_ms=1499 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:02:28.053Z END run=799db0a033ad elapsed_ms=21175 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:41.408Z PYTHON run=fd3c2dc8a2a6 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:02:43.552Z END run=fd3c2dc8a2a6 elapsed_ms=2143 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:44.312Z PYTHON run=3a9fd29ab6b3 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:02:46.963Z PYTHON run=89f8907e49d9 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:02:51.655Z END run=89f8907e49d9 elapsed_ms=4692 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:52.163Z PYTHON run=a163494fa1c2 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:02:52.228Z END run=a163494fa1c2 elapsed_ms=65 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:02:52.767Z PYTHON run=f5d0913a5bc0 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:02:54.979Z END run=f5d0913a5bc0 elapsed_ms=2211 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:02:55.534Z PYTHON run=f211016aa723 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=17
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:03:02.566Z END run=f211016aa723 elapsed_ms=7032 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:03:03.415Z PYTHON run=d6394e1a710a ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:03:05.128Z END run=d6394e1a710a elapsed_ms=1712 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:03:05.177Z END run=3a9fd29ab6b3 elapsed_ms=20864 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:03:25.128Z PYTHON run=9ed2e71b3160 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:03:27.160Z END run=9ed2e71b3160 elapsed_ms=2032 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:03:27.905Z PYTHON run=68f7a69d30a5 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:03:30.461Z PYTHON run=9b13f8c4869a ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:03:35.640Z END run=9b13f8c4869a elapsed_ms=5178 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:03:36.339Z PYTHON run=be481c4a00f1 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:03:36.428Z END run=be481c4a00f1 elapsed_ms=88 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:03:37.061Z PYTHON run=75792d35458e ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:03:39.338Z END run=75792d35458e elapsed_ms=2276 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:03:39.908Z PYTHON run=18582e40a5b5 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=16
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:03:47.415Z END run=18582e40a5b5 elapsed_ms=7507 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:03:48.272Z PYTHON run=9987d18e477f ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:03:49.805Z END run=9987d18e477f elapsed_ms=1532 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:03:49.855Z END run=68f7a69d30a5 elapsed_ms=21950 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:03:57.979Z PYTHON run=18cdaa50f47c ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\exports\cybersentinel_screening_20261223_213400_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\cybersentinel_screening_20261223_213400_native_charts_tables.report.json
+=== 2026-12-23T16:04:01.395Z END run=18cdaa50f47c elapsed_ms=3416 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-12-23T16:17:46.370Z PYTHON run=9d11f1539c68 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\icon_sync.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "simple-icons/rust", "simple-icons/fastapi", "simple-icons/duckdb", "simple-icons/pytorch", "simple-icons/python", "simple-icons/meta", "simple-icons/react", "simple-icons/threedotjs"]
+stderr:
+  [OK] 8 icon(s) in D:\copy_jiit\projects\cybersentinel_screening_20261223\icons:
+       + simple-icons/rust
+       + simple-icons/fastapi
+       + simple-icons/duckdb
+       + simple-icons/pytorch
+       + simple-icons/python
+       + simple-icons/meta
+       + simple-icons/react
+       + simple-icons/threedotjs
+=== 2026-12-23T16:17:46.396Z END run=9d11f1539c68 elapsed_ms=26 output_lines=9 retained=9 omitted=0 ===
+
+=== 2026-12-23T16:18:19.960Z PYTHON run=ce30ded7a278 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:18:20.723Z END run=ce30ded7a278 elapsed_ms=763 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:21.120Z PYTHON run=e5322d5bf85a ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:18:21.896Z END run=e5322d5bf85a elapsed_ms=775 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:22.247Z PYTHON run=ab3b7c7bae66 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:18:23.148Z PYTHON run=00c83a97feec ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:18:25.019Z END run=00c83a97feec elapsed_ms=1871 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:25.221Z PYTHON run=91ef2aebde5d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:18:25.247Z END run=91ef2aebde5d elapsed_ms=26 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:18:25.463Z PYTHON run=61de8276a02f ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:18:26.235Z END run=61de8276a02f elapsed_ms=771 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:26.449Z PYTHON run=dc2b03d4430c ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=16
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:18:29.386Z END run=dc2b03d4430c elapsed_ms=2936 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:18:29.681Z PYTHON run=fe8e2dcf1383 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:18:30.258Z END run=fe8e2dcf1383 elapsed_ms=576 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:18:30.280Z END run=ab3b7c7bae66 elapsed_ms=8032 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:45.282Z PYTHON run=dfc8c357f0fb ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:18:46.127Z END run=dfc8c357f0fb elapsed_ms=845 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:46.516Z PYTHON run=64e49f6f7402 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:18:47.295Z END run=64e49f6f7402 elapsed_ms=778 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:47.608Z PYTHON run=a4fd6deedc9a ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:18:48.519Z PYTHON run=02f32027879d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:18:50.420Z END run=02f32027879d elapsed_ms=1901 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:50.630Z PYTHON run=e442da91f47e ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:18:50.656Z END run=e442da91f47e elapsed_ms=26 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:18:50.861Z PYTHON run=932aadf8c113 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:18:51.637Z END run=932aadf8c113 elapsed_ms=775 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:18:51.850Z PYTHON run=6ad7ea6d4e25 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=21
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:18:54.670Z END run=6ad7ea6d4e25 elapsed_ms=2820 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:18:54.960Z PYTHON run=f119afe0941d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:18:55.582Z END run=f119afe0941d elapsed_ms=621 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:18:55.604Z END run=a4fd6deedc9a elapsed_ms=7995 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:19:14.724Z PYTHON run=c82641b0d3ec ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\mermaid_to_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:19:15.623Z END run=c82641b0d3ec elapsed_ms=898 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:19:16.014Z PYTHON run=0a1d4eb6429f ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:19:16.806Z END run=0a1d4eb6429f elapsed_ms=791 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:19:17.107Z PYTHON run=4214c1659faf ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:19:18.027Z PYTHON run=b505bc04ddfb ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:19:19.884Z END run=b505bc04ddfb elapsed_ms=1857 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:19:20.085Z PYTHON run=f7d47cea4575 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:19:20.111Z END run=f7d47cea4575 elapsed_ms=25 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:19:20.321Z PYTHON run=3d39ca218677 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:19:21.090Z END run=3d39ca218677 elapsed_ms=768 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:19:21.308Z PYTHON run=00b93afc23ef ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=19
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:19:24.088Z END run=00b93afc23ef elapsed_ms=2780 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:19:24.386Z PYTHON run=7bc4ead3b624 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:19:25.001Z END run=7bc4ead3b624 elapsed_ms=614 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:19:25.025Z END run=4214c1659faf elapsed_ms=7917 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:19:34.830Z PYTHON run=fcf57aa821e3 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\exports\cybersentinel_screening_20261223_214935_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\cybersentinel_screening_20261223_214935_native_charts_tables.report.json
+=== 2026-12-23T16:19:36.223Z END run=fcf57aa821e3 elapsed_ms=1392 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-12-23T16:24:38.421Z PYTHON run=9571b3a412b3 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:24:39.221Z END run=9571b3a412b3 elapsed_ms=800 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:24:39.521Z PYTHON run=b4158433f176 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:24:40.473Z PYTHON run=8027b18c3b0c ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:24:42.382Z END run=8027b18c3b0c elapsed_ms=1909 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:24:42.588Z PYTHON run=ced51e6cfe60 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:24:42.612Z END run=ced51e6cfe60 elapsed_ms=23 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:24:42.840Z PYTHON run=b2d2d64cca67 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:24:43.685Z END run=b2d2d64cca67 elapsed_ms=845 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:24:43.909Z PYTHON run=2ac685bb6315 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=19
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:24:46.757Z END run=2ac685bb6315 elapsed_ms=2848 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:24:47.095Z PYTHON run=1e9b3116288d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:24:47.723Z END run=1e9b3116288d elapsed_ms=628 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:24:47.744Z END run=b4158433f176 elapsed_ms=8223 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:25:04.599Z PYTHON run=c3a63aca969c ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:25:05.372Z END run=c3a63aca969c elapsed_ms=772 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:25:05.684Z PYTHON run=aa844e8d88d4 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:25:06.578Z PYTHON run=794182c4684c ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:25:08.450Z END run=794182c4684c elapsed_ms=1872 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:25:08.651Z PYTHON run=c0c7b440fb86 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:25:08.677Z END run=c0c7b440fb86 elapsed_ms=25 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:25:08.882Z PYTHON run=6738707541ef ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:25:09.659Z END run=6738707541ef elapsed_ms=776 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:25:09.866Z PYTHON run=6434d8d9d8a0 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=19
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:25:12.608Z END run=6434d8d9d8a0 elapsed_ms=2742 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:25:12.895Z PYTHON run=35495fee8a38 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:25:13.608Z END run=35495fee8a38 elapsed_ms=712 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:25:13.632Z END run=aa844e8d88d4 elapsed_ms=7948 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:25:43.412Z PYTHON run=0d1ecaffb380 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:25:44.253Z END run=0d1ecaffb380 elapsed_ms=840 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:25:44.596Z PYTHON run=79e45327acd0 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:25:45.524Z PYTHON run=fb0e39fbcb34 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:25:47.480Z END run=fb0e39fbcb34 elapsed_ms=1956 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:25:47.556Z END run=79e45327acd0 elapsed_ms=2960 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:26:31.141Z PYTHON run=b8595c4a976a ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:26:31.941Z END run=b8595c4a976a elapsed_ms=800 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:26:32.258Z PYTHON run=2eee04782f10 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:26:33.249Z PYTHON run=298c3357ad79 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:26:35.234Z END run=298c3357ad79 elapsed_ms=1985 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:26:35.313Z END run=2eee04782f10 elapsed_ms=3055 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:26:59.743Z PYTHON run=de63f6ce80bb ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:27:00.595Z END run=de63f6ce80bb elapsed_ms=851 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:00.939Z PYTHON run=0b18fecd980b ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:27:01.903Z PYTHON run=0680fc307169 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:27:03.954Z END run=0680fc307169 elapsed_ms=2051 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:27:04.076Z END run=0b18fecd980b elapsed_ms=3136 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:18.360Z PYTHON run=f6cfdf3b6f11 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:27:19.149Z END run=f6cfdf3b6f11 elapsed_ms=789 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:19.458Z PYTHON run=05d3aa72b807 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:27:20.367Z PYTHON run=58c5232927b9 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:27:22.275Z END run=58c5232927b9 elapsed_ms=1908 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:27:22.353Z END run=05d3aa72b807 elapsed_ms=2895 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:31.217Z PYTHON run=e60613ab59ee ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:27:32.023Z END run=e60613ab59ee elapsed_ms=805 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:32.341Z PYTHON run=0670ce49a44f ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:27:33.329Z PYTHON run=4bf3d06ca0c7 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:27:35.328Z END run=4bf3d06ca0c7 elapsed_ms=1999 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:35.540Z PYTHON run=227618a6a83b ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:27:35.566Z END run=227618a6a83b elapsed_ms=25 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:27:35.773Z PYTHON run=4099ec13649b ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:27:36.542Z END run=4099ec13649b elapsed_ms=768 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:36.745Z PYTHON run=3d3baeed9de1 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=28
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:27:39.617Z END run=3d3baeed9de1 elapsed_ms=2872 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:27:39.914Z PYTHON run=405d1715a9bf ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:27:40.567Z END run=405d1715a9bf elapsed_ms=652 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:27:40.588Z END run=0670ce49a44f elapsed_ms=8246 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:27:53.184Z PYTHON run=ee8a4ab8b75d ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\exports\cybersentinel_screening_20261223_215754_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\cybersentinel_screening_20261223_215754_native_charts_tables.report.json
+=== 2026-12-23T16:27:54.586Z END run=ee8a4ab8b75d elapsed_ms=1401 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-12-23T16:29:17.360Z PYTHON run=91a57d6680ca ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:29:18.137Z END run=91a57d6680ca elapsed_ms=776 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:29:18.440Z PYTHON run=f7668f123f53 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:29:19.345Z PYTHON run=c6c4d640e096 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:29:21.273Z END run=c6c4d640e096 elapsed_ms=1927 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:29:21.479Z PYTHON run=8cc1e4ee607e ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:29:21.504Z END run=8cc1e4ee607e elapsed_ms=25 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:29:21.708Z PYTHON run=346303164b95 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:29:22.482Z END run=346303164b95 elapsed_ms=773 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:29:22.688Z PYTHON run=7702cf1c2ba2 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=26
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:29:25.503Z END run=7702cf1c2ba2 elapsed_ms=2815 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:29:25.811Z PYTHON run=39f8165d78d4 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:29:26.452Z END run=39f8165d78d4 elapsed_ms=641 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:29:26.475Z END run=f7668f123f53 elapsed_ms=8034 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:29:40.230Z PYTHON run=c5a84407fcb4 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\exports\cybersentinel_screening_20261223_215941_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\cybersentinel_screening_20261223_215941_native_charts_tables.report.json
+=== 2026-12-23T16:29:41.640Z END run=c5a84407fcb4 elapsed_ms=1409 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-12-23T16:33:58.791Z PYTHON run=ae4427f88109 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\icon_sync.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "tabler-outline/file-upload", "tabler-outline/radar-2", "tabler-outline/robot", "tabler-outline/file-export", "tabler-outline/clock-play", "tabler-outline/cube", "tabler-outline/shield-check", "tabler-outline/adjustments"]
+stderr:
+  [OK] 8 icon(s) in D:\copy_jiit\projects\cybersentinel_screening_20261223\icons:
+       + tabler-outline/file-upload
+       + tabler-outline/radar-2
+       + tabler-outline/robot
+       + tabler-outline/file-export
+       + tabler-outline/clock-play
+       + tabler-outline/cube
+       + tabler-outline/shield-check
+       + tabler-outline/adjustments
+=== 2026-12-23T16:33:58.813Z END run=ae4427f88109 elapsed_ms=22 output_lines=9 retained=9 omitted=0 ===
+
+=== 2026-12-23T16:34:07.560Z PYTHON run=14705b8b8c3d ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:34:08.370Z END run=14705b8b8c3d elapsed_ms=810 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:08.688Z PYTHON run=58428791644d ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:34:09.593Z PYTHON run=fca861945305 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:34:11.517Z END run=fca861945305 elapsed_ms=1923 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:11.727Z PYTHON run=749617ca7535 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:34:11.760Z END run=749617ca7535 elapsed_ms=32 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:34:11.984Z PYTHON run=09c2921528ec ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:34:12.833Z END run=09c2921528ec elapsed_ms=848 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:13.065Z PYTHON run=2b5aec6e1fed ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=26
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:34:16.093Z END run=2b5aec6e1fed elapsed_ms=3028 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:34:16.394Z PYTHON run=4993653b9c49 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:34:17.041Z END run=4993653b9c49 elapsed_ms=646 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:34:17.063Z END run=58428791644d elapsed_ms=8374 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:34.820Z PYTHON run=0f07a77f2423 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:34:35.599Z END run=0f07a77f2423 elapsed_ms=779 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:35.903Z PYTHON run=b9d859daa162 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:34:36.809Z PYTHON run=d9ff79adf90e ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:34:38.788Z END run=d9ff79adf90e elapsed_ms=1979 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:38.996Z PYTHON run=c16dc8ca249f ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:34:39.023Z END run=c16dc8ca249f elapsed_ms=27 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:34:39.228Z PYTHON run=3520dc7d9a4c ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:34:40.022Z END run=3520dc7d9a4c elapsed_ms=794 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:40.256Z PYTHON run=19a1d39d5d2a ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=35
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:34:43.058Z END run=19a1d39d5d2a elapsed_ms=2802 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:34:43.417Z PYTHON run=0f6a57e8cc18 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:34:44.113Z END run=0f6a57e8cc18 elapsed_ms=696 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:34:44.135Z END run=b9d859daa162 elapsed_ms=8231 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:34:58.969Z PYTHON run=1c6ef9fcbb0e ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:34:59.754Z END run=1c6ef9fcbb0e elapsed_ms=784 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:35:00.069Z PYTHON run=cb68dbee5d9c ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:35:00.991Z PYTHON run=fb4d3b74b206 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:35:02.916Z END run=fb4d3b74b206 elapsed_ms=1924 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:35:03.142Z PYTHON run=974dd9cd6ec7 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:35:03.172Z END run=974dd9cd6ec7 elapsed_ms=30 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:35:03.393Z PYTHON run=f92917236102 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:35:04.290Z END run=f92917236102 elapsed_ms=896 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:35:04.515Z PYTHON run=d187165bf48a ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=34
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:35:07.313Z END run=d187165bf48a elapsed_ms=2798 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:35:07.647Z PYTHON run=9551bbb62315 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:35:08.311Z END run=9551bbb62315 elapsed_ms=663 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:35:08.334Z END run=cb68dbee5d9c elapsed_ms=8264 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:35:20.966Z PYTHON run=bb633c1c316a ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\exports\cybersentinel_screening_20261223_220522_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\cybersentinel_screening_20261223_220522_native_charts_tables.report.json
+=== 2026-12-23T16:35:22.363Z END run=bb633c1c316a elapsed_ms=1397 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-12-23T16:39:49.099Z PYTHON run=6d9c9ad6f4d7 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\icon_sync.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "tabler-outline/rocket", "tabler-outline/users", "tabler-outline/trending-up", "tabler-outline/device-laptop", "tabler-outline/book", "tabler-outline/bug", "tabler-outline/target", "tabler-outline/building"]
+stderr:
+  [OK] 8 icon(s) in D:\copy_jiit\projects\cybersentinel_screening_20261223\icons:
+       + tabler-outline/rocket
+       + tabler-outline/users
+       + tabler-outline/trending-up
+       + tabler-outline/device-laptop
+       + tabler-outline/book
+       + tabler-outline/bug
+       + tabler-outline/target
+       + tabler-outline/building
+=== 2026-12-23T16:39:49.126Z END run=6d9c9ad6f4d7 elapsed_ms=27 output_lines=9 retained=9 omitted=0 ===
+
+=== 2026-12-23T16:41:09.592Z PYTHON run=c9b462000b4a ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\data_visual_svg.py", "expand", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:41:10.425Z END run=c9b462000b4a elapsed_ms=833 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:10.817Z PYTHON run=4fecd0a270a5 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:41:11.584Z END run=4fecd0a270a5 elapsed_ms=767 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:11.916Z PYTHON run=dc928821ef64 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:41:12.868Z PYTHON run=37ca9e91044d ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:41:14.899Z END run=37ca9e91044d elapsed_ms=2031 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:15.118Z PYTHON run=dfc3d13c39e1 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:41:15.147Z END run=dfc3d13c39e1 elapsed_ms=29 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:41:15.376Z PYTHON run=b71bf09b4640 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:41:16.156Z END run=b71bf09b4640 elapsed_ms=780 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:16.370Z PYTHON run=366a9d7eb589 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=45
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:41:19.288Z END run=366a9d7eb589 elapsed_ms=2917 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:41:19.590Z PYTHON run=cec81fb29f16 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:41:20.225Z END run=cec81fb29f16 elapsed_ms=635 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:41:20.246Z END run=dc928821ef64 elapsed_ms=8330 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:32.459Z PYTHON run=5077cbe607ad ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "scaffold", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--auto-plan", "--force"]
+=== 2026-12-23T16:41:33.306Z END run=5077cbe607ad elapsed_ms=846 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:33.649Z PYTHON run=d59ffd7532eb ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\project_manager.py", "quick-verify", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--native-charts-and-tables", "--with-notes", "--with-animations", "--json"]
+
+=== 2026-12-23T16:41:34.601Z PYTHON run=69ea8fed1139 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_quality_checker.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--canonical-authoring", "--stage", "final", "--receipt", "json"]
+=== 2026-12-23T16:41:36.590Z END run=69ea8fed1139 elapsed_ms=1989 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:36.843Z PYTHON run=36562d857569 ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\total_md_split.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 8/8 file(s)
+  [Done] Notes splitting complete
+=== 2026-12-23T16:41:36.872Z END run=36562d857569 elapsed_ms=28 output_lines=17 retained=3 omitted=14 ===
+
+=== 2026-12-23T16:41:37.129Z PYTHON run=343c7715b70e ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\animation_config.py", "validate", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223"]
+=== 2026-12-23T16:41:37.942Z END run=343c7715b70e elapsed_ms=812 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:38.163Z PYTHON run=68bb64c6aeba ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--quick-generate", "--draft", "--native-charts-and-tables", "--with-notes"]
+stderr:
+  Warning: --native-charts-and-tables replaces shape-based SVG fallbacks with PowerPoint Chart/Table objects. The native objects may normalize styling or omit SVG details that are not represented by marker metadata; use the default shape-based export when exact fallback artwork is required.
+stdout:
+  [Done] Saved: D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=8 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=44
+    [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.pptx
+    [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\preview\draft.report.json
+=== 2026-12-23T16:41:40.801Z END run=68bb64c6aeba elapsed_ms=2638 output_lines=57 retained=6 omitted=51 ===
+
+=== 2026-12-23T16:41:41.131Z PYTHON run=93513266154e ===
+cwd: C:\Users\Lenovo\.gemini\config
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\pptx_delivery_check.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\draft.pptx", "--receipt-out", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223\\validation\\preview\\delivery_receipt.json", "--json"]
+=== 2026-12-23T16:41:41.812Z END run=93513266154e elapsed_ms=681 output_lines=1 retained=0 omitted=1 ===
+=== 2026-12-23T16:41:41.833Z END run=d59ffd7532eb elapsed_ms=8184 output_lines=1 retained=0 omitted=1 ===
+
+=== 2026-12-23T16:41:56.340Z PYTHON run=bc8a9fdf0e70 ===
+cwd: D:\copy_jiit
+argv: ["C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "C:\\Users\\Lenovo\\.gemini\\config\\skills\\ppt-master\\scripts\\svg_to_pptx.py", "D:\\copy_jiit\\projects\\cybersentinel_screening_20261223", "--publish-draft"]
+stdout:
+  [PPTX] D:\copy_jiit\projects\cybersentinel_screening_20261223\exports\cybersentinel_screening_20261223_221157_native_charts_tables.pptx
+  [REPORT] D:\copy_jiit\projects\cybersentinel_screening_20261223\validation\cybersentinel_screening_20261223_221157_native_charts_tables.report.json
+=== 2026-12-23T16:41:57.756Z END run=bc8a9fdf0e70 elapsed_ms=1415 output_lines=2 retained=2 omitted=0 ===

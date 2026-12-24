@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><defs><linearGradient id="ggrad1" x1="1" y1="0.5" x2="0" y2="0.5"><stop offset="0" stop-color="#020406" stop-opacity="0.82" /><stop offset="0.16" stop-color="#020406" stop-opacity="0.738" /><stop offset="0.34" stop-color="#020406" stop-opacity="0.5904" /><stop offset="0.52" stop-color="#020406" stop-opacity="0.3936" /><stop offset="0.7" stop-color="#020406" stop-opacity="0.205" /><stop offset="0.86" stop-color="#020406" stop-opacity="0.0656" /><stop offset="1" stop-color="#020406" stop-opacity="0" /></linearGradient></defs><rect x="0" y="0" width="1280" height="720" fill="#020406" />
+<g id="shape-2" data-pptx-object="picture" data-pptx-frame="0 0 1280 720" data-pptx-source-ref="slide:2">
+<image data-pptx-object="picture" data-pptx-frame="0 0 1280 720" href="../images/image_482a57d012082f9a.jpg" x="0" y="0" width="1280" height="720" preserveAspectRatio="none" />
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-frame="520 672 240 48" data-pptx-source-ref="slide:4">
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="520 672 240 48" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 520 672 L 760 672 L 760 720 L 520 720 Z" fill="#020406" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="580 0 700 720" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 580 0 L 1280 0 L 1280 720 L 580 720 Z" fill="url(#ggrad1)" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-23" data-pptx-object="group" data-pptx-frame="646 72 570 310.7" data-pptx-source-ref="slide:23">
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="648 72 568 34" data-pptx-prst="roundRect" data-pptx-av-adj="val 17647" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 648 78 A 6 6 0 0 1 654 72 L 1210 72 A 6 6 0 0 1 1216 78 L 1216 100 A 6 6 0 0 1 1210 106 L 654 106 A 6 6 0 0 1 648 100 Z" fill="#0A1628" stroke-width="1" stroke="#06B6D4" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="661.48 81.87 435.69 20.12" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 661.48 81.87 L 1097.17 81.87 L 1097.17 101.99 L 661.48 101.99 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="661.48" y="93.87496063" text-anchor="start" xml:space="preserve" font-family="Consolas, sans-serif" font-size="13.07" fill="#22D3EE" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">JAYPEE AGENTIC AI SUMMIT 2026 · TRACK 1: CYBERSECURITY</tspan></text>
+</g>
+<g id="shape-8" data-pptx-object="shape" data-pptx-frame="646 128.5 535.91 77" data-pptx-prst="rect" data-pptx-source-ref="slide:8" data-pptx-semantic-object="shape">
+<path d="M 646 128.5 L 1181.91 128.5 L 1181.91 205.5 L 646 205.5 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="646" y="176.49994751" text-anchor="start" xml:space="preserve" font-size="50" fill="#F8FAFC" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">CyberSentinel </tspan><tspan fill="#22D3EE" fill-opacity="1" font-style="normal" text-decoration="none">X v2.0</tspan></text>
+</g>
+<g id="shape-9" data-pptx-object="shape" data-pptx-frame="647.16 201.85 519.2 63.94" data-pptx-prst="rect" data-pptx-source-ref="slide:9" data-pptx-semantic-object="shape">
+<path d="M 647.16 201.85 L 1166.36 201.85 L 1166.36 265.79 L 647.16 265.79 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="647.16" y="225.84997375" text-anchor="start" xml:space="preserve" font-size="21.07" fill="#CBD5E1" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="31.493333"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Agentic AI cybersecurity: multi-agent network</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">intrusion detection and blocking, fully offline</tspan></text>
+</g>
+<g id="shape-10" data-pptx-object="shape" data-pptx-frame="648 282.7 212 0" data-pptx-prst="line" data-pptx-source-ref="slide:10" data-pptx-semantic-object="shape">
+<path d="M 648 282.7 L 860 282.7" fill="none" stroke-width="3" stroke="#06B6D4" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-11" data-pptx-object="shape" data-pptx-frame="648 300.7 178 82" data-pptx-prst="roundRect" data-pptx-av-adj="val 9756" data-pptx-source-ref="slide:11" data-pptx-semantic-object="shape">
+<path d="M 648 308.7 A 8 8 0 0 1 656 300.7 L 818 300.7 A 8 8 0 0 1 826 308.7 L 826 374.7 A 8 8 0 0 1 818 382.7 L 656 382.7 A 8 8 0 0 1 648 374.7 Z" fill="#0D1526" stroke-width="1.2" stroke="#1E3A5F" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-12" data-pptx-object="shape" data-pptx-frame="660 310.7 154 0" data-pptx-prst="line" data-pptx-source-ref="slide:12" data-pptx-semantic-object="shape">
+<path d="M 660 310.7 L 814 310.7" fill="none" stroke-width="2.49995" stroke="#22D3EE" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="659.04 317.1 88.21 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:13" data-pptx-semantic-object="shape">
+<path d="M 659.04 317.1 L 747.25 317.1 L 747.25 354.06 L 659.04 354.06 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="659.04" y="341.10005249" text-anchor="start" xml:space="preserve" font-size="24" fill="#F8FAFC" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">99.99%</tspan></text>
+</g>
+<g id="shape-14" data-pptx-object="shape" data-pptx-frame="659.44 351.27 96.02 21.56" data-pptx-prst="rect" data-pptx-source-ref="slide:14" data-pptx-semantic-object="shape">
+<path d="M 659.44 351.27 L 755.46 351.27 L 755.46 372.83 L 659.44 372.83 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="659.44" y="364.6" text-anchor="start" xml:space="preserve" font-size="14" fill="#94A3B8" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">On Test Data</tspan></text>
+</g>
+<g id="shape-15" data-pptx-object="shape" data-pptx-frame="843 300.7 178 82" data-pptx-prst="roundRect" data-pptx-av-adj="val 9756" data-pptx-source-ref="slide:15" data-pptx-semantic-object="shape">
+<path d="M 843 308.7 A 8 8 0 0 1 851 300.7 L 1013 300.7 A 8 8 0 0 1 1021 308.7 L 1021 374.7 A 8 8 0 0 1 1013 382.7 L 851 382.7 A 8 8 0 0 1 843 374.7 Z" fill="#0D1526" stroke-width="1.2" stroke="#1E3A5F" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-16" data-pptx-object="shape" data-pptx-frame="855 310.7 154 0" data-pptx-prst="line" data-pptx-source-ref="slide:16" data-pptx-semantic-object="shape">
+<path d="M 855 310.7 L 1009 310.7" fill="none" stroke-width="2.49995" stroke="#10B981" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-17" data-pptx-object="shape" data-pptx-frame="854.04 317.1 110.37 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:17" data-pptx-semantic-object="shape">
+<path d="M 854.04 317.1 L 964.41 317.1 L 964.41 354.06 L 854.04 354.06 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="854.04" y="341.10005249" text-anchor="start" xml:space="preserve" font-size="24" fill="#F8FAFC" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">8 Agents</tspan></text>
+</g>
+<g id="shape-18" data-pptx-object="shape" data-pptx-frame="854.44 351.27 119.96 21.56" data-pptx-prst="rect" data-pptx-source-ref="slide:18" data-pptx-semantic-object="shape">
+<path d="M 854.44 351.27 L 974.4 351.27 L 974.4 372.83 L 854.44 372.83 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="854.44" y="364.6" text-anchor="start" xml:space="preserve" font-size="14" fill="#94A3B8" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">AI Helpers</tspan></text>
+</g>
+<g id="shape-19" data-pptx-object="shape" data-pptx-frame="1038 300.7 178 82" data-pptx-prst="roundRect" data-pptx-av-adj="val 9756" data-pptx-source-ref="slide:19" data-pptx-semantic-object="shape">
+<path d="M 1038 308.7 A 8 8 0 0 1 1046 300.7 L 1208 300.7 A 8 8 0 0 1 1216 308.7 L 1216 374.7 A 8 8 0 0 1 1208 382.7 L 1046 382.7 A 8 8 0 0 1 1038 374.7 Z" fill="#0D1526" stroke-width="1.2" stroke="#1E3A5F" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="1050 310.7 154 0" data-pptx-prst="line" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 1050 310.7 L 1204 310.7" fill="none" stroke-width="2.49995" stroke="#0EA5E9" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-21" data-pptx-object="shape" data-pptx-frame="1049.04 317.1 66.99 36.96" data-pptx-prst="rect" data-pptx-source-ref="slide:21" data-pptx-semantic-object="shape">
+<path d="M 1049.04 317.1 L 1116.03 317.1 L 1116.03 354.06 L 1049.04 354.06 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="1049.04" y="341.10005249" text-anchor="start" xml:space="preserve" font-size="24" fill="#F8FAFC" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">100%</tspan></text>
+</g>
+<g id="shape-22" data-pptx-object="shape" data-pptx-frame="1049.44 351.27 109.21 21.56" data-pptx-prst="rect" data-pptx-source-ref="slide:22" data-pptx-semantic-object="shape">
+<path d="M 1049.44 351.27 L 1158.65 351.27 L 1158.65 372.83 L 1049.44 372.83 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="1049.44" y="364.6" text-anchor="start" xml:space="preserve" font-size="14" fill="#94A3B8" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Private &amp; Offline</tspan></text>
+</g>
+</g>
+<g id="shape-28" data-pptx-object="group" data-pptx-frame="648 476 568 186" data-pptx-source-ref="slide:28">
+<g id="shape-24" data-pptx-object="shape" data-pptx-frame="648 476 568 186" data-pptx-prst="roundRect" data-pptx-av-adj="val 5376" data-pptx-source-ref="slide:24" data-pptx-semantic-object="shape">
+<path d="M 648 486 A 10 10 0 0 1 658 476 L 1206 476 A 10 10 0 0 1 1216 486 L 1216 652 A 10 10 0 0 1 1206 662 L 658 662 A 10 10 0 0 1 648 652 Z" fill="#09111E" fill-opacity="0.92" stroke-width="1.2" stroke="#06B6D4" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-25" data-pptx-object="shape" data-pptx-frame="671.01 497.5 21.97 21" data-pptx-geometry-kind="custom" data-pptx-source-ref="slide:25" data-pptx-semantic-object="shape">
+<path d="M 682 497.5 C 684.73 499.91 688.28 501.17 691.92 501 C 692.99 504.64 692.53 508.55 690.67 511.85 C 688.8 515.15 685.67 517.55 682 518.5 C 678.33 517.55 675.2 515.15 673.33 511.85 C 671.47 508.55 671.01 504.64 672.08 501 C 675.72 501.17 679.27 499.91 682 497.5" data-pptx-part="geometry" fill="none" stroke-width="2.33333" stroke-linecap="round" stroke="#22D3EE" stroke-linejoin="round" />
+
+</g>
+<g id="shape-26" data-pptx-object="shape" data-pptx-frame="705.4 494.08 203.58 23.1" data-pptx-prst="rect" data-pptx-source-ref="slide:26" data-pptx-semantic-object="shape">
+<path d="M 705.4 494.08 L 908.98 494.08 L 908.98 517.18 L 705.4 517.18 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="705.4" y="508.75002625" text-anchor="start" xml:space="preserve" font-family="Consolas, sans-serif" font-size="14.93" fill="#22D3EE" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">TEAM &amp; PROJECT DETAILS</tspan></text>
+</g>
+<g id="shape-27" data-pptx-object="shape" data-pptx-frame="667.28 527.3 491.15 108.72" data-pptx-prst="rect" data-pptx-source-ref="slide:27" data-pptx-semantic-object="shape">
+<path d="M 667.28 527.3 L 1158.43 527.3 L 1158.43 636.02 L 667.28 636.02 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="667.28" y="547.29994751" text-anchor="start" xml:space="preserve" font-size="18" fill="#F8FAFC" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="paragraphs" data-paragraph-line-height="27"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Team: TitanStack · Track 1: Cybersecurity</tspan></tspan><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Agrim Jain · Arush Gupta</tspan></tspan><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Arpit Panwar · Arnav Yadav</tspan></tspan><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">College: KIET Deemed to be University</tspan></tspan></text>
+</g>
+</g>
+<g id="shape-29" data-pptx-object="shape" data-pptx-frame="647.48 681.05 478.94 20.12" data-pptx-prst="rect" data-pptx-source-ref="slide:29" data-pptx-semantic-object="shape">
+<path d="M 647.48 681.05 L 1126.42 681.05 L 1126.42 701.17 L 647.48 701.17 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="647.48" y="693.04997375" text-anchor="start" xml:space="preserve" font-family="Consolas, sans-serif" font-size="13.07" fill="#94A3B8" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">01 / 08 · Fast ML Detection + Built-In Offline Llama Assistant</tspan></text>
+</g></svg>

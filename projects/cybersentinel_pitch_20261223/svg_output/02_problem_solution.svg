@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" lang="en-US" data-pptx-page-role="content" font-family="Segoe UI">
+  <defs>
+    <marker id="marker-1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00E5FF" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#060B18" />
+  <image href="../images/canva_bg_s2_duallane.png" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice" id="background-1" data-pptx-role="background" />
+  <g id="bg-scrim" data-pptx-role="footer" data-pptx-bounds="0 0 1280 720">
+    <rect x="0" y="0" width="1280" height="720" fill="#060913" stroke="none" fill-opacity="0.3" />
+  </g>
+  <g id="slide-header" data-pptx-bounds="70.5 42 1138.25 128.6">
+    <text x="72" y="53.9" font-size="14" font-family="Consolas" text-anchor="start" letter-spacing="1.5" font-weight="bold" font-style="normal" fill="#00E5FF">02 · PROBLEM STATEMENT &amp; PROPOSED SOLUTION</text>
+    <text x="72" y="98.3" font-size="38" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">Solving Air-Gapped Privacy, Class Imbalance &amp; Wire-Speed<tspan x="72" dy="47.5">Latency</tspan></text>
+    <line x1="72" y1="169.1" x2="1208" y2="169.1" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-opacity="1" />
+    <line x1="72" y1="169.1" x2="220" y2="169.1" fill="none" stroke="#00E5FF" stroke-width="3" stroke-opacity="1" />
+  </g>
+  <g id="problem-panel" data-pptx-bounds="70 191.1 544 468.8">
+    <g id="preset-1" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="72 193.1 540 466" fill="#0D1528" stroke="#F43F5E" stroke-width="1.6">
+      <path d="M 72 193.1 L 534.33 193.1 L 612 270.77 L 612 659.1 L 72 659.1 Z" />
+    </g>
+    <line x1="72" y1="193.1" x2="612" y2="193.1" fill="none" stroke="#F43F5E" stroke-width="4" stroke-opacity="1" />
+    <use data-icon="tabler-outline/alert-circle" x="96" y="211.1" size="28" fill="#F43F5E" stroke-width="2" />
+    <text x="134" y="228.1" font-size="20" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#F43F5E">PROBLEM STATEMENT</text>
+    <g id="preset-2" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="96 259.1 492 114" fill="#131F38" stroke="#334155" stroke-width="1">
+      <path d="M 96 278.1 A 19 19 0 0 1 115 259.1 L 569 259.1 A 19 19 0 0 1 588 278.1 L 588 354.1 A 19 19 0 0 1 569 373.1 L 115 373.1 A 19 19 0 0 1 96 354.1 Z" />
+    </g>
+    <line x1="96" y1="273.1" x2="96" y2="359.1" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-opacity="1" />
+    <text x="114" y="287.25" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">1. Cloud LLM Data Exposure</text>
+    <text x="114" y="318.4" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Sending raw IPs, ports &amp; attack logs to external LLM<tspan x="114" dy="27">APIs breaks enterprise air-gaps.</tspan></text>
+    <g id="preset-3" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="96 389.1 492 114" fill="#131F38" stroke="#334155" stroke-width="1">
+      <path d="M 96 408.1 A 19 19 0 0 1 115 389.1 L 569 389.1 A 19 19 0 0 1 588 408.1 L 588 484.1 A 19 19 0 0 1 569 503.1 L 115 503.1 A 19 19 0 0 1 96 484.1 Z" />
+    </g>
+    <line x1="96" y1="403.1" x2="96" y2="489.1" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-opacity="1" />
+    <text x="114" y="417.25" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">2. Severe Imbalance &amp; Zero-Days</text>
+    <text x="114" y="448.4" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Rare classes like BRUTE_FORCE (1.2% share) and<tspan x="114" dy="27">unseen attacks evade naive IDS.</tspan></text>
+    <g id="preset-4" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="96 519.1 492 114" fill="#131F38" stroke="#334155" stroke-width="1">
+      <path d="M 96 538.1 A 19 19 0 0 1 115 519.1 L 569 519.1 A 19 19 0 0 1 588 538.1 L 588 614.1 A 19 19 0 0 1 569 633.1 L 115 633.1 A 19 19 0 0 1 96 614.1 Z" />
+    </g>
+    <line x1="96" y1="533.1" x2="96" y2="619.1" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-opacity="1" />
+    <text x="114" y="547.25" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">3. Inline LLM Latency Bottleneck</text>
+    <text x="114" y="578.4" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Running &gt;100ms LLM reasoning per packet stalls<tspan x="114" dy="27">wire-speed defense &amp; risks self-DoS.</tspan></text>
+  </g>
+  <g id="problem-to-solution-arrow" data-pptx-bounds="614.25 423.35 51.5 3.5">
+    <line x1="616" y1="425.1" x2="664" y2="425.1" fill="none" stroke="#00E5FF" stroke-width="3.5" stroke-opacity="1" marker-end="url(#marker-1)" />
+  </g>
+  <g id="proposed-panel" data-pptx-bounds="666 191.1 544 468.8">
+    <g id="preset-5" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="snip1Rect" data-pptx-frame="668 193.1 540 466" fill="#0D1528" stroke="#10B981" stroke-width="1.6">
+      <path d="M 668 193.1 L 1130.33 193.1 L 1208 270.77 L 1208 659.1 L 668 659.1 Z" />
+    </g>
+    <line x1="668" y1="193.1" x2="1208" y2="193.1" fill="none" stroke="#10B981" stroke-width="4" stroke-opacity="1" />
+    <use data-icon="tabler-outline/shield-up" x="692" y="211.1" size="28" fill="#10B981" stroke-width="2" />
+    <text x="730" y="228.1" font-size="20" font-family="Consolas" text-anchor="start" font-weight="bold" font-style="normal" fill="#10B981">WHAT WE PROPOSED (v2.0)</text>
+    <g id="preset-6" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="692 259.1 492 114" fill="#131F38" stroke="#334155" stroke-width="1">
+      <path d="M 692 278.1 A 19 19 0 0 1 711 259.1 L 1165 259.1 A 19 19 0 0 1 1184 278.1 L 1184 354.1 A 19 19 0 0 1 1165 373.1 L 711 373.1 A 19 19 0 0 1 692 354.1 Z" />
+    </g>
+    <line x1="692" y1="273.1" x2="692" y2="359.1" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-opacity="1" />
+    <text x="710" y="287.25" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">1. Dual-Lane Air-Gapped Engine</text>
+    <text x="710" y="318.4" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">&lt;1ms Fast Path (A1-A7) + async offline QLoRA<tspan x="710" dy="27">Llama-3.2-3B (A8) on 127.0.0.1.</tspan></text>
+    <g id="preset-7" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="692 389.1 492 114" fill="#131F38" stroke="#334155" stroke-width="1">
+      <path d="M 692 408.1 A 19 19 0 0 1 711 389.1 L 1165 389.1 A 19 19 0 0 1 1184 408.1 L 1184 484.1 A 19 19 0 0 1 1165 503.1 L 711 503.1 A 19 19 0 0 1 692 484.1 Z" />
+    </g>
+    <line x1="692" y1="403.1" x2="692" y2="489.1" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-opacity="1" />
+    <text x="710" y="417.25" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">2. Balanced ML + Zero-Day AE</text>
+    <text x="710" y="448.4" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">XGBoost (99.998% acc) + Benign IsoForest + PyTorch<tspan x="710" dy="27">Autoencoder &amp; PSI drift.</tspan></text>
+    <g id="preset-8" data-pptx-authoring="preset" data-pptx-object="shape" data-pptx-prst="roundRect" data-pptx-frame="692 519.1 492 114" fill="#131F38" stroke="#334155" stroke-width="1">
+      <path d="M 692 538.1 A 19 19 0 0 1 711 519.1 L 1165 519.1 A 19 19 0 0 1 1184 538.1 L 1184 614.1 A 19 19 0 0 1 1165 633.1 L 711 633.1 A 19 19 0 0 1 692 614.1 Z" />
+    </g>
+    <line x1="692" y1="533.1" x2="692" y2="619.1" fill="none" stroke="#A855F7" stroke-width="3.5" stroke-opacity="1" />
+    <text x="710" y="547.25" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#F8FAFC">3. Strict Causality &amp; Guardrails</text>
+    <text x="710" y="578.4" font-size="18" text-anchor="start" font-weight="normal" font-style="normal" fill="#E2E8F0">Future-only policies (act_seq &lt; seq) + A7 allowlist<tspan x="710" dy="27">guard against self-DoS.</tspan></text>
+  </g>
+  <g id="slide-footer" data-pptx-role="footer" data-pptx-bounds="71.5 671.5 1137 24.1">
+    <line x1="72" y1="672" x2="1208" y2="672" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="1" />
+    <text x="72" y="691.05" font-size="13" font-family="Consolas" text-anchor="start" font-weight="normal" font-style="normal" fill="#94A3B8">CYBERSENTINEL X v2.0 · JAYPEE AGENTIC AI SUMMIT 2026 (TRACK 1)</text>
+    <text x="1208" y="691.05" font-size="13" font-family="Consolas" text-anchor="end" font-weight="normal" font-style="normal" fill="#00E5FF">02 / 07</text>
+  </g>
+</svg>
