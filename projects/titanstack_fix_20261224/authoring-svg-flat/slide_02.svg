@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><defs><marker id="marrow-s2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7" /></marker></defs><rect x="0" y="0" width="1280" height="720" fill="#F8FAFC" />
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><defs><marker id="marrow-s2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7" /></marker></defs><rect id="s02-bg" x="0" y="0" width="1280" height="720" fill="#F8FAFC" />
 <g id="s02-header" data-pptx-bounds="64 22 1152 92">
   <text x="64" y="36" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#0284C7" font-weight="bold" letter-spacing="1.3">SLIDE 02 · THE PROBLEM &amp; OUR SOLUTION</text>
   <text x="64" y="70" text-anchor="start" font-size="28" fill="#0F172A" font-weight="bold">Security AI shouldn’t leak your data</text>
@@ -62,7 +62,7 @@
 </g>
 <g id="s02-innovation" data-pptx-bounds="64 606 1152 64">
   <rect x="64" y="606" width="1152" height="64" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4" />
-  <text x="84" y="644" text-anchor="start" font-size="17" fill="#0F172A"><tspan fill="#0284C7" font-weight="bold">Core Innovation: </tspan><tspan>Two-speed autonomous defense (&lt;1 ms/flow ML Fast Lane + async offline Llama-3.2-3B) on one laptop with zero internet.</tspan></text>
+  <text x="84" y="644" text-anchor="start" font-size="16" fill="#0F172A"><tspan fill="#0284C7" font-weight="bold">Core Innovation: </tspan><tspan>Sub-ms/flow ML Fast Lane + async offline Llama-3.2-3B on one laptop, with zero cloud calls.</tspan></text>
 </g>
 <g id="s02-footer" data-pptx-bounds="64 684 1152 22">
   <text x="64" y="698" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#64748B">CyberSentinel X v2.0 · Built for private company networks, banks, hospitals, and campuses</text>

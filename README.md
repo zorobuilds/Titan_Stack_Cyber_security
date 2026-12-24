@@ -17,6 +17,29 @@ cd Titan_Stack_Cyber_security
 pip install -r requirements.txt
 ```
 
+### Optional: Built-In Offline Llama (GGUF / QLoRA) Setup
+Without extra LLM weights, Agent 8 runs out of the box using its **built-in deterministic MITRE ATT&CK & rule synthesizer** (`deterministic_fallback`). To enable full generative Llama-3.2-3B reasoning 100% offline on a fresh machine, choose either option:
+
+1. **Option A — Quantized GGUF (Recommended for CPU / Laptop GPUs):**
+   ```bash
+   # Install GGUF runtime (or use Ollama at 127.0.0.1:11434)
+   pip install llama-cpp-python huggingface_hub
+
+   # Download a quantized Llama-3.2-3B GGUF model to the exact expected filename:
+   huggingface-cli download bartowski/Llama-3.2-3B-Instruct-GGUF Llama-3.2-3B-Instruct-Q4_K_M.gguf \
+     --local-dir backend/saved_models
+   mv backend/saved_models/Llama-3.2-3B-Instruct-Q4_K_M.gguf backend/saved_models/cybersentinel-llama-3.2-3b-q4_k_m.gguf
+   # Or register with local Ollama (127.0.0.1:11434):
+   python backend/ml/finetune_llama_mac.py --backend modelfile-only
+   ollama create cybersentinel-llama -f backend/saved_models/Modelfile
+   ```
+2. **Option B — Bundled QLoRA Adapter (`backend/saved_models/cybersentinel-llama-lora/`):**
+   ```bash
+   pip install transformers peft accelerate bitsandbytes huggingface_hub
+   # Pre-cache the base model once while online so TRANSFORMERS_OFFLINE=1 works offline:
+   python -c "from transformers import AutoModelForCausalLM; AutoModelForCausalLM.from_pretrained('unsloth/Llama-3.2-3B-Instruct-bnb-4bit')"
+   ```
+
 ---
 
 ### 2. Launch the System (One Command)

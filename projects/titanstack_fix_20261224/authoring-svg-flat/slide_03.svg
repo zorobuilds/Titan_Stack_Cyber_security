@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><defs><marker id="marrow-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7" /></marker><marker id="marrow-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" /></marker><marker id="marrow-coral" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C2410C" /></marker><marker id="marrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626" /></marker></defs><rect x="0" y="0" width="1280" height="720" fill="#F8FAFC" />
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif"><defs><marker id="marrow-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7" /></marker><marker id="marrow-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" /></marker><marker id="marrow-coral" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C2410C" /></marker><marker id="marrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.0" markerHeight="3.0" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626" /></marker></defs><rect id="s03-bg" x="0" y="0" width="1280" height="720" fill="#F8FAFC" />
 <g id="s03-header" data-pptx-bounds="64 22 1152 92">
   <text x="64" y="36" text-anchor="start" font-family="Consolas, sans-serif" font-size="14" fill="#0284C7" font-weight="bold" letter-spacing="1.3">SLIDE 03 · AGENTIC WORKFLOW (A1–A8)</text>
   <text x="64" y="70" text-anchor="start" font-size="28" fill="#0F172A" font-weight="bold">Autonomous Multi-Agent Loop, Not a Static Pipeline</text>
@@ -9,24 +9,24 @@
   <line x1="64" y1="113" x2="1216" y2="113" stroke="#E2E8F0" stroke-width="1.5" />
   <line x1="64" y1="113" x2="240" y2="113" stroke="#0284C7" stroke-width="2.5" />
 </g>
-<g id="s03-ingress" data-pptx-bounds="64 128 334 300">
+<g id="s03-ingress" data-pptx-bounds="64 128 334 290">
   <rect x="64" y="128" width="154" height="176" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4" />
   <rect x="64" y="128" width="154" height="6" rx="3" fill="#0284C7" />
-  <use data-icon="tabler-outline/database" x="78" y="144" width="24" height="24" fill="#0284C7" />
-  <text x="110" y="161" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#0284C7" font-weight="bold">INGRESS</text>
-  <text x="78" y="188" text-anchor="start" font-size="16" fill="#0F172A" font-weight="bold">Polars Replay</text>
-  <text x="78" y="212" text-anchor="start" font-size="15" fill="#334155"><tspan x="78" dy="0">Streams CSV/Parquet</tspan><tspan x="78" dy="21">78-field batches in</tspan><tspan x="78" dy="21">&lt;1.5 ms/batch</tspan><tspan x="78" dy="21">(NIC-ready Stage 3).</tspan></text>
+  <use data-icon="tabler-outline/database" x="76" y="144" width="24" height="24" fill="#0284C7" />
+  <text x="108" y="161" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#0284C7" font-weight="bold">INGRESS</text>
+  <text x="76" y="188" text-anchor="start" font-size="16" fill="#0F172A" font-weight="bold">Polars Replay</text>
+  <text x="76" y="212" text-anchor="start" font-size="14" fill="#334155"><tspan x="76" dy="0">CSV/Parquet 78-field</tspan><tspan x="76" dy="20">batches cleaned in</tspan><tspan x="76" dy="20">&lt;1.5 ms/batch</tspan><tspan x="76" dy="20">(NIC Stage 3 ready).</tspan></text>
 
   <rect x="244" y="128" width="154" height="176" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4" />
   <rect x="244" y="128" width="154" height="6" rx="3" fill="#0F172A" />
-  <use data-icon="tabler-outline/shield-check" x="258" y="144" width="24" height="24" fill="#0F172A" />
-  <text x="290" y="161" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#0F172A" font-weight="bold">O(1) GATE</text>
-  <text x="258" y="188" text-anchor="start" font-size="16" fill="#0F172A" font-weight="bold">A5+A7 Gate</text>
-  <text x="258" y="212" text-anchor="start" font-size="15" fill="#334155"><tspan x="258" dy="0">Checks active causal</tspan><tspan x="258" dy="21">rules + allowlist</tspan><tspan x="258" dy="21">before ML runs</tspan><tspan x="258" dy="21">(seq &gt; trigger).</tspan></text>
+  <use data-icon="tabler-outline/shield-check" x="256" y="144" width="24" height="24" fill="#0F172A" />
+  <text x="288" y="161" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#0F172A" font-weight="bold">O(1) GATE</text>
+  <text x="256" y="188" text-anchor="start" font-size="16" fill="#0F172A" font-weight="bold">A5+A7 Gate</text>
+  <text x="256" y="212" text-anchor="start" font-size="14" fill="#334155"><tspan x="256" dy="0">Checks causal rules</tspan><tspan x="256" dy="20">&amp; allowlist before</tspan><tspan x="256" dy="20">ML runs</tspan><tspan x="256" dy="20">(seq &gt; trigger).</tspan></text>
 
   <rect x="244" y="340" width="154" height="72" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" />
   <text x="321" y="370" text-anchor="middle" font-family="Consolas, sans-serif" font-size="14" fill="#DC2626" font-weight="bold">INSTANT BLOCK</text>
-  <text x="321" y="394" text-anchor="middle" font-size="14" fill="#334155">Rule matched (no ML)</text>
+  <text x="321" y="394" text-anchor="middle" font-size="13" fill="#334155">Rule matched (no ML)</text>
 
   <path d="M 218 216 L 244 216" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#marrow-blue)" />
   <path d="M 321 304 L 321 340" fill="none" stroke="#DC2626" stroke-width="2" marker-end="url(#marrow-red)" />
@@ -50,19 +50,19 @@
 
   <rect x="702" y="182" width="234" height="104" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
   <text x="714" y="204" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#2563EB" font-weight="bold">A3 · EVIDENCE FUSION ARBITER</text>
-  <text x="714" y="227" text-anchor="start" font-size="14" fill="#334155"><tspan x="714" dy="0">Votes &amp; resolves conflicts across</tspan><tspan x="714" dy="19">A1, A2, A6 (AGREED / DISAGREED</tspan><tspan x="714" dy="19">/ ZERO_DAY_ANOMALY).</tspan></text>
+  <text x="714" y="227" text-anchor="start" font-size="14" fill="#334155"><tspan x="714" dy="0">Votes &amp; resolves A1/A2/A6</tspan><tspan x="714" dy="19">conflicts (AGREED / DISAGREED</tspan><tspan x="714" dy="19">/ ZERO_DAY_ANOMALY).</tspan></text>
 
   <rect x="702" y="302" width="234" height="104" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4" />
   <text x="714" y="324" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#2563EB" font-weight="bold">A4 · TEMPORAL CORRELATION</text>
-  <text x="714" y="347" text-anchor="start" font-size="14" fill="#334155"><tspan x="714" dy="0">O(1) cross-midnight deque links</tspan><tspan x="714" dy="19">PORT_SWEEP, HOST_FLOOD, and</tspan><tspan x="714" dy="19">multi-flow attack bursts.</tspan></text>
+  <text x="714" y="347" text-anchor="start" font-size="14" fill="#334155"><tspan x="714" dy="0">O(1) midnight-safe deque</tspan><tspan x="714" dy="19">links PORT_SWEEP &amp;</tspan><tspan x="714" dy="19">HOST_FLOOD flow bursts.</tspan></text>
 
   <rect x="966" y="182" width="234" height="104" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.4" />
   <text x="978" y="204" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#059669" font-weight="bold">A7 · ASSET &amp; BLAST GUARD</text>
-  <text x="978" y="227" text-anchor="start" font-size="14" fill="#334155"><tspan x="978" dy="0">Allowlist &amp; asset criticality check</tspan><tspan x="978" dy="19">downgrades trusted targets to</tspan><tspan x="978" dy="19">RATE_LIMIT / ALERT_ONLY.</tspan></text>
+  <text x="978" y="227" text-anchor="start" font-size="14" fill="#334155"><tspan x="978" dy="0">Allowlist &amp; criticality check</tspan><tspan x="978" dy="19">downgrades trusted targets to</tspan><tspan x="978" dy="19">RATE_LIMIT / ALERT_ONLY.</tspan></text>
 
   <rect x="966" y="302" width="234" height="104" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
   <text x="978" y="324" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#059669" font-weight="bold">A5 · ADAPTIVE DEFENSE</text>
-  <text x="978" y="347" text-anchor="start" font-size="14" fill="#0F172A"><tspan x="978" dy="0">Synthesizes causal policies with</tspan><tspan x="978" dy="19">exponential TTL backoff for future</tspan><tspan x="978" dy="19">flows (feeds back to Gate).</tspan></text>
+  <text x="978" y="347" text-anchor="start" font-size="14" fill="#0F172A"><tspan x="978" dy="0">Authors causal policies with</tspan><tspan x="978" dy="19">exponential TTL backoff for</tspan><tspan x="978" dy="19">future flows (loops to Gate).</tspan></text>
 
   <path d="M 398 216 L 420 216 L 438 201" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#marrow-blue)" />
   <path d="M 672 201 L 702 224" fill="none" stroke="#0284C7" stroke-width="1.8" marker-end="url(#marrow-blue)" />
@@ -72,7 +72,7 @@
   <path d="M 936 354 L 952 354 L 952 234 L 966 234" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#marrow-green)" />
   <path d="M 1083 286 L 1083 302" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#marrow-green)" />
 </g>
-<g id="s03-loop-and-slowlane" data-pptx-bounds="64 434 1152 146">
+<g id="s03-loop-and-slowlane" data-pptx-bounds="64 422 1152 146">
   <path d="M 1083 406 L 1083 434 L 410 434 L 410 176 L 398 176" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#marrow-green)" />
   <rect x="576" y="423" width="388" height="22" rx="11" fill="#ECFDF5" stroke="#059669" stroke-width="1" />
   <text x="770" y="438" text-anchor="middle" font-family="Consolas, sans-serif" font-size="12" fill="#059669" font-weight="bold">AUTONOMOUS FEEDBACK LOOP: NEW POLICY ACTIVE FOR seq &gt; cur</text>
@@ -82,12 +82,12 @@
   <rect x="84" y="494" width="668" height="56" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.2" />
   <use data-icon="tabler-outline/cpu" x="98" y="509" width="26" height="26" fill="#C2410C" />
   <text x="136" y="516" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#C2410C" font-weight="bold">A8 · OFFLINE CYBERSENTINEL-LLAMA COPILOT (3B GGUF)</text>
-  <text x="136" y="538" text-anchor="start" font-size="14" fill="#334155">Triggered on A3 disagreements, A6 zero-days/drift, new A4 clusters, or analyst chat — outputs MITRE tags &amp; briefs.</text>
+  <text x="136" y="538" text-anchor="start" font-size="14" fill="#334155">Triggered on A3 conflicts, A6 zero-days/drift, or A4 clusters — outputs MITRE tags &amp; briefs.</text>
 
   <rect x="772" y="494" width="424" height="56" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2" />
   <use data-icon="tabler-outline/shield-check" x="786" y="509" width="26" height="26" fill="#B45309" />
   <text x="824" y="516" text-anchor="start" font-family="Consolas, sans-serif" font-size="13" fill="#B45309" font-weight="bold">PYDANTIC + A7 SAFETY GATE</text>
-  <text x="824" y="538" text-anchor="start" font-size="14" fill="#334155">Validates JSON schema &amp; IP allowlist before UI/firewall.</text>
+  <text x="824" y="538" text-anchor="start" font-size="14" fill="#334155">Validates JSON schema &amp; allowlist before UI/firewall.</text>
 
   <path d="M 819 406 L 819 458" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#marrow-coral)" />
   <path d="M 752 522 L 772 522" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#marrow-coral)" />

@@ -107,7 +107,12 @@ class ZeroDayDriftAgent:
         return psi_out
 
     def evaluate_batch(self, X: np.ndarray) -> List[Agent6Result]:
-        """Vectorized reconstruction MSE + strictly causal incremental PSI drift."""
+        """
+        Vectorized reconstruction MSE + strictly causal incremental PSI drift.
+        When sustained PSI concept drift is detected on a new network (>= 100 flows),
+        adaptively relaxes the upper MSE calibration bound using causal non-extreme history
+        so normal baseline shifts do not flood downstream fusion with false positives.
+        """
         if len(X) == 0:
             return []
 
@@ -116,11 +121,27 @@ class ZeroDayDriftAgent:
         mse_vals = self._reconstruct_mse(X_scaled)
         psi_vals = self._compute_causal_psi_series(X_log)
 
-        span = max(self.mse_p99 - self.mse_p50, 1e-6)
-        norm_scores = np.clip((mse_vals - self.mse_p50) / span, 0.0, 1.0)
-
         ae_thresh = float(AGENT_CONFIG.get("autoencoder_threshold", 0.70))
         psi_thresh = float(AGENT_CONFIG.get("psi_drift_threshold", 0.25))
+
+        eff_p50 = self.mse_p50
+        eff_p99 = self.mse_p99
+        norm_scores = np.empty(len(X), dtype=np.float32)
+
+        for i in range(len(X)):
+            # Re-calibrate causally every 100 flows if sustained PSI drift is active
+            if i >= 100 and (i % 100 == 0) and psi_vals[i] >= psi_thresh:
+                hist = mse_vals[:i]
+                med_h = float(np.median(hist))
+                # Exclude extreme outlier tail (> 4x median) when estimating new normal ceiling
+                baseline_hist = hist[hist <= max(med_h * 4.0, self.mse_p99)]
+                if len(baseline_hist) >= 50:
+                    eff_p50 = max(self.mse_p50, float(np.percentile(baseline_hist, 50.0)))
+                    eff_p99 = max(self.mse_p99, float(np.percentile(baseline_hist, 98.5)))
+
+            span = max(eff_p99 - eff_p50, 1e-6)
+            norm_scores[i] = float(np.clip((mse_vals[i] - eff_p50) / span, 0.0, 1.0))
+
         total_ms = (time.perf_counter() - t0) * 1000.0
         per_flow_ms = round(max(total_ms / len(X), 0.01), 3)
 

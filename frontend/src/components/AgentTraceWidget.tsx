@@ -14,6 +14,8 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
   const a6 = currentFlow?.agent6;
   const a7 = currentFlow?.agent7;
 
+  const fmtLatency = (val?: number) => (val !== undefined && val !== null ? `${val.toFixed(1)}ms` : '0.1ms');
+
   const traces = [
     {
       id: 'A1',
@@ -21,7 +23,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
       badgeColor: 'bg-cyan-900/60 text-cyan-300 border-cyan-400/40',
       value: a1 ? `${a1.predicted_class} (${(a1.confidence * 100).toFixed(0)}%)` : 'Standby',
       valueColor: a1?.predicted_class === 'BENIGN' ? 'text-emerald-400' : 'text-cyan-300',
-      latency: a1?.latency_ms ? `${a1.latency_ms.toFixed(0)}ms` : '120ms',
+      latency: fmtLatency(a1?.latency_ms),
     },
     {
       id: 'A2',
@@ -29,7 +31,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
       badgeColor: 'bg-emerald-900/60 text-emerald-300 border-emerald-400/40',
       value: a2 ? `${a2.anomaly_score.toFixed(2)} (${a2.is_anomaly ? 'Anomalous' : 'Normal'})` : 'Standby',
       valueColor: a2?.is_anomaly ? 'text-rose-400' : 'text-emerald-400',
-      latency: a2?.latency_ms ? `${a2.latency_ms.toFixed(0)}ms` : '95ms',
+      latency: fmtLatency(a2?.latency_ms),
     },
     {
       id: 'A3',
@@ -37,7 +39,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
       badgeColor: 'bg-purple-900/60 text-purple-300 border-purple-400/40',
       value: a3 ? `${a3.evidence_status}: ${a3.final_class}` : 'Standby',
       valueColor: a3?.evidence_status === 'AGREED' ? 'text-purple-300' : 'text-amber-300',
-      latency: a3?.latency_ms ? `${a3.latency_ms.toFixed(0)}ms` : '54ms',
+      latency: fmtLatency(a3?.latency_ms),
     },
     {
       id: 'A4',
@@ -45,7 +47,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
       badgeColor: 'bg-amber-900/60 text-amber-300 border-amber-400/40',
       value: a4?.group_id ? a4.group_id : (a4?.pattern_type || 'Isolated'),
       valueColor: a4?.group_id ? 'text-amber-300' : 'text-slate-400',
-      latency: a4?.latency_ms ? `${a4.latency_ms.toFixed(0)}ms` : '38ms',
+      latency: fmtLatency(a4?.latency_ms),
     },
     {
       id: 'A5',
@@ -57,7 +59,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
         ? `Blocked (${currentFlow.applied_policy_id})`
         : 'Policy Evaluated',
       valueColor: a5?.policy_created || currentFlow?.action === 'BLOCK' ? 'text-rose-400 font-bold' : 'text-slate-400',
-      latency: a5?.latency_ms ? `${a5.latency_ms.toFixed(0)}ms` : '42ms',
+      latency: fmtLatency(a5?.latency_ms),
     },
     {
       id: 'A6',
@@ -65,7 +67,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
       badgeColor: 'bg-sky-900/60 text-sky-300 border-sky-400/40',
       value: a6 ? `MSE ${a6.reconstruction_score.toFixed(2)} | PSI ${a6.drift_psi.toFixed(2)}` : 'Standby',
       valueColor: a6?.is_zero_day_candidate || a6?.drift_detected ? 'text-amber-300 font-bold' : 'text-sky-300',
-      latency: a6?.latency_ms ? `${a6.latency_ms.toFixed(1)}ms` : '0.1ms',
+      latency: fmtLatency(a6?.latency_ms),
     },
     {
       id: 'A7',
@@ -73,7 +75,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
       badgeColor: 'bg-teal-900/60 text-teal-300 border-teal-400/40',
       value: a7 ? `${a7.dst_asset_tier} (${a7.recommended_action})` : 'Standby',
       valueColor: a7?.blast_radius_downgraded ? 'text-amber-300 font-bold' : 'text-teal-300',
-      latency: a7?.latency_ms ? `${a7.latency_ms.toFixed(1)}ms` : '0.1ms',
+      latency: fmtLatency(a7?.latency_ms),
     },
   ];
 

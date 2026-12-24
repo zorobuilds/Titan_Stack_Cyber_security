@@ -5,6 +5,7 @@ Agent 8: CyberSentinel-Llama Cognitive Slow-Path Copilot (100% Air-Gapped Loopba
 - Falls back gracefully to deterministic MITRE ATT&CK & rule synthesis when GGUF/Ollama is absent.
 """
 import hashlib
+import importlib.util
 import ipaddress
 import json
 import logging
@@ -147,10 +148,7 @@ class CyberSentinelLlamaCopilot:
         self._backend = self._detect_backend()
 
     def _detect_backend(self) -> str:
-        # 1. Check local fine-tuned PEFT QLoRA adapter (100% offline cached base + local adapter)
-        if (self.lora_dir / "adapter_config.json").exists():
-            return "local_qlora_peft"
-        # 2. Check local GGUF + llama_cpp (in-process)
+        # 1. Check local GGUF + llama_cpp (in-process, zero HuggingFace hub dependencies)
         if self.gguf_path.exists() and verify_gguf_checksum(self.gguf_path):
             try:
                 from llama_cpp import Llama  # type: ignore
@@ -158,6 +156,13 @@ class CyberSentinelLlamaCopilot:
                 return "llama_cpp_gguf"
             except ImportError:
                 pass
+        # 2. Check local fine-tuned PEFT QLoRA adapter only when transformers/peft are installed
+        if (
+            (self.lora_dir / "adapter_config.json").exists()
+            and importlib.util.find_spec("peft") is not None
+            and importlib.util.find_spec("transformers") is not None
+        ):
+            return "local_qlora_peft"
         return "deterministic_fallback"
 
     def _ensure_peft_loaded(self) -> bool:

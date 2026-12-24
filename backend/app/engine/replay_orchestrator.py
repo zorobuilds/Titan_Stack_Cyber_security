@@ -170,7 +170,13 @@ class ReplayOrchestrator:
                 )
             else:
                 a6_score = a6_res.reconstruction_score if get_system_mode() == "production" else None
-                a3_res = self.agent3.fuse(a1_res, a2_res, a6_reconstruction_score=a6_score)
+                recent_src_cnt = len(self.agent4.src_buckets.get(source_ip, ()))
+                a3_res = self.agent3.fuse(
+                    a1_res,
+                    a2_res,
+                    a6_reconstruction_score=a6_score,
+                    recent_src_suspicious_count=recent_src_cnt,
+                )
 
             a4_res: Optional[Agent4Result] = None
             a5_res: Optional[Agent5Result] = None

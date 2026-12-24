@@ -79,19 +79,17 @@ export const MultiBotDeck: React.FC<MultiBotDeckProps> = ({
       className="relative w-full rounded-2xl overflow-hidden select-none shadow-2xl border border-cyan-500/30 bg-[#020612]"
       style={{ height: 'clamp(520px, 62vh, 720px)' }}
     >
-      {/* Top Left Title Bar */}
-      <div className="absolute top-3.5 left-3.5 z-30 flex items-center gap-2 pointer-events-none">
-        <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#051124]/90 border border-cyan-500/40 text-xs font-mono text-cyan-300 shadow-xl backdrop-blur-md">
+      {/* Top Bar: Title + Controls (non-overlapping flex layout) */}
+      <div className="absolute top-3 left-3 right-3 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#051124]/90 border border-cyan-500/40 text-xs font-mono text-cyan-300 shadow-xl backdrop-blur-md">
           <Activity className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
           <span className="font-bold tracking-wide">3D Multi-Agent Command Deck</span>
-          <span className="text-[10px] text-slate-400 px-1 border-l border-cyan-500/30">
+          <span className="text-[10px] text-slate-400 px-1 border-l border-cyan-500/30 hidden xl:inline">
             5 Chibi Bots + Orchestrator
           </span>
         </div>
-      </div>
 
-      {/* Top Right Controls */}
-      <div className="absolute top-3.5 right-3.5 z-30 flex items-center gap-2 font-mono text-xs">
+        <div className="flex items-center gap-1.5 font-mono text-xs pointer-events-auto">
         <button
           onClick={() => setAllReady((prev) => (prev === null ? false : !prev))}
           className={`px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-all cursor-pointer shadow-lg backdrop-blur-md ${
@@ -139,6 +137,7 @@ export const MultiBotDeck: React.FC<MultiBotDeckProps> = ({
           <Camera className="w-3.5 h-3.5 text-cyan-400" />
           <span>{controlsEnabled ? 'Orbit & Zoom' : 'Camera Locked'}</span>
         </button>
+        </div>
       </div>
 
       {/* React Three Fiber Canvas */}

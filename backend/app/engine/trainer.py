@@ -122,10 +122,10 @@ def train_models() -> Dict[str, Any]:
     )
     iso_forest.fit(X_benign_scaled[sample_indices])
 
-    # Calibrate anomaly score bounds from benign distribution vs tail
+    # Calibrate anomaly score bounds using quantile + margin so normal baseline tails stay < 0.85
     benign_raw_scores = iso_forest.score_samples(X_benign_scaled[sample_indices])
-    score_high = float(np.percentile(benign_raw_scores, 95))  # normal benign upper end
-    score_low = float(np.min(benign_raw_scores) - 0.15)      # extreme outlier lower end
+    score_high = float(np.percentile(benign_raw_scores, 95))            # normal benign upper end
+    score_low = float(np.percentile(benign_raw_scores, 0.5)) - 0.12     # tail outlier bound
     if score_high <= score_low:
         score_low, score_high = -0.80, -0.30
 

@@ -63,11 +63,11 @@
 
 <text x="65.36" y="193.6" text-anchor="start" xml:space="preserve" font-size="16" fill="#0284C7" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">1. Clean Logs</tspan></text>
 </g>
-<g id="shape-23" data-pptx-object="shape" data-pptx-frame="65.36 198.13 110.24 48.64" data-pptx-prst="rect" data-pptx-source-ref="slide:23" data-pptx-semantic-object="shape">
-<path d="M 65.36 198.13 L 175.6 198.13 L 175.6 246.77 L 65.36 246.77 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+<g id="shape-23" data-pptx-object="shape" data-pptx-frame="65.36 198.13 130 48.64" data-pptx-prst="rect" data-pptx-semantic-object="shape">
+<path d="M 65.36 198.13 L 195.36 198.13 L 195.36 246.77 L 65.36 246.77 Z" fill="none" stroke="none" data-pptx-part="geometry" />
 
 
-<text x="65.36" y="216.8" text-anchor="start" xml:space="preserve" font-size="16" fill="#334155" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="24"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">78 fields/batch</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">&lt;1.5 ms / batch</tspan></text>
+<text x="65.36" y="216.8" text-anchor="start" xml:space="preserve" font-size="15.5" fill="#334155" data-pptx-text-baseline="metrics-v1" data-pptx-text-model="lines" data-paragraph-line-height="24"><tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">78 fields/batch</tspan></tspan><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none" data-paragraph-line-break="1">&lt;1.5 ms/batch</tspan></text>
 </g>
 <g id="shape-3" data-pptx-object="shape" data-pptx-frame="222 168 146 124" data-pptx-prst="snip2DiagRect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
 <path d="M 222 168 L 347.33 168 L 368 188.67 L 368 292 L 368 292 L 242.67 292 L 222 271.33 L 222 168 Z" fill="#E0F2FE" stroke-width="1.6" stroke="#0284C7" data-pptx-part="geometry" />
@@ -108,8 +108,8 @@
 
 <text x="433.36" y="145.6" text-anchor="start" xml:space="preserve" font-size="16" fill="#0284C7" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">A1 · A2 · A6 AI</tspan></text>
 </g>
-<g id="shape-28" data-pptx-object="shape" data-pptx-frame="433.36 152.8 150.89 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:28" data-pptx-semantic-object="shape">
-<path d="M 433.36 152.8 L 584.25 152.8 L 584.25 177.44 L 433.36 177.44 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+<g id="shape-28" data-pptx-object="shape" data-pptx-frame="433.36 152.8 180 24.64" data-pptx-prst="rect" data-pptx-semantic-object="shape">
+<path d="M 433.36 152.8 L 613.36 152.8 L 613.36 177.44 L 433.36 177.44 Z" fill="none" stroke="none" data-pptx-part="geometry" />
 
 
 <text x="433.36" y="168.8" text-anchor="start" xml:space="preserve" font-size="16" fill="#334155" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">&lt;1 ms/flow detection</tspan></text>
@@ -119,8 +119,8 @@
 
 
 </g>
-<g id="shape-29" data-pptx-object="shape" data-pptx-frame="651.36 129.6 116.15 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:29" data-pptx-semantic-object="shape">
-<path d="M 651.36 129.6 L 767.51 129.6 L 767.51 154.24 L 651.36 154.24 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+<g id="shape-29" data-pptx-object="shape" data-pptx-frame="651.36 129.6 180 24.64" data-pptx-prst="rect" data-pptx-semantic-object="shape">
+<path d="M 651.36 129.6 L 831.36 129.6 L 831.36 154.24 L 651.36 154.24 Z" fill="none" stroke="none" data-pptx-part="geometry" />
 
 
 <text x="651.36" y="145.6" text-anchor="start" xml:space="preserve" font-size="16" fill="#2563EB" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">A3 + A4 Arbiter</tspan></text>
@@ -142,11 +142,11 @@
 
 <text x="871.36" y="145.6" text-anchor="start" xml:space="preserve" font-size="16" fill="#059669" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">A7 + A5 Loop</tspan></text>
 </g>
-<g id="shape-32" data-pptx-object="shape" data-pptx-frame="871.36 152.8 142.27 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:32" data-pptx-semantic-object="shape">
-<path d="M 871.36 152.8 L 1013.63 152.8 L 1013.63 177.44 L 871.36 177.44 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+<g id="shape-32" data-pptx-object="shape" data-pptx-frame="871.36 152.8 172 24.64" data-pptx-prst="rect" data-pptx-semantic-object="shape">
+<path d="M 871.36 152.8 L 1043.36 152.8 L 1043.36 177.44 L 871.36 177.44 Z" fill="none" stroke="none" data-pptx-part="geometry" />
 
 
-<text x="871.36" y="168.8" text-anchor="start" xml:space="preserve" font-size="16" fill="#334155" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Guarded rule → Gate</tspan></text>
+<text x="871.36" y="168.8" text-anchor="start" xml:space="preserve" font-size="15.5" fill="#334155" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Guarded rule → Gate</tspan></text>
 </g>
 <g id="shape-33" data-pptx-object="shape" data-pptx-frame="419.5 241.53 52.74 54.5" data-pptx-prst="rect" data-pptx-source-ref="slide:33" data-pptx-semantic-object="shape">
 <path d="M 419.5 241.53 L 472.24 241.53 L 472.24 296.03 L 419.5 296.03 Z" fill="none" stroke="none" data-pptx-part="geometry" />

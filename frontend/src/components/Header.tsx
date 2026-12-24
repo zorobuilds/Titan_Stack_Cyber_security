@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <div className="text-left hidden lg:block">
             <div className="text-xs font-semibold text-white leading-tight">Arpit Panwar</div>
-            <div className="text-[10px] text-cyan-400/80 font-mono">Team CyberSentinel</div>
+            <div className="text-[10px] text-cyan-400/80 font-mono">Team TitanStack</div>
           </div>
         </div>
       </div>

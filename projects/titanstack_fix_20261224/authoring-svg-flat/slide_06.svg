@@ -284,7 +284,7 @@
 <rect x="800.927" y="229.77" width="6.613" height="27.521" fill="#0284C7" fill-opacity="1" stroke="#0284C7" stroke-opacity="1" stroke-width="1.5" />
 <text x="811.54" y="246.589" text-anchor="start" font-family="+mn-lt, +mn-ea" font-size="16" fill="#0F172A" font-weight="600">1384</text>
 </g>
-<g id="shape-74" data-pptx-object="group" data-pptx-frame="711.44 494 484.56 164">
+<g id="shape-74" data-pptx-object="group" data-pptx-frame="711.44 494 484.56 164" data-pptx-source-ref="slide:74">
 <g id="shape-60" data-pptx-object="shape" data-pptx-frame="712 494 484 0" data-pptx-prst="line" data-pptx-source-ref="slide:60" data-pptx-semantic-object="shape">
 <path d="M 712 494 L 1196 494" fill="none" stroke-width="1" stroke="#E2E8F0" data-pptx-part="geometry" />
 
@@ -364,7 +364,7 @@
 
 <text x="1184.68" y="615.37501312" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="17.07" fill="#0F172A" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">99.99% F1</tspan></text>
 </g>
-<text x="712" y="651" text-anchor="start" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12.5" fill="#0F766E" font-weight="bold">Leakage-free eval: IP/port/time dropped (78 flow features); strict 456k/114k split; 0.003% benign FPR.</text>
+<text x="712" y="651" text-anchor="start" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11.5" fill="#0F766E" font-weight="bold">Leakage-free: IPs/time dropped (78 features); 456k/114k split; 0.003% benign FPR.</text>
 </g>
 <g id="shape-75" data-pptx-object="shape" data-pptx-frame="63.48 685.05 643.67 20.12" data-pptx-prst="rect" data-pptx-source-ref="slide:75" data-pptx-semantic-object="shape">
 <path d="M 63.48 685.05 L 707.15 685.05 L 707.15 705.17 L 63.48 705.17 Z" fill="none" stroke="none" data-pptx-part="geometry" />

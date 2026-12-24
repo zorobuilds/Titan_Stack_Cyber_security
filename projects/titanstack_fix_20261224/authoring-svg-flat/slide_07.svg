@@ -109,8 +109,8 @@
 
 <text x="429.96" y="168.09994751" text-anchor="start" xml:space="preserve" font-size="26" fill="#0284C7" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">&lt;1.5 ms</tspan></text>
 </g>
-<g id="shape-24" data-pptx-object="shape" data-pptx-frame="430.36 177.6 133.17 24.64" data-pptx-prst="rect" data-pptx-source-ref="slide:24" data-pptx-semantic-object="shape">
-<path d="M 430.36 177.6 L 563.53 177.6 L 563.53 202.24 L 430.36 202.24 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+<g id="shape-24" data-pptx-object="shape" data-pptx-frame="430.36 177.6 184 24.64" data-pptx-prst="rect" data-pptx-semantic-object="shape">
+<path d="M 430.36 177.6 L 614.36 177.6 L 614.36 202.24 L 430.36 202.24 Z" fill="none" stroke="none" data-pptx-part="geometry" />
 
 
 <text x="430.36" y="193.6" text-anchor="start" xml:space="preserve" font-size="16" fill="#0F172A" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">Batch Prep Speed</tspan></text>

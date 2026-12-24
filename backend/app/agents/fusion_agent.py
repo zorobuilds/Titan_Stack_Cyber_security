@@ -38,9 +38,10 @@ class EvidenceFusionAgent:
         a1_res: Agent1Result,
         a2_res: Agent2Result,
         a6_reconstruction_score: Optional[float] = None,
+        recent_src_suspicious_count: int = 0,
     ) -> Agent3Result:
         """
-        Merge A1, A2, and optional A6 signals into a unified verdict, status, and rationale.
+        Merge A1, A2, A6, and optional causal A4 burst history into a unified verdict.
         """
         t0 = time.perf_counter()
         conf_thresh, override_thresh, anom_thresh, extreme_thresh = self._thresholds()
@@ -50,6 +51,7 @@ class EvidenceFusionAgent:
         # Combine A2 anomaly with A6 autoencoder reconstruction score when available
         anomaly_score = max(a2_res.anomaly_score, a6_reconstruction_score or 0.0)
         is_attack = pred_class != "BENIGN" and confidence >= conf_thresh
+        is_bursting = (get_system_mode() == "production" and recent_src_suspicious_count >= 2)
         top_dev_str = ", ".join([f"{f.feature_name} (z={f.deviation_score})" for f in a2_res.top_features[:2]])
 
         if is_attack and anomaly_score >= anom_thresh:
@@ -74,6 +76,13 @@ class EvidenceFusionAgent:
                     f"A1 strong threat signature ({pred_class} {confidence * 100:.1f}% >= {override_thresh * 100:.0f}%) "
                     f"overruled low anomaly score ({anomaly_score:.2f})."
                 )
+            elif is_bursting:
+                final_class = pred_class
+                evidence_status = "DISAGREED"
+                rationale = (
+                    f"A1 threat signal ({pred_class} {confidence * 100:.1f}%) corroborated by causal A4 burst "
+                    f"({recent_src_suspicious_count} prior suspicious flows from source)."
+                )
             else:
                 final_class = "BENIGN"
                 evidence_status = "DISAGREED"
@@ -83,7 +92,8 @@ class EvidenceFusionAgent:
                 )
         else:
             # A1 predicts BENIGN (or below conf_thresh), but unsupervised score detects behavioral anomaly
-            if anomaly_score >= extreme_thresh:
+            eff_extreme = anom_thresh if is_bursting else extreme_thresh
+            if anomaly_score >= eff_extreme:
                 if get_system_mode() == "production":
                     final_class = "ZERO_DAY_ANOMALY"
                 else:
@@ -93,8 +103,8 @@ class EvidenceFusionAgent:
                     final_class = best_runner_up if attack_probs.get(best_runner_up, 0.0) > 0.05 else "DOS"
                 evidence_status = "CONFIRMED_ANOMALY"
                 rationale = (
-                    f"A1 predicted {pred_class} ({confidence * 100:.1f}%), but unsupervised engine detected extreme anomaly "
-                    f"({anomaly_score:.2f}) in {top_dev_str or 'correlated features'}. Flagged as {final_class}."
+                    f"A1 predicted {pred_class} ({confidence * 100:.1f}%), but unsupervised engine detected anomaly "
+                    f"({anomaly_score:.2f} >= {eff_extreme:.2f}) in {top_dev_str or 'correlated features'}. Flagged as {final_class}."
                 )
             else:
                 final_class = "BENIGN"

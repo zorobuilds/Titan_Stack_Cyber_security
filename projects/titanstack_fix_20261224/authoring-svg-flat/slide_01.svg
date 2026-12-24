@@ -81,11 +81,11 @@
 
 <text x="854.04" y="341.10005249" text-anchor="start" xml:space="preserve" font-size="24" fill="#F8FAFC" font-weight="bold" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-style="normal" text-decoration="none">8 Agents</tspan></text>
 </g>
-<g id="shape-18" data-pptx-object="shape" data-pptx-frame="854.44 351.27 119.96 21.56" data-pptx-prst="rect" data-pptx-source-ref="slide:18" data-pptx-semantic-object="shape">
-<path d="M 854.44 351.27 L 974.4 351.27 L 974.4 372.83 L 854.44 372.83 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+<g id="shape-18" data-pptx-object="shape" data-pptx-frame="854.44 351.27 154 21.56" data-pptx-prst="rect" data-pptx-semantic-object="shape">
+<path d="M 854.44 351.27 L 1008.44 351.27 L 1008.44 372.83 L 854.44 372.83 Z" fill="none" stroke="none" data-pptx-part="geometry" />
 
 
-<text x="854.44" y="364.6" text-anchor="start" xml:space="preserve" font-size="14" fill="#94A3B8" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">AI Helpers</tspan></text>
+<text x="854.44" y="364.6" text-anchor="start" xml:space="preserve" font-size="14" fill="#94A3B8" data-pptx-text-baseline="metrics-v1"><tspan fill-opacity="1" font-weight="normal" font-style="normal" text-decoration="none">Autonomous Loop</tspan></text>
 </g>
 <g id="shape-19" data-pptx-object="shape" data-pptx-frame="1038 300.7 178 82" data-pptx-prst="roundRect" data-pptx-av-adj="val 9756" data-pptx-source-ref="slide:19" data-pptx-semantic-object="shape">
 <path d="M 1038 308.7 A 8 8 0 0 1 1046 300.7 L 1208 300.7 A 8 8 0 0 1 1216 308.7 L 1216 374.7 A 8 8 0 0 1 1208 382.7 L 1046 382.7 A 8 8 0 0 1 1038 374.7 Z" fill="#0D1526" stroke-width="1.2" stroke="#1E3A5F" data-pptx-part="geometry" />

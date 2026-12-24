@@ -56,6 +56,47 @@ KNOWN_ALIASES: Dict[str, str] = {
     "fwdheaderlength1": "Fwd Header Length_duplicated_0",
     "fwdheaderlengthduplicated0": "Fwd Header Length_duplicated_0",
     "fwdheaderlength0": "Fwd Header Length",
+    # CICFlowMeter-2018 & snake_case (NIDS2025) aliases
+    "dstport": "Destination Port",
+    "flowbyts": "Flow Bytes/s",
+    "flowbytss": "Flow Bytes/s",
+    "flowpktss": "Flow Packets/s",
+    "fwdiattot": "Fwd IAT Total",
+    "bwdiattot": "Bwd IAT Total",
+    "fwdheaderlen": "Fwd Header Length",
+    "bwdheaderlen": "Bwd Header Length",
+    "fwdpktss": "Fwd Packets/s",
+    "bwdpktss": "Bwd Packets/s",
+    "pktlenmin": "Min Packet Length",
+    "pktlenmax": "Max Packet Length",
+    "pktlenmean": "Packet Length Mean",
+    "pktlenstd": "Packet Length Std",
+    "pktlenvar": "Packet Length Variance",
+    "finflagcnt": "FIN Flag Count",
+    "synflagcnt": "SYN Flag Count",
+    "rstflagcnt": "RST Flag Count",
+    "pshflagcnt": "PSH Flag Count",
+    "ackflagcnt": "ACK Flag Count",
+    "urgflagcnt": "URG Flag Count",
+    "cwrflagcount": "CWE Flag Count",
+    "eceflagcnt": "ECE Flag Count",
+    "pktsizeavg": "Average Packet Size",
+    "fwdsegsizeavg": "Avg Fwd Segment Size",
+    "bwdsegsizeavg": "Avg Bwd Segment Size",
+    "fwdbytsbavg": "Fwd Avg Bytes/Bulk",
+    "fwdpktsbavg": "Fwd Avg Packets/Bulk",
+    "fwdblkrateavg": "Fwd Avg Bulk Rate",
+    "bwdbytsbavg": "Bwd Avg Bytes/Bulk",
+    "bwdpktsbavg": "Bwd Avg Packets/Bulk",
+    "bwdblkrateavg": "Bwd Avg Bulk Rate",
+    "subflowfwdpkts": "Subflow Fwd Packets",
+    "subflowfwdbyts": "Subflow Fwd Bytes",
+    "subflowbwdpkts": "Subflow Bwd Packets",
+    "subflowbwdbyts": "Subflow Bwd Bytes",
+    "initfwdwinbyts": "Init_Win_bytes_forward",
+    "initbwdwinbyts": "Init_Win_bytes_backward",
+    "fwdactdatapkts": "act_data_pkt_fwd",
+    "fwdsegsizemin": "min_seg_size_forward",
     
     # Metadata aliases
     "srcip": "source_ip",
@@ -70,7 +111,6 @@ KNOWN_ALIASES: Dict[str, str] = {
     "srcport": "source_port",
     "sourceport": "source_port",
     "sport": "source_port",
-    "dstport": "destination_port",
     "destport": "destination_port",
     "destinationport": "destination_port",
     "dport": "destination_port",
@@ -123,6 +163,18 @@ def sanitize_dataframe(df: pl.DataFrame) -> Tuple[pl.DataFrame, Dict[str, Any]]:
     # Rename matched columns safely
     if rename_mapping:
         df = df.rename(rename_mapping)
+
+    # Synthesize CICIDS2017's duplicated Fwd Header Length column from Fwd Header Length if missing
+    if "Fwd Header Length_duplicated_0" not in df.columns and "Fwd Header Length" in df.columns:
+        df = df.with_columns(pl.col("Fwd Header Length").alias("Fwd Header Length_duplicated_0"))
+        if "Fwd Header Length_duplicated_0" not in matched_features:
+            matched_features.append("Fwd Header Length_duplicated_0")
+
+    # Ensure Destination Port feature is populated even if input used metadata alias 'destination_port'
+    if "Destination Port" not in df.columns and "destination_port" in df.columns:
+        df = df.with_columns(pl.col("destination_port").alias("Destination Port"))
+        if "Destination Port" not in matched_features:
+            matched_features.append("Destination Port")
 
     # Calculate match statistics
     t0 = time.perf_counter()
