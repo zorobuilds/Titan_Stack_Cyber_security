@@ -1,1 +1,0 @@
-Our defense system works as an eight-step pipeline. First, messy network logs are cleaned in under one point five milliseconds and checked against active blocks. Next, specialized fast AI models spot known attacks, strange spikes, and brand-new threats, combine their votes, and safely block bad IPs, escalating only tricky cases to our offline Llama helper in step eight.

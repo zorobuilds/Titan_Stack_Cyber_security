@@ -1,1 +1,0 @@
-Here is how our two-speed engine and tools fit together. On the fast lane, Polars cleans seventy-eight data fields before our XGBoost, Isolation Forest, and PyTorch models vote and block attacks safely. On the offline AI lane, our local Llama model explains alerts and passes safety checks before updating our React and Three.js three-D dashboard.

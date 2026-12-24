@@ -1,1 +1,0 @@
-CyberSentinel X version two is a smart eight-agent network security system built for Track One Cybersecurity at the Jaypee Agentic AI International Summit two thousand twenty-six. It spots and blocks cyber attacks at ninety-nine point nine nine percent test accuracy while running completely offline on your own machine.

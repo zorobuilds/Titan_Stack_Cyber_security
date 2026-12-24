@@ -1,1 +1,0 @@
-CyberSentinel X v2.0 is an air-gapped, multi-agent cybersecurity platform built by Team TitanStack at KIET Deemed to be University for the Jaypee Agentic AI Summit 2026. Combining eight autonomous agents with an offline Llama assistant, it delivers 99.99 percent test accuracy with zero cloud data leakage.

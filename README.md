@@ -190,5 +190,3 @@ Submission CSVs are generated in `backend/submissions/`:
 * `classification.csv`: Predictions (`record_id, predicted_class, anomaly_score, evidence_status`).
 * `policy.csv` & `policies.csv`: Active containment policies (`policy_id, activated_after_record_id, scope_type, scope_value, expires_after_record_id, policy_action`).
 * `replay.csv`: Chronological replay enforcement log (`record_id, action, applied_policy_id`).
-
-Architecture diagrams and slide decks are available in `presentation_assets/` and `TitanStack_CyberSentinel_X.pptx`.
