@@ -203,6 +203,11 @@ def sanitize_dataframe(df: pl.DataFrame) -> Tuple[pl.DataFrame, Dict[str, Any]]:
     # 3. Ensure metadata columns exist using native Polars expressions
     cols = df.columns
     n_rows = len(df)
+    # Report placeholder metadata: made-up IPs make correlation and blocking results meaningless
+    synthesized_metadata = [
+        c for c in HIDDEN_METADATA_COLS
+        if c not in cols and not (c == "destination_port" and "Destination Port" in cols)
+    ]
     meta_exprs = []
 
     if "seq" not in cols:
@@ -250,7 +255,7 @@ def sanitize_dataframe(df: pl.DataFrame) -> Tuple[pl.DataFrame, Dict[str, Any]]:
     if "source_port" not in cols:
         df = df.with_columns(pl.Series("source_port", [40000 + (i % 1000) for i in range(n_rows)], dtype=pl.Int64))
     else:
-        meta_exprs.append(pl.col("source_port").cast(pl.Int64, strict=False).fill_null(44321))
+        meta_exprs.append(pl.col("source_port").cast(pl.Float64, strict=False).cast(pl.Int64, strict=False).fill_null(44321))
 
     if "destination_port" not in df.columns:
         if "Destination Port" in df.columns:
@@ -258,12 +263,12 @@ def sanitize_dataframe(df: pl.DataFrame) -> Tuple[pl.DataFrame, Dict[str, Any]]:
         else:
             df = df.with_columns(pl.Series("destination_port", [80 for _ in range(n_rows)], dtype=pl.Int64))
     else:
-        meta_exprs.append(pl.col("destination_port").cast(pl.Int64, strict=False).fill_null(80))
+        meta_exprs.append(pl.col("destination_port").cast(pl.Float64, strict=False).cast(pl.Int64, strict=False).fill_null(80))
 
     if "protocol" not in cols:
         df = df.with_columns(pl.Series("protocol", [6 for _ in range(n_rows)], dtype=pl.Int64))
     else:
-        meta_exprs.append(pl.col("protocol").cast(pl.Int64, strict=False).fill_null(6))
+        meta_exprs.append(pl.col("protocol").cast(pl.Float64, strict=False).cast(pl.Int64, strict=False).fill_null(6))
 
     if "time_offset" not in cols:
         df = df.with_columns(pl.Series("time_offset", [f"{i // 60:02d}:{i % 60:02d}.0" for i in range(n_rows)], dtype=pl.Utf8))
@@ -291,6 +296,7 @@ def sanitize_dataframe(df: pl.DataFrame) -> Tuple[pl.DataFrame, Dict[str, Any]]:
         "match_ratio": round(match_ratio, 3),
         "is_insufficient": is_insufficient,
         "cleaning_time_ms": cleaning_time_ms,
+        "synthesized_metadata": synthesized_metadata,
     }
 
     return df, audit_info

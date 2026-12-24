@@ -30,7 +30,7 @@ OLLAMA_LOOPBACK_HOST = "http://127.0.0.1:11434"
 # Strict firewall validation patterns (rejects shell metacharacters & unparsed strings)
 _SHELL_META_RE = re.compile(r"[;&|`$<>\\]")
 _NFT_ALLOW_RE = re.compile(
-    r"^nft add element inet filter cybersentinel_(?:block|ratelimit) \{ [0-9a-fA-F:\./]+ timeout \d+s \}$"
+    r"^nft add element inet filter (cybersentinel_(?:block|ratelimit)) \{ ([0-9a-fA-F:\.]+) timeout \d+s \}$"
 )
 
 MITRE_MAP: Dict[str, tuple[str, str, str]] = {
@@ -103,6 +103,13 @@ def _safe_ip(ip_str: str) -> str:
         return str(ipaddress.ip_address(ip_str))
     except ValueError:
         return "0.0.0.0"
+
+
+def _is_safe_nft_rule(rule: str, source_ip: str, action: str) -> bool:
+    """Accept a model-written rule only if it targets this flow's source IP with the approved action."""
+    match = _NFT_ALLOW_RE.match(rule)
+    expected_set = {"BLOCK": "cybersentinel_block", "RATE_LIMIT": "cybersentinel_ratelimit"}.get(action)
+    return bool(match and match.group(1) == expected_set and match.group(2) == _safe_ip(source_ip))
 
 
 def _synthesize_nft_rule(source_ip: str, action: str, ttl_flows: int) -> str:
@@ -194,6 +201,8 @@ class CyberSentinelLlamaCopilot:
             return True
         except Exception as exc:
             logger.warning("Failed to load local PEFT QLoRA adapter: %s", exc)
+            # Report what is really answering, and do not retry a multi-GB load on every request
+            self._backend = "deterministic_fallback"
             return False
 
     @property
@@ -208,21 +217,20 @@ class CyberSentinelLlamaCopilot:
         """
         Anti-hallucination & Agent 7 allowlist gate for LLM-emitted rules.
         """
+        proposed = raw.recommended_action
+        if proposed not in ("BLOCK", "RATE_LIMIT", "ALERT_ONLY", "ALLOW"):
+            proposed = "ALERT_ONLY"
         guard = self.asset_guard.evaluate_guard(
             source_ip=item.source_ip,
             destination_ip=item.destination_ip,
             destination_port=item.destination_port,
-            proposed_action=raw.recommended_action,
+            proposed_action=proposed,
         )
         safe_action = guard.recommended_action
         safe_nft = raw.firewall_rule_nft.strip()
 
         # Reject shell metacharacters or allowlist violations
-        if (
-            _SHELL_META_RE.search(safe_nft)
-            or (safe_action in ("BLOCK", "RATE_LIMIT") and not _NFT_ALLOW_RE.match(safe_nft))
-            or guard.blast_radius_downgraded
-        ):
+        if not _is_safe_nft_rule(safe_nft, item.source_ip, safe_action):
             safe_nft = _synthesize_nft_rule(item.source_ip, safe_action, raw.recommended_ttl_flows)
 
         safe_suricata = raw.suricata_rule.strip()
@@ -391,7 +399,13 @@ class CyberSentinelLlamaCopilot:
         )
         return self._validate_and_sanitize_response(raw, item)
 
-    def answer_analyst_query(self, question: str, item: Optional[ReplayFlowItem], causal_count: int) -> Dict[str, Any]:
+    def answer_analyst_query(
+        self,
+        question: str,
+        item: Optional[ReplayFlowItem],
+        causal_count: int,
+        prior_offenses: int = 0,
+    ) -> Dict[str, Any]:
         """Interactive air-gapped SOC analyst Q&A bounded strictly to causal telemetry."""
         t0 = time.perf_counter()
         if item is None:
@@ -402,7 +416,7 @@ class CyberSentinelLlamaCopilot:
                 "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
             }
 
-        incident = self.analyze_incident(item, allow_local_llm=True)
+        incident = self.analyze_incident(item, prior_offenses=prior_offenses, allow_local_llm=True)
         q_lower = question.lower().strip()
         if "rule" in q_lower or "nft" in q_lower or "suricata" in q_lower or "block" in q_lower:
             answer = (

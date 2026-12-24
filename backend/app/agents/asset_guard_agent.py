@@ -105,5 +105,5 @@ class AssetGuardAgent:
             recommended_action=recommended,
             blast_radius_downgraded=downgraded,
             reason=reason,
-            latency_ms=round(latency_ms, 3),
+            latency_ms=round(latency_ms, 5),
         )

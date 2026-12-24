@@ -3,6 +3,7 @@ Agent 5: Adaptive Defense Agent (A5)
 O(1) hash-map policy lookup with min-heap expiry, strict temporal causality,
 and production-mode exponential backoff.
 """
+import bisect
 import heapq
 import ipaddress
 import time
@@ -32,6 +33,7 @@ class AdaptiveDefenseAgent:
         self.seq_to_record_id: Dict[int, str] = {}
         self.record_id_to_seq: Dict[str, int] = {}
         self.max_seq = 200
+        self._sorted_seqs: List[int] = []
 
         # O(1) active rule lookup maps + min-heap expiry queue
         self.active_by_ip: Dict[str, Tuple[int, int, str, str]] = {}
@@ -49,8 +51,14 @@ class AdaptiveDefenseAgent:
         """Register the official seq -> record_id mapping to resolve expires_after_record_id accurately."""
         self.seq_to_record_id = dict(seq_map)
         self.record_id_to_seq = {rec: s for s, rec in seq_map.items()}
+        self._sorted_seqs = sorted(seq_map)
         if seq_map:
-            self.max_seq = max(seq_map.keys())
+            self.max_seq = self._sorted_seqs[-1]
+
+    def _snap_to_known_seq(self, target_seq: int) -> int:
+        """Largest real sequence number <= target, so expiry never names a record that does not exist."""
+        pos = bisect.bisect_right(self._sorted_seqs, target_seq)
+        return self._sorted_seqs[pos - 1] if pos else target_seq
 
     def reset(self):
         """Reset policy tables for fresh replay."""
@@ -128,11 +136,11 @@ class AdaptiveDefenseAgent:
 
         # Do not create duplicate policy if this source_ip already has an active policy
         action_next, _ = self.check_active_policies(record_id, seq + 1, source_ip)
-        already_blocked = action_next in ("BLOCK", "RATE_LIMIT")
+        already_covered = action_next in ("BLOCK", "RATE_LIMIT", "ALERT_ONLY")
 
         created_policy: Optional[PolicyModel] = None
 
-        if should_block and not already_blocked:
+        if should_block and not already_covered:
             self.policy_counter += 1
             policy_id = f"POL-{self.policy_counter:03d}"
             self.offense_counts[source_ip] += 1
@@ -145,7 +153,7 @@ class AdaptiveDefenseAgent:
             )
 
             window_records = self._compute_expiry_window(source_ip)
-            target_exp_seq = min(seq + window_records, self.max_seq)
+            target_exp_seq = self._snap_to_known_seq(min(seq + window_records, self.max_seq))
             expires_record_id = self.seq_to_record_id.get(target_exp_seq, f"F{target_exp_seq:06d}")
 
             created_policy = PolicyModel(
@@ -173,7 +181,7 @@ class AdaptiveDefenseAgent:
         return Agent5Result(
             policy_created=(created_policy is not None),
             policy=created_policy,
-            latency_ms=round(latency_ms, 2),
+            latency_ms=round(latency_ms, 5),
         )
 
     def get_all_policies(self) -> List[PolicyModel]:
