@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Html } from '@react-three/drei';
+import { BadgeSprite } from './BadgeSprite';
 
 export interface BotProps {
   color?: string;
@@ -703,21 +703,7 @@ export const Bot: React.FC<BotProps> = ({
           </mesh>
 
           {/* Floating Badge Above Head - Compact & Sleek */}
-          <Html position={[0, 0.58, 0]} center distanceFactor={8.0}>
-            <div className="flex flex-col items-center select-none pointer-events-none scale-[0.6] origin-center">
-              <div
-                className="w-6 h-6 rounded-full flex items-center justify-center font-mono font-black text-[10px] border shadow-lg backdrop-blur-md transition-all duration-300"
-                style={{
-                  backgroundColor: isReady ? `${activeColor}22` : '#070e1c',
-                  borderColor: isReady ? activeColor : '#1e293b',
-                  color: isReady ? '#ffffff' : '#64748b',
-                  boxShadow: isReady ? `0 0 12px ${activeColor}88` : 'none',
-                }}
-              >
-                {badgeLabel}
-              </div>
-            </div>
-          </Html>
+          <BadgeSprite label={badgeLabel} color={isReady ? activeColor : '#475569'} position={[0, 0.6, 0]} />
         </group>
       </group>
     </group>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useCallback, useState, useEffect, useRef } from 'react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 import { OrbitDeck } from './components/OrbitDeck';
@@ -34,12 +34,13 @@ export const App: React.FC = () => {
 
   const [records, setRecords] = useState<ReplayFlowItem[]>([]);
   const [policies, setPolicies] = useState<PolicyModel[]>([]);
-  const [datasetName, setDatasetName] = useState<string>('records.csv (200 flows)');
+  const [datasetName, setDatasetName] = useState<string>('');
   const [currentIndex, setCurrentIndex] = useState<number>(isNaN(initialIndex) ? 0 : initialIndex);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [speed, setSpeed] = useState<number>(1);
   const [autoScroll, setAutoScroll] = useState<boolean>(true);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [systemMode, setSystemMode] = useState<string>('competition');
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [isSubmissionsOpen, setIsSubmissionsOpen] = useState<boolean>(false);
   const [isUploadOpen, setIsUploadOpen] = useState<boolean>(false);
@@ -50,59 +51,32 @@ export const App: React.FC = () => {
   const wsRef = useRef<WebSocket | null>(null);
   const [wsReady, setWsReady] = useState<boolean>(false);
 
-  const fetchReplayData = async () => {
+  const fetchReplayData = useCallback(async () => {
     try {
-      const [recRes, polRes, dsRes] = await Promise.all([
-        fetch('/api/replay/records'),
-        fetch('/api/policies'),
-        fetch('/api/dataset/current'),
-      ]);
-
-      if (recRes.ok) {
-        const recData = await recRes.json();
-        setRecords(recData);
-      }
-      if (polRes.ok) {
-        const polData = await polRes.json();
-        setPolicies(polData);
-      }
-      if (dsRes.ok) {
-        const dsData = await dsRes.json();
-        setDatasetName(dsData.filename);
-      }
+      const responses = await Promise.all(
+        ['/api/replay/records', '/api/policies', '/api/dataset/current', '/api/config/agents'].map((u) => fetch(u)),
+      );
+      const failed = responses.find((res) => !res.ok);
+      if (failed) throw new Error(`${new URL(failed.url).pathname} returned ${failed.status}`);
+      const [recs, pols, dataset, config] = await Promise.all(responses.map((res) => res.json()));
+      setRecords(recs);
+      setPolicies(pols);
+      setDatasetName(dataset.filename);
+      setSystemMode(config.system_mode);
+      // A shorter dataset must not leave the cursor past the end
+      setCurrentIndex((prev) => Math.min(Math.max(0, prev), Math.max(0, recs.length - 1)));
+      setLoadError(null);
     } catch (err) {
-      console.error('Failed to fetch replay data:', err);
+      setLoadError(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const [recRes, polRes, dsRes] = await Promise.all([
-          fetch('/api/replay/records'),
-          fetch('/api/policies'),
-          fetch('/api/dataset/current'),
-        ]);
-        if (!active) return;
-        if (recRes.ok) setRecords(await recRes.json());
-        if (polRes.ok) setPolicies(await polRes.json());
-        if (dsRes.ok) {
-          const dsData = await dsRes.json();
-          if (active) setDatasetName(dsData.filename);
-        }
-      } catch (err) {
-        console.error('Failed to fetch replay data:', err);
-      } finally {
-        if (active) setLoading(false);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- state is set after the fetch resolves
+    void fetchReplayData();
+  }, [fetchReplayData]);
 
   // Connect WebSocket /ws/replay for live streaming playback
   useEffect(() => {
@@ -164,45 +138,40 @@ export const App: React.FC = () => {
     }
   };
 
-  const currentFlow = records.length > 0 ? records[currentIndex] : null;
+  const currentFlow = records[currentIndex] ?? null;
 
   // Scanned slice: ONLY requests scanned up to currentIndex are revealed
   const scannedRecords = records.slice(0, currentIndex + 1);
 
-  const handleSearchChange = (value: string) => {
-    setSearchQuery(value);
-    if (!value.trim() || records.length === 0) return;
+  const handleSearch = (value: string): boolean => {
     const q = value.toLowerCase().trim();
-    const foundIdx = records.findIndex(
-      (r) =>
-        r.record_id.toLowerCase().includes(q) ||
-        r.source_ip.toLowerCase().includes(q) ||
-        r.destination_ip.toLowerCase().includes(q) ||
-        (r.agent3?.final_class.toLowerCase().includes(q) ?? false) ||
-        (r.agent4?.group_id?.toLowerCase().includes(q) ?? false) ||
-        r.applied_policy_id.toLowerCase().includes(q),
-    );
-    if (foundIdx !== -1) {
-      setCurrentIndex(foundIdx);
-      setIsPlaying(false);
-      sendWsCmd({ command: 'pause' });
-      sendWsCmd({ command: 'seek', index: foundIdx });
-    }
+    const matches = (r: ReplayFlowItem) =>
+      [r.record_id, r.source_ip, r.destination_ip, r.agent3?.final_class, r.agent4?.group_id, r.applied_policy_id].some(
+        (field) => field?.toLowerCase().includes(q),
+      );
+    // Search forward from the current flow and wrap, so pressing Enter again finds the next match
+    const order = records.map((_, i) => (currentIndex + 1 + i) % records.length);
+    const found = order.find((i) => matches(records[i]));
+    if (found === undefined) return false;
+    handleSelectIndex(found);
+    return true;
   };
 
   // Handlers
   const handlePlayToggle = () => {
-    setIsPlaying((prev) => {
-      const next = !prev;
-      if (next) {
-        sendWsCmd({ command: 'set_speed', speed });
-        sendWsCmd({ command: 'seek', index: currentIndex });
-        sendWsCmd({ command: 'start' });
-      } else {
-        sendWsCmd({ command: 'pause' });
-      }
-      return next;
-    });
+    if (isPlaying) {
+      sendWsCmd({ command: 'pause' });
+      setIsPlaying(false);
+      return;
+    }
+    if (records.length === 0) return;
+    // Play at the end restarts from the first flow
+    const start = currentIndex >= records.length - 1 ? 0 : currentIndex;
+    setCurrentIndex(start);
+    sendWsCmd({ command: 'set_speed', speed });
+    sendWsCmd({ command: 'seek', index: start });
+    sendWsCmd({ command: 'start' });
+    setIsPlaying(true);
   };
   const handleStepForward = () => {
     if (currentIndex < records.length - 1) {
@@ -234,7 +203,7 @@ export const App: React.FC = () => {
     sendWsCmd({ command: 'seek', index: idx });
   };
 
-  const handleUploadSuccess = () => {
+  const handleDatasetChanged = () => {
     setCurrentIndex(0);
     setIsPlaying(false);
     sendWsCmd({ command: 'reset' });
@@ -242,15 +211,15 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="h-screen w-screen bg-[#070b14] text-slate-100 flex flex-col font-sans select-none overflow-hidden">
+    <div className="h-screen w-screen bg-[#070b14] text-slate-100 flex flex-col font-sans overflow-hidden">
       {/* Top Cyber Command Header */}
       <Header
-        searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
+        onSearch={handleSearch}
         onOpenSubmissions={() => setIsSubmissionsOpen(true)}
         onOpenUpload={() => setIsUploadOpen(true)}
         onOpenCopilot={() => setIsCopilotOpen(true)}
         isStreaming={isPlaying}
+        isConnected={wsReady}
       />
 
       <div className="flex flex-1 overflow-hidden">
@@ -259,10 +228,12 @@ export const App: React.FC = () => {
           activeTab={activeTab}
           onTabChange={setActiveTab}
           isReplayRunning={isPlaying}
+          isConnected={wsReady}
+          systemMode={systemMode}
         />
 
         {/* Main Content Area */}
-        <main className="flex-1 p-3.5 overflow-y-auto space-y-3.5 scrollbar-thin">
+        <main className="flex-1 min-w-0 p-3.5 overflow-y-auto space-y-3.5 scrollbar-thin">
           {loading ? (
             <div className="h-[600px] flex items-center justify-center font-mono text-cyan-400">
               <div className="flex flex-col items-center gap-3">
@@ -270,22 +241,29 @@ export const App: React.FC = () => {
                 <span>Initializing CyberSentinel X Multi-Agent Runtime...</span>
               </div>
             </div>
+          ) : loadError ? (
+            <div role="alert" className="h-[60vh] flex flex-col items-center justify-center gap-3 font-mono text-sm text-slate-300">
+              <span className="text-rose-300 font-bold">Could not load replay data</span>
+              <span className="text-slate-400">{loadError}</span>
+              <button
+                onClick={() => void fetchReplayData()}
+                className="px-4 py-2 rounded-lg border border-cyan-400/50 bg-cyan-500/15 text-cyan-300 cursor-pointer"
+              >
+                Try again
+              </button>
+            </div>
           ) : (
             <>
               {/* TAB 1: COMMAND CENTRE (Default Dashboard) */}
               {activeTab === 'command' && (
                 <>
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    {/* 3D Holographic Orbit Deck (8 cols) */}
-                    <div className="lg:col-span-8">
-                      <OrbitDeck currentFlow={currentFlow} isReplayRunning={isPlaying} />
+                  {/* Top row fills the space above the bottom widgets; the deck stretches to the right column */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:min-h-[calc(100vh-18.6rem)]">
+                    <div className="lg:col-span-7 2xl:col-span-8 min-w-0">
+                      <OrbitDeck currentFlow={currentFlow} />
                     </div>
 
-                    {/* Right Telemetry Stack (4 cols) - height matched to 3D stage */}
-                    <div
-                      className="lg:col-span-4 flex flex-col justify-between gap-3"
-                      style={{ minHeight: 'clamp(520px, 62vh, 720px)' }}
-                    >
+                    <div className="lg:col-span-5 2xl:col-span-4 min-w-0 flex flex-col gap-3">
                       <LiveReplayWidget
                         currentFlow={currentFlow}
                         currentIndex={currentIndex}
@@ -305,14 +283,15 @@ export const App: React.FC = () => {
 
                       <ActivePoliciesWidget
                         policies={policies}
-                        currentRecordId={currentFlow?.record_id || 'F000001'}
+                        records={records}
+                        currentSeq={currentFlow?.seq ?? 0}
                         onViewAll={() => setActiveTab('policies')}
                       />
                     </div>
                   </div>
 
                   {/* BOTTOM SECTION: Timeline, Flow Details, Threat Intelligence Graph (16px gap) */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
                     <ChronologicalTimeline
                       records={records}
                       currentIndex={currentIndex}
@@ -323,7 +302,7 @@ export const App: React.FC = () => {
 
                     <FlowDetailsWidget currentFlow={currentFlow} />
 
-                    <ThreatIntelligenceGraph currentFlow={currentFlow} />
+                    <ThreatIntelligenceGraph currentFlow={currentFlow} records={scannedRecords} />
                   </div>
                 </>
               )}
@@ -353,7 +332,8 @@ export const App: React.FC = () => {
               {activeTab === 'policies' && (
                 <PoliciesView
                   policies={policies}
-                  currentRecordId={currentFlow?.record_id}
+                  records={records}
+                  currentSeq={currentFlow?.seq ?? 0}
                   onOpenSubmissions={() => setIsSubmissionsOpen(true)}
                 />
               )}
@@ -362,10 +342,10 @@ export const App: React.FC = () => {
               {activeTab === 'investigation' && <InvestigationView records={scannedRecords} />}
 
               {/* TAB 7: ANALYTICS */}
-              {activeTab === 'analytics' && <AnalyticsView records={scannedRecords} policies={policies} />}
+              {activeTab === 'analytics' && <AnalyticsView records={scannedRecords} />}
 
               {/* TAB 8: DATASET */}
-              {activeTab === 'dataset' && <DatasetView />}
+              {activeTab === 'dataset' && <DatasetView onDatasetChanged={handleDatasetChanged} />}
 
               {/* TAB 9: MODEL LAB */}
               {activeTab === 'model_lab' && <ModelLabView />}
@@ -393,7 +373,7 @@ export const App: React.FC = () => {
       <UploadDatasetModal
         isOpen={isUploadOpen}
         onClose={() => setIsUploadOpen(false)}
-        onUploadSuccess={handleUploadSuccess}
+        onUploadSuccess={handleDatasetChanged}
       />
 
       {/* Agent 8 Air-Gapped Incident Copilot Drawer */}

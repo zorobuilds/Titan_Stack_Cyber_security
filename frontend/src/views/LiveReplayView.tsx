@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { ReplayFlowItem } from '../types';
-import { Play, Pause, RotateCcw, SkipForward, FastForward, Search, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { isThreat, protocolName } from '../lib/format';
+
+/** Newest rows rendered at once; filters and search still cover every scanned flow */
+const MAX_ROWS = 500;
+import { Play, Pause, RotateCcw, SkipForward, FastForward, Search, ShieldAlert } from 'lucide-react';
 
 interface LiveReplayViewProps {
   records: ReplayFlowItem[];
@@ -30,10 +34,15 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
 
   const currentFlow = records.length > 0 ? (records[currentIndex] || records[records.length - 1]) : null;
 
+  const currentRow = useRef<HTMLTableRowElement>(null);
+  useEffect(() => {
+    currentRow.current?.scrollIntoView({ block: 'nearest' });
+  }, [currentFlow?.record_id]);
+
   const filtered = records.filter((r) => {
     if (filter === 'blocked' && r.action !== 'BLOCK') return false;
-    if (filter === 'allowed' && r.action !== 'ALLOW') return false;
-    if (filter === 'attack' && r.agent3?.final_class === 'BENIGN') return false;
+    if (filter === 'allowed' && r.action === 'BLOCK') return false;
+    if (filter === 'attack' && !isThreat(r)) return false;
     if (query) {
       const q = query.toLowerCase();
       return (
@@ -60,7 +69,7 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
             }`}
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-cyan-300" />}
-            <span>{isPlaying ? 'Pause Scanning' : 'Start Real-Time Scan'}</span>
+            <span>{isPlaying ? 'Pause' : 'Start replay'}</span>
           </button>
 
           <button
@@ -78,7 +87,7 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
             title="Scan All Remaining Ingestion Queue Flows Instantly"
           >
             <FastForward className="w-3.5 h-3.5" />
-            <span>Scan All Remaining</span>
+            <span>Skip to end</span>
           </button>
 
           <button
@@ -90,7 +99,7 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
           </button>
 
           <div className="ml-3 pl-3 border-l border-slate-700/80 text-xs">
-            <span className="text-slate-400">Scanned Horizon: </span>
+            <span className="text-slate-400">Scanned: </span>
             <strong className="text-cyan-400 font-bold">{records.length}</strong>
             <span className="text-slate-500"> / {totalDatasetCount} flows ({((records.length / (totalDatasetCount || 1)) * 100).toFixed(1)}%)</span>
           </div>
@@ -127,14 +136,14 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
       {/* Main Flow Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Scanned Flows Table (8 cols) */}
-        <div className="lg:col-span-8 rounded-xl cyber-panel border border-cyan-500/20 p-4 overflow-hidden flex flex-col h-[540px]">
+        <div className="lg:col-span-8 rounded-xl cyber-panel border border-cyan-500/20 p-4 overflow-hidden flex flex-col h-[max(460px,calc(100vh-11.4rem))]">
           <div className="text-xs font-bold text-white font-mono uppercase tracking-wider mb-2 flex justify-between items-center">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              Progressive Scanned Flows ({filtered.length} visible of {records.length} scanned)
+              Scanned flows ({filtered.length > MAX_ROWS ? `latest ${MAX_ROWS} of ${filtered.length}` : filtered.length})
             </span>
             <span className="text-slate-500 text-[11px] font-normal">
-              Click any row to inspect features & telemetry
+              Click a row to inspect it
             </span>
           </div>
 
@@ -152,13 +161,14 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60">
-                {filtered.map((r) => {
+                {filtered.slice(-MAX_ROWS).map((r) => {
                   const isCur = r.record_id === currentFlow?.record_id;
                   const isBlocked = r.action === 'BLOCK';
                   const a3Class = r.agent3?.final_class || 'BENIGN';
                   return (
                     <tr
                       key={r.record_id}
+                      ref={isCur ? currentRow : undefined}
                       onClick={() => onSelectIndex(records.findIndex((x) => x.record_id === r.record_id))}
                       className={`cursor-pointer transition-colors ${
                         isCur
@@ -204,7 +214,7 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
         </div>
 
         {/* Selected Record Deep-Dive Inspector (4 cols) */}
-        <div className="lg:col-span-4 rounded-xl cyber-panel border border-cyan-500/20 p-4 flex flex-col justify-between h-[540px]">
+        <div className="lg:col-span-4 rounded-xl cyber-panel border border-cyan-500/20 p-4 overflow-y-auto h-[max(460px,calc(100vh-11.4rem))]">
           <div>
             <div className="flex items-center justify-between border-b border-cyan-500/20 pb-3 mb-3">
               <span className="font-mono text-sm font-bold text-white flex items-center gap-2">
@@ -231,7 +241,7 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
                   <strong>{currentFlow?.destination_ip}:{currentFlow?.destination_port}</strong>
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
-                  Protocol: {currentFlow?.protocol === 6 ? 'TCP (6)' : 'UDP (17)'} | Offset: {currentFlow?.time_offset}
+                  Protocol {protocolName(currentFlow?.protocol)}, time {currentFlow?.time_offset}
                 </div>
               </div>
 
@@ -260,16 +270,11 @@ export const LiveReplayView: React.FC<LiveReplayViewProps> = ({
                 <div className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/40">
                   <div className="text-[10px] text-rose-400 font-bold uppercase">Enforced Defense Policy</div>
                   <div className="text-rose-200 font-bold mt-0.5">
-                    {currentFlow.applied_policy_id} (Blocked by firewall)
+                    {currentFlow.applied_policy_id} ({currentFlow.action})
                   </div>
                 </div>
               )}
             </div>
-          </div>
-
-          <div className="p-2 rounded-lg bg-cyan-950/40 border border-cyan-500/20 text-[10px] text-cyan-300 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span>Official Summit 5-Class Supervised + Unsupervised Engine</span>
           </div>
         </div>
       </div>

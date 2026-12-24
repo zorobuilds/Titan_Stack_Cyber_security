@@ -1,5 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Database, Zap, Upload, CheckCircle2, AlertCircle, RefreshCw, Loader2, Sparkles, FileSpreadsheet } from 'lucide-react';
+import React, { useCallback, useState, useEffect } from 'react';
+import { Database, Zap, Upload, CheckCircle2, AlertCircle, RefreshCw, Sparkles, FileSpreadsheet } from 'lucide-react';
+import { FileDropZone } from '../components/FileDropZone';
+import { errorText, readJson, uploadDataset, type UploadResult } from '../lib/upload';
 
 interface DatasetInfo {
   filename: string;
@@ -12,101 +14,56 @@ interface DatasetInfo {
   missing_features_count?: number;
   match_ratio?: number;
   is_insufficient?: boolean;
+  synthesized_metadata?: string[];
 }
 
-export const DatasetView: React.FC = () => {
+interface DatasetViewProps {
+  /** Called after the backend switched dataset, so the rest of the app reloads it */
+  onDatasetChanged: () => void;
+}
+
+export const DatasetView: React.FC<DatasetViewProps> = ({ onDatasetChanged }) => {
   const [datasetInfo, setDatasetInfo] = useState<DatasetInfo | null>(null);
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const fetchCurrentDataset = async () => {
+  const fetchCurrentDataset = useCallback(async () => {
     try {
-      const res = await fetch('/api/dataset/current');
-      if (res.ok) {
-        const data = await res.json();
-        setDatasetInfo(data);
-      }
+      setDatasetInfo(await readJson<DatasetInfo>(await fetch('/api/dataset/current')));
     } catch (err) {
-      console.error('Failed to fetch dataset info:', err);
+      setStatusMsg({ type: 'error', text: errorText(err) });
     }
-  };
-
-  useEffect(() => {
-    fetchCurrentDataset();
   }, []);
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files || !e.target.files[0]) return;
-    const file = e.target.files[0];
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- state is set after the fetch resolves
+    void fetchCurrentDataset();
+  }, [fetchCurrentDataset]);
 
+  const run = async (action: () => Promise<string>) => {
     setLoading(true);
     setStatusMsg(null);
-
-    const formData = new FormData();
-    formData.append('file', file);
-
     try {
-      const res = await fetch('/api/dataset/upload', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.detail || 'Upload failed');
-      }
-
-      setStatusMsg({
-        type: 'success',
-        text: `Successfully ingested ${data.filename}! Replayed ${data.total_records} flows (${data.allowed_count} allowed, ${data.blocked_count} blocked).`,
-      });
-      fetchCurrentDataset();
-    } catch (err: any) {
-      setStatusMsg({
-        type: 'error',
-        text: err.message || 'Error uploading dataset file.',
-      });
+      const text = await action();
+      setStatusMsg({ type: 'success', text });
+      onDatasetChanged();
+      await fetchCurrentDataset();
+    } catch (err) {
+      setStatusMsg({ type: 'error', text: errorText(err) });
     } finally {
       setLoading(false);
     }
   };
 
-  const handleResetDefault = async () => {
-    setLoading(true);
-    setStatusMsg(null);
-    try {
-      const res = await fetch('/api/dataset/reset-default', { method: 'POST' });
-      await res.json();
-      setStatusMsg({
-        type: 'success',
-        text: 'Reset to official hidden test dataset (200 records.csv flows).',
-      });
-      fetchCurrentDataset();
-    } catch (err: any) {
-      setStatusMsg({ type: 'error', text: err.message || 'Failed to reset dataset' });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleLoadEvalSample = async () => {
-    setLoading(true);
-    setStatusMsg(null);
-    try {
-      const res = await fetch('/api/dataset/load-sample-eval', { method: 'POST' });
-      await res.json();
-      setStatusMsg({
-        type: 'success',
-        text: 'Loaded 300 flows from CICIDS2017 validation partition for testing!',
-      });
-      fetchCurrentDataset();
-    } catch (err: any) {
-      setStatusMsg({ type: 'error', text: err.message || 'Failed to load eval sample' });
-    } finally {
-      setLoading(false);
-    }
-  };
+  const post = async (url: string) => readJson<UploadResult>(await fetch(url, { method: 'POST' }));
+  const handleFile = (file: File) => run(async () => (await uploadDataset(file)).message);
+  const handleResetDefault = () =>
+    run(async () => {
+      await post('/api/dataset/reset-default');
+      return 'Official 200-flow test set loaded.';
+    });
+  const handleLoadEvalSample = () => run(async () => (await post('/api/dataset/load-sample-eval')).message);
 
   const features = [
     'Destination Port', 'Flow Duration', 'Total Fwd Packets', 'Total Backward Packets',
@@ -141,17 +98,17 @@ export const DatasetView: React.FC = () => {
         <div>
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <Database className="w-4 h-4 text-cyan-400" />
-            Dataset Management & Rust Ingestion Pipeline
+            Dataset
           </h2>
           <p className="text-xs text-slate-400 font-sans mt-0.5">
-            Ingest custom flow CSV/Parquet files or switch benchmark partitions dynamically
+            Upload flow records or switch between the bundled datasets
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 text-xs font-bold">
             <Zap className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Polars (Rust Engine) Active</span>
+            <span>Polars</span>
           </div>
         </div>
       </div>
@@ -184,42 +141,16 @@ export const DatasetView: React.FC = () => {
               Upload New Traffic Dataset
             </div>
             <p className="text-xs text-slate-400 font-sans mb-3">
-              Drop any network flow dataset (`.csv` or `.parquet`). The Rust engine normalizes 78 features and immediately loads it into the multi-agent scanner.
+              Columns are matched to the 78 CICIDS2017 flow features, then the file is replayed through the agents.
             </p>
 
-            <div
-              onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-xl p-6 text-center cursor-pointer bg-[#0c1834]/50 hover:bg-[#0c1834]/80 transition-all group"
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".csv,.parquet"
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-              <div className="flex flex-col items-center gap-2">
-                <div className="p-3 rounded-full bg-cyan-500/10 group-hover:bg-cyan-500/20 text-cyan-400 transition-colors">
-                  {loading ? (
-                    <Loader2 className="w-6 h-6 animate-spin text-cyan-400" />
-                  ) : (
-                    <Upload className="w-6 h-6 text-cyan-400" />
-                  )}
-                </div>
-                <div className="text-xs font-bold text-slate-200">
-                  {loading ? 'Processing dataset with Polars engine...' : 'Click to select or drop CSV / Parquet file'}
-                </div>
-                <div className="text-[10px] text-slate-400 font-mono">
-                  Supports records.csv, flows.parquet, or custom captured traffic
-                </div>
-              </div>
-            </div>
+            <FileDropZone busy={loading} onFile={handleFile} />
           </div>
 
           {/* Quick Preset Selector Buttons */}
           <div className="mt-4 pt-3 border-t border-cyan-500/20">
             <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-2">
-              Quick Dataset Switcher Presets
+              Bundled datasets
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -228,7 +159,7 @@ export const DatasetView: React.FC = () => {
                 className="px-3 py-1.5 rounded-lg bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/40 text-cyan-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                <span>Load Official Hidden Test (200 flows)</span>
+                <span>Official test set (200 flows)</span>
               </button>
 
               <button
@@ -237,7 +168,7 @@ export const DatasetView: React.FC = () => {
                 className="px-3 py-1.5 rounded-lg bg-purple-950 hover:bg-purple-900 border border-purple-500/40 text-purple-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Load Validation Set Sample (300 flows)</span>
+                <span>Validation sample (300 flows)</span>
               </button>
             </div>
           </div>
@@ -295,23 +226,25 @@ export const DatasetView: React.FC = () => {
             <div className="mt-3 p-2.5 rounded-lg bg-[#070e1c] border border-slate-800 flex items-center justify-between">
               <span className="text-[10px] text-slate-400 uppercase">Feature Mapping</span>
               <span className={`text-xs font-bold ${datasetInfo?.is_insufficient ? 'text-rose-400' : 'text-cyan-300'}`}>
-                {datasetInfo?.matched_features_count ?? 78} / 78 features mapped
+                {datasetInfo?.matched_features_count ?? '---'} / 78 matched
               </span>
             </div>
           </div>
 
-          <div className="mt-3 text-[10px] text-slate-400 leading-tight">
-            Strict Causality: Any loaded dataset is replayed in chronological order with active firewall checks prior to flow inspection.
-          </div>
+          <p className="mt-3 text-[11px] text-slate-400 leading-snug font-sans">
+            {datasetInfo?.synthesized_metadata?.includes('source_ip')
+              ? 'This file has no source IPs. Placeholders are used, so correlation and blocking counts are not meaningful.'
+              : 'Flows are replayed in order. Firewall rules are checked before each flow is analysed.'}
+          </p>
         </div>
       </div>
 
       {/* Feature Dictionary Explorer */}
-      <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[320px] flex flex-col justify-between">
+      <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg">
         <div className="flex items-center justify-between mb-3 border-b border-cyan-500/20 pb-2">
           <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
             <FileSpreadsheet className="w-4 h-4 text-cyan-400" />
-            78 Permitted Network Flow Features ({filtered.length} features matching)
+            Flow features ({filtered.length} of {features.length})
           </div>
           <input
             type="text"
@@ -322,11 +255,12 @@ export const DatasetView: React.FC = () => {
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto scrollbar-thin grid grid-cols-1 md:grid-cols-3 gap-2 pr-1">
+        <div className="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2">
           {filtered.map((feat, i) => (
             <div
               key={i}
-              className="p-2 rounded-lg bg-[#091124] border border-slate-800 text-xs text-slate-300 truncate hover:border-cyan-500/30"
+              className="p-2 rounded-lg bg-[#091124] border border-slate-800 text-xs text-slate-300 truncate"
+              title={feat}
             >
               <span className="text-cyan-400 mr-1.5 font-bold">{i + 1}.</span>
               <span>{feat}</span>

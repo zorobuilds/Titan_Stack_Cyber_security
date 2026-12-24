@@ -21,7 +21,7 @@ interface GraphNode {
 }
 
 export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow, records }) => {
-  const [is3D, setIs3D] = useState(true);
+  const [is3D, setIs3D] = useState(false);
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
 
   const { nodes, links } = useMemo(() => {
@@ -120,9 +120,9 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
         type === 'target'
           ? `Destination Endpoint (${s.flows} flows)`
           : type === 'blocked'
-          ? `Blocked Source (${s.blocked} blocked / ${s.flows} total)`
+          ? `Blocked Source (${s.blocked} of ${s.flows} flows blocked)`
           : type === 'correlated'
-          ? `Correlated Source (${s.attacks} flagged / ${s.flows} total)`
+          ? `Correlated Source (${s.attacks} of ${s.flows} flows flagged)`
           : `Benign Endpoint (${s.flows} flows)`;
 
       return {
@@ -160,15 +160,14 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
         <div>
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <Network className="w-4 h-4 text-cyan-400" />
-            Threat Intelligence Topology Graph
+            Network Graph
           </h2>
           <p className="text-xs text-slate-400 font-sans mt-0.5">
-            Live record-derived endpoint graph across {records.length} scanned flows ({nodes.length} active IPs)
+            {records.length} scanned flows, {nodes.length} busiest endpoints shown
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs text-slate-400">Perspective:</span>
           <button
             onClick={() => setIs3D(!is3D)}
             className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -178,18 +177,18 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
             }`}
           >
             <Box className="w-3.5 h-3.5" />
-            <span>{is3D ? '3D View Enabled' : '2D Plane View'}</span>
+            <span>{is3D ? 'Tilted view' : 'Flat view'}</span>
           </button>
         </div>
       </div>
 
       {/* Main Canvas & Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-9 p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[520px] flex flex-col justify-between overflow-hidden">
+        <div className="lg:col-span-9 p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[max(460px,calc(100vh-11.4rem))] flex flex-col justify-between overflow-hidden">
           <div className={`relative flex-1 flex items-center justify-center transition-transform duration-700 ${
             is3D ? '[transform:perspective(800px)_rotateX(20deg)_scale(1.05)]' : ''
           }`}>
-            <svg className="w-full h-full max-h-[440px]" viewBox="0 0 840 440">
+            <svg className="w-full h-full" viewBox="0 0 840 440">
               {/* Outer Grid Lines */}
               <circle cx="420" cy="220" r="160" fill="none" stroke="#0ea5e9" strokeWidth="1" strokeDasharray="4 6" opacity="0.3" />
               <circle cx="420" cy="220" r="260" fill="none" stroke="#06b6d4" strokeWidth="1" strokeDasharray="8 8" opacity="0.15" />
@@ -215,7 +214,7 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
               })}
 
               {/* Target Pulse */}
-              <circle cx="420" cy="220" r="30" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="6 6" opacity="0.7" className="animate-spin" style={{ animationDuration: '10s' }} />
+              <circle cx="420" cy="220" r="30" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="6 6" opacity="0.7" className="animate-spin" style={{ animationDuration: '10s', transformBox: 'fill-box', transformOrigin: 'center' }} />
 
               {/* Nodes */}
               {nodes.map((node) => {
@@ -224,7 +223,7 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
                   <g
                     key={node.id}
                     onClick={() => setSelectedNode(node.label)}
-                    className="cursor-pointer transition-transform hover:scale-110"
+                    className="cursor-pointer hover:opacity-80"
                   >
                     <circle
                       cx={node.x}
@@ -237,7 +236,7 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
                     />
                     <text
                       x={node.x}
-                      y={node.y + 24}
+                      y={node.y + (node.type === 'target' ? 44 : 27)}
                       textAnchor="middle"
                       fill="#e2e8f0"
                       fontSize="11px"
@@ -262,7 +261,7 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
         </div>
 
         {/* Node Inspector (3 cols) */}
-        <div className="lg:col-span-3 p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[520px] flex flex-col justify-between">
+        <div className="lg:col-span-3 p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[max(460px,calc(100vh-11.4rem))] flex flex-col justify-between">
           <div>
             <div className="text-xs font-bold text-white uppercase tracking-wider mb-3 pb-2 border-b border-cyan-500/20">
               Endpoint Intelligence
@@ -284,8 +283,8 @@ export const NetworkGraphView: React.FC<NetworkGraphViewProps> = ({ currentFlow,
                   <span className="text-slate-400 text-[10px] uppercase">Firewall State:</span>
                   <div className={`font-bold mt-0.5 ${activeNodeData.blockedFlows > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
                     {activeNodeData.blockedFlows > 0
-                      ? `BLOCKED (${activeNodeData.policies.join(', ') || 'Active Policy'})`
-                      : 'ALLOWED (Monitoring)'}
+                      ? `${activeNodeData.blockedFlows} flows blocked (${activeNodeData.policies.join(', ')})`
+                      : 'No flows blocked'}
                   </div>
                 </div>
               </div>

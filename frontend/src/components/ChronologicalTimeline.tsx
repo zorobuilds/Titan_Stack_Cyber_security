@@ -10,6 +10,8 @@ interface ChronologicalTimelineProps {
   onToggleAutoScroll: () => void;
 }
 
+const WINDOW = 60;
+
 export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
   records,
   currentIndex,
@@ -31,30 +33,36 @@ export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
     }
   }, [currentIndex, autoScroll]);
 
+  // Render only the neighbourhood of the current flow, so large uploads stay responsive
+  const windowStart = Math.max(0, currentIndex - WINDOW);
+  const visible = records.slice(windowStart, currentIndex + WINDOW + 1);
   const scannedCount = Math.min(currentIndex + 1, records.length);
 
   return (
-    <div className="rounded-xl cyber-panel p-3.5 shadow-lg border border-cyan-500/20 flex flex-col justify-between h-[210px]">
+    <div className="rounded-xl cyber-panel p-3 shadow-lg border border-cyan-500/20 flex flex-col justify-between h-[184px] min-w-0">
       {/* Header */}
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2 border-b border-cyan-500/10 pb-1.5 whitespace-nowrap">
+        <div className="flex items-center gap-2 min-w-0">
           <Clock className="w-3.5 h-3.5 text-cyan-400" />
           <span className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
-            Chronological Replay Timeline
+            Timeline
           </span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/30 text-cyan-300">
-            {scannedCount}/{records.length} Scanned
+            {scannedCount}/{records.length} scanned
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-slate-400">Auto Scroll</span>
+          <span className="text-[10px] font-mono text-slate-400">Follow</span>
           <button
+            role="switch"
+            aria-checked={autoScroll}
+            aria-label="Follow the current flow"
             onClick={onToggleAutoScroll}
             className={`w-8 h-4 rounded-full transition-colors relative ${
               autoScroll ? 'bg-cyan-500' : 'bg-slate-700'
             }`}
-            title={autoScroll ? 'Disable Auto Scroll' : 'Enable Auto Scroll'}
+            title={autoScroll ? 'Stop following the current flow' : 'Follow the current flow'}
           >
             <span
               className={`absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white transition-transform ${
@@ -68,9 +76,10 @@ export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
       {/* Horizontal Flow Timeline Capsule Strip */}
       <div
         ref={containerRef}
-        className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-thin select-none flex-1 items-center"
+        className="flex items-center gap-2 overflow-x-auto px-1.5 py-1 scrollbar-thin select-none flex-1 items-center"
       >
-        {records.map((r, idx) => {
+        {visible.map((r, offset) => {
+          const idx = windowStart + offset;
           const isSelected = idx === currentIndex;
           const isScanned = idx <= currentIndex;
 
@@ -80,17 +89,17 @@ export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
               <button
                 key={r.record_id}
                 onClick={() => onSelectIndex(idx)}
-                className="shrink-0 flex flex-col items-center px-2.5 py-1.5 rounded-xl border border-slate-800/80 bg-[#060a14]/60 text-slate-500 font-mono opacity-50 hover:opacity-80 transition-all cursor-pointer"
+                className="shrink-0 flex flex-col items-center px-2.5 py-1.5 rounded-xl border border-slate-800/80 bg-[#060a14]/60 text-slate-500 font-mono opacity-70 hover:opacity-100 transition-all cursor-pointer"
                 title={`Flow #${r.record_id} (In Queue - Click to scan to this flow)`}
               >
-                <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 mb-0.5">
+                <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-400 mb-0.5">
                   <span>#{r.record_id}</span>
                 </div>
-                <div className="text-[9px] font-mono text-slate-600 uppercase mb-1 flex items-center gap-1">
+                <div className="text-[9px] font-mono text-slate-400 uppercase mb-1 flex items-center gap-1">
                   <Hourglass className="w-2.5 h-2.5" />
                   <span>QUEUED</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded text-[8px] font-mono border border-slate-800 bg-slate-900 text-slate-500">
+                <span className="px-1.5 py-0.5 rounded text-[9px] font-mono border border-slate-800 bg-slate-900 text-slate-400">
                   PENDING
                 </span>
               </button>
@@ -135,10 +144,10 @@ export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
                   #{r.record_id}
                 </span>
               </div>
-              <div className="text-[9px] font-semibold text-slate-300 uppercase mb-1 truncate max-w-[75px]">
+              <div className="text-[9px] font-semibold text-slate-300 uppercase mb-1 truncate max-w-[90px]" title={a3Class}>
                 {a3Class}
               </div>
-              <span className={`px-1.5 py-0.2 rounded text-[8px] font-black border flex items-center gap-1 ${badgeColor}`}>
+              <span className={`px-1.5 py-0.5 rounded text-[9px] font-black border flex items-center gap-1 ${badgeColor}`}>
                 {icon}
                 <span>{actionLabel}</span>
               </span>
@@ -147,11 +156,9 @@ export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
         })}
       </div>
 
-      {/* Footer Info */}
-      <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-cyan-500/10">
-        <span>Timeline causality strictly enforced • Unscanned flows masked</span>
-        <span className="text-cyan-400">Click any scanned flow or queued flow to navigate</span>
-      </div>
+      <p className="text-[10px] font-mono text-slate-400 pt-1.5 border-t border-cyan-500/10 truncate">
+        Queued flows stay hidden until scanned.
+      </p>
     </div>
   );
 };

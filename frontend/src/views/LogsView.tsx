@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import type { ReplayFlowItem } from '../types';
+import { isThreat } from '../lib/format';
+
+const MAX_ROWS = 500;
 import { ScrollText, ShieldAlert, Zap, Radio, Search } from 'lucide-react';
 
 interface LogsViewProps {
@@ -19,7 +22,7 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
         id: `${r.record_id}-POL`,
         time: r.time_offset,
         level: 'POLICY',
-        msg: `[A5 DEFENSE] New firewall policy ${r.agent5.policy?.policy_id} activated on SOURCE_IP ${r.agent5.policy?.scope_value} (expires after flow #${r.agent5.policy?.expires_after_record_id})`,
+        msg: `[A5 DEFENSE] New firewall policy ${r.agent5.policy?.policy_id} activated on ${r.agent5.policy?.scope_type} ${r.agent5.policy?.scope_value} (expires after flow #${r.agent5.policy?.expires_after_record_id})`,
       });
     }
     if (r.action === 'BLOCK') {
@@ -38,7 +41,7 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
         msg: `[A4 CORRELATION] Flow #${r.record_id} clustered into ${r.agent4.group_id} (${r.agent4.pattern_type}) - Endpoints: ${r.source_ip} ➔ ${r.destination_ip}`,
       });
     }
-    if (r.agent3 && r.agent3.final_class !== 'BENIGN') {
+    if (r.agent3 && isThreat(r)) {
       logEntries.push({
         id: `${r.record_id}-DET`,
         time: r.time_offset,
@@ -48,7 +51,8 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
     }
   });
 
-  const filtered = logEntries.filter((l) => {
+  // Newest first
+  const filtered = logEntries.reverse().filter((l) => {
     if (level !== 'ALL' && l.level !== level) return false;
     if (query) return l.msg.toLowerCase().includes(query.toLowerCase());
     return true;
@@ -64,10 +68,10 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
           </div>
           <div>
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              System Audit & Agent Event Stream
+              Event Log
             </h2>
             <p className="text-xs text-slate-400 font-sans mt-0.5">
-              Live progressive event telemetry from scanned flows only ({records.length} flows scanned)
+              {records.length} flows scanned
             </p>
           </div>
         </div>
@@ -80,7 +84,7 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
               className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all cursor-pointer ${
                 level === lvl
                   ? 'bg-cyan-500/30 border border-cyan-400 text-cyan-300 shadow-sm'
-                  : 'bg-slate-850 border border-slate-700/80 text-slate-400 hover:text-slate-200'
+                  : 'bg-slate-800/60 border border-slate-700/80 text-slate-400 hover:text-slate-200'
               }`}
             >
               {lvl}
@@ -100,13 +104,13 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
       </div>
 
       {/* Log Terminal Window */}
-      <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[540px] flex flex-col justify-between">
+      <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[max(460px,calc(100vh-11.4rem))] flex flex-col justify-between">
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-2 mb-3 text-xs text-slate-400">
           <span className="flex items-center gap-2 text-cyan-300 font-bold">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-            LIVE PIPELINE STREAM ({filtered.length} events logged)
+            {filtered.length} EVENTS
           </span>
-          <span>Showing logs up to scanned flow #{records[records.length - 1]?.record_id || '0'}</span>
+          <span>Up to flow #{records[records.length - 1]?.record_id || '0'}</span>
         </div>
 
         {filtered.length === 0 ? (
@@ -114,16 +118,16 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
             <ScrollText className="w-10 h-10 stroke-[1.5] text-slate-600" />
             <div className="text-sm font-semibold text-slate-400">
               {records.length === 0
-                ? 'Ingestion queue awaiting start. Click "Start Scan" in Command Centre.'
-                : 'No security events or anomalies detected in the scanned flows matching filter.'}
+                ? 'No flows scanned yet. Start the replay in Command Centre.'
+                : 'No events match this filter in the flows scanned so far.'}
             </div>
             <div className="text-xs text-slate-500">
-              Scanned {records.length} flows so far. Incoming threat detections and policies will appear here in real-time.
+              {records.length} flows scanned.
             </div>
           </div>
         ) : (
           <div className="flex-1 overflow-y-auto scrollbar-thin space-y-1.5 text-xs font-mono pr-2">
-            {filtered.map((log) => {
+            {filtered.slice(0, MAX_ROWS).map((log) => {
               let badgeClass = 'bg-cyan-950 text-cyan-300 border-cyan-500/40';
               let Icon = Zap;
 
@@ -143,7 +147,7 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
                   key={log.id}
                   className="p-2.5 rounded-lg bg-[#070e1c]/80 border border-slate-800/80 flex items-start gap-3 hover:border-cyan-500/30 transition-colors"
                 >
-                  <span className="text-slate-500 text-[10px] whitespace-nowrap pt-0.5">
+                  <span className="text-slate-400 text-[10px] whitespace-nowrap pt-0.5">
                     [{log.time}]
                   </span>
                   <span
@@ -162,8 +166,8 @@ export const LogsView: React.FC<LogsViewProps> = ({ records }) => {
         )}
 
         <div className="mt-3 pt-2 border-t border-cyan-500/10 flex items-center justify-between text-[10px] text-slate-500">
-          <span>Zero future leakage: audit trail strictly bounds on scanned causal horizon</span>
-          <span>Buffer capacity: 10,000 entries</span>
+          <span>Only flows scanned so far are logged</span>
+          <span>Newest first{filtered.length > MAX_ROWS ? `, latest ${MAX_ROWS} shown` : ''}</span>
         </div>
       </div>
     </div>

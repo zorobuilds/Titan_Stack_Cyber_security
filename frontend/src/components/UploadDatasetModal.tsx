@@ -1,5 +1,7 @@
-import React, { useState, useRef } from 'react';
-import { Upload, X, FileSpreadsheet, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Upload, X, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { FileDropZone } from './FileDropZone';
+import { errorText, uploadDataset } from '../lib/upload';
 
 interface UploadDatasetModalProps {
   isOpen: boolean;
@@ -16,61 +18,35 @@ export const UploadDatasetModal: React.FC<UploadDatasetModalProps> = ({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!isOpen) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0]);
-      setError(null);
-      setSuccessMsg(null);
-    }
+  const close = () => {
+    setFile(null);
+    setError(null);
+    setSuccessMsg(null);
+    onClose();
   };
 
   const handleUpload = async () => {
-    if (!file) {
-      setError('Please select a dataset file (.csv or .parquet).');
-      return;
-    }
-
+    if (!file) return;
     setUploading(true);
     setError(null);
-
-    const formData = new FormData();
-    formData.append('file', file);
-
+    setSuccessMsg(null);
     try {
-      const res = await fetch('/api/dataset/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.detail || 'Failed to process dataset');
-      }
-
-      if (data.is_insufficient) {
-        setSuccessMsg(`Uploaded with warnings: only ${data.matched_features_count}/78 features were matched. Records marked UNMAPPED / insufficient data.`);
-      } else {
-        setSuccessMsg(`Successfully uploaded! Matched ${data.matched_features_count}/78 features (${data.total_records} flows replayed).`);
-      }
-      setTimeout(() => {
-        onUploadSuccess();
-        onClose();
-        setFile(null);
-        setSuccessMsg(null);
-      }, 2000);
-    } catch (err: any) {
-      setError(err.message || 'Error uploading file.');
+      const result = await uploadDataset(file);
+      setSuccessMsg(result.message);
+      setFile(null);
+      onUploadSuccess();
+    } catch (err) {
+      setError(errorText(err));
     } finally {
       setUploading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Upload dataset" className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-[#091124] border border-cyan-400/40 rounded-2xl w-full max-w-lg p-6 shadow-2xl glow-blue font-mono">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-cyan-500/20 pb-4 mb-5">
@@ -81,12 +57,13 @@ export const UploadDatasetModal: React.FC<UploadDatasetModalProps> = ({
             <div>
               <h2 className="text-base font-bold text-white">Upload New Traffic Dataset</h2>
               <p className="text-xs text-slate-400 font-sans">
-                Upload hidden flow records or validation CSV for live multi-agent scanning
+                Network flow records with the CICIDS2017 feature columns
               </p>
             </div>
           </div>
           <button
-            onClick={onClose}
+            onClick={close}
+            aria-label="Close"
             className="p-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
@@ -94,33 +71,16 @@ export const UploadDatasetModal: React.FC<UploadDatasetModalProps> = ({
         </div>
 
         {/* Drop Zone */}
-        <div
-          onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-xl p-8 text-center cursor-pointer bg-[#0c1834]/50 hover:bg-[#0c1834]/80 transition-all mb-4"
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".csv,.parquet"
-            onChange={handleFileChange}
-            className="hidden"
+        <div className="mb-4">
+          <FileDropZone
+            busy={uploading}
+            file={file}
+            onFile={(f) => {
+              setFile(f);
+              setError(null);
+              setSuccessMsg(null);
+            }}
           />
-          <FileSpreadsheet className="w-10 h-10 text-cyan-400 mx-auto mb-2 animate-bounce" />
-          {file ? (
-            <div>
-              <div className="text-sm font-bold text-cyan-300">{file.name}</div>
-              <div className="text-xs text-slate-400 mt-1">{(file.size / 1024).toFixed(1)} KB</div>
-            </div>
-          ) : (
-            <div>
-              <div className="text-xs font-bold text-slate-200">
-                Click or drag & drop to choose a dataset
-              </div>
-              <div className="text-[10px] text-slate-400 mt-1">
-                Supports .csv or .parquet containing network flow features
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Status Alerts */}
@@ -141,10 +101,10 @@ export const UploadDatasetModal: React.FC<UploadDatasetModalProps> = ({
         {/* Action Buttons */}
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
           <button
-            onClick={onClose}
+            onClick={close}
             className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition-colors"
           >
-            Cancel
+            {successMsg ? 'Done' : 'Cancel'}
           </button>
           <button
             onClick={handleUpload}
@@ -154,12 +114,12 @@ export const UploadDatasetModal: React.FC<UploadDatasetModalProps> = ({
             {uploading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Scanning & Ingesting...</span>
+                <span>Processing…</span>
               </>
             ) : (
               <>
                 <Upload className="w-4 h-4" />
-                <span>Upload & Start Live Replay</span>
+                <span>Upload and replay</span>
               </>
             )}
           </button>

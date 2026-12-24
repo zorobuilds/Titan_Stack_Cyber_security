@@ -14,10 +14,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
   const [a5Expiry, setA5Expiry] = useState(25);
   const [backoffEnabled, setBackoffEnabled] = useState(true);
   const [allowlistEnabled, setAllowlistEnabled] = useState(true);
-  const [tiltEnabled, setTiltEnabled] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    return localStorage.getItem('csx_tilt_enabled') !== 'false';
-  });
+  const [policyAction, setPolicyAction] = useState<AgentConfigMap['policy_action']>('BLOCK');
+  const [policyScope, setPolicyScope] = useState<AgentConfigMap['policy_scope_type']>('SOURCE_IP');
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
@@ -29,6 +27,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
     setA5Expiry(cfg.default_policy_expiry_window);
     setBackoffEnabled(cfg.enable_exponential_backoff);
     setAllowlistEnabled(cfg.enable_allowlist_guard);
+    setPolicyAction(cfg.policy_action);
+    setPolicyScope(cfg.policy_scope_type);
   };
 
   useEffect(() => {
@@ -49,9 +49,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
   const handleSave = async () => {
     setSaving(true);
     setStatusMsg(null);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('csx_tilt_enabled', String(tiltEnabled));
-    }
     try {
       const res = await fetch('/api/config/agents', {
         method: 'PUT',
@@ -64,6 +61,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
           default_policy_expiry_window: a5Expiry,
           enable_exponential_backoff: backoffEnabled,
           enable_allowlist_guard: allowlistEnabled,
+          policy_action: policyAction,
+          policy_scope_type: policyScope,
           re_evaluate: true,
         }),
       });
@@ -76,7 +75,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
       }
       setStatusMsg({
         type: 'success',
-        text: `Saved configuration (${systemMode.toUpperCase()} mode) and re-evaluated active dataset.`,
+        text: `Saved in ${systemMode === 'production' ? 'Production' : 'Testing'} mode. The dataset was replayed with these settings.`,
       });
       onConfigUpdated?.();
     } catch (err) {
@@ -92,10 +91,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
   const handleReset = async () => {
     setSaving(true);
     setStatusMsg(null);
-    setTiltEnabled(true);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('csx_tilt_enabled', 'true');
-    }
     try {
       const res = await fetch('/api/config/agents/reset?re_evaluate=true', { method: 'POST' });
       const data = await res.json();
@@ -105,7 +100,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
       if (data.config) {
         applyConfigState(data.config as AgentConfigMap);
       }
-      setStatusMsg({ type: 'success', text: 'Restored default CyberSentinel X v2.0 configuration.' });
+      setStatusMsg({ type: 'success', text: 'Defaults restored and dataset replayed.' });
       onConfigUpdated?.();
     } catch (err) {
       setStatusMsg({
@@ -118,16 +113,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
   };
 
   return (
-    <div className="space-y-4 font-mono max-w-4xl">
+    <div className="space-y-4 font-mono">
       {/* Top Banner */}
       <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 flex flex-wrap items-center justify-between gap-3 shadow-lg">
         <div>
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <SettingsIcon className="w-4 h-4 text-cyan-400" />
-            CyberSentinel X Autonomous Agent Configuration
+            Settings
           </h2>
           <p className="text-xs text-slate-400 font-sans mt-0.5">
-            Live backend configuration for detection thresholds, dual system mode, correlation windows, and adaptive defense
+            Changes apply to the server and replay the current dataset
           </p>
         </div>
 
@@ -146,7 +141,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 text-xs font-bold transition-colors glow-cyan cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>{saving ? 'Applying...' : 'Save & Re-Evaluate'}</span>
+            <span>{saving ? 'Applying...' : 'Save and replay'}</span>
           </button>
         </div>
       </div>
@@ -173,11 +168,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
         <div>
           <div className="text-xs font-bold text-white flex items-center gap-2">
             <Shield className="w-4 h-4 text-purple-400" />
-            Execution Mode (`SYSTEM_MODE`)
+            Mode
           </div>
           <p className="text-[11px] text-slate-400 font-sans mt-0.5">
-            <strong>Competition</strong> enforces strict SOURCE_IP BLOCKs and 5-class CSV output;{' '}
-            <strong>Production</strong> enables exponential backoff, allowlist protection, and ZERO_DAY_ANOMALY labels.
+            <strong>Testing</strong> follows the competition rules: five classes, source-IP blocks only.{' '}
+            <strong>Production</strong> adds longer blocks for repeat offenders, the allowlist guard and experimental zero-day labels.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -191,7 +186,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
                   : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
               }`}
             >
-              {m}
+              {m === 'competition' ? 'Testing' : 'Production'}
             </button>
           ))}
         </div>
@@ -219,7 +214,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
               onChange={(e) => setA1Conf(parseFloat(e.target.value))}
               className="w-full accent-cyan-400"
             />
-            <span className="text-[10px] text-slate-500">Minimum probability required for A1 to assert attack verdict</span>
+            <span className="text-[11px] text-slate-400">Minimum probability required for A1 to assert attack verdict</span>
           </div>
 
           <div className="space-y-2 pt-2">
@@ -236,7 +231,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
               onChange={(e) => setA2Anom(parseFloat(e.target.value))}
               className="w-full accent-emerald-400"
             />
-            <span className="text-[10px] text-slate-500">Normalized anomaly score required to flag behavioral deviance</span>
+            <span className="text-[11px] text-slate-400">Normalized anomaly score required to flag behavioral deviance</span>
           </div>
         </div>
 
@@ -260,7 +255,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
               onChange={(e) => setA4Window(parseInt(e.target.value, 10))}
               className="w-full accent-amber-400"
             />
-            <span className="text-[10px] text-slate-500">O(1) deque time window for correlating port sweeps and floods</span>
+            <span className="text-[11px] text-slate-400">How far back A4 looks for port sweeps and floods</span>
           </div>
 
           <div className="space-y-2 pt-2">
@@ -277,11 +272,34 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
               onChange={(e) => setA5Expiry(parseInt(e.target.value, 10))}
               className="w-full accent-rose-400"
             />
-            <span className="text-[10px] text-slate-500">Base TTL window (escalates 1x → 4x → 20x in Production backoff)</span>
+            <span className="text-[11px] text-slate-400">Base TTL window (escalates 1x → 4x → 20x in Production backoff)</span>
           </div>
 
+          {(
+            [
+              ['Rule action (Production)', policyAction, setPolicyAction, { BLOCK: 'Block', RATE_LIMIT: 'Rate limit', ALERT_ONLY: 'Alert only' }],
+              ['Rule scope (Production)', policyScope, setPolicyScope, { SOURCE_IP: 'Source IP', SUBNET_24: '/24 subnet' }],
+            ] as [string, string, (v: never) => void, Record<string, string>][]
+          ).map(([label, value, set, options]) => (
+            <label key={label} className="flex items-center justify-between text-xs text-slate-300">
+              {label}
+              <select
+                value={value}
+                disabled={systemMode !== 'production'}
+                onChange={(e) => set(e.target.value as never)}
+                className="bg-[#091124] border border-cyan-500/40 rounded-lg px-2 py-1 text-cyan-300 disabled:opacity-50"
+              >
+                {Object.entries(options).map(([v, text]) => (
+                  <option key={v} value={v}>
+                    {text}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+
           <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-            <span className="text-slate-300 text-xs">Exponential Backoff (Production):</span>
+            <span className="text-slate-300 text-xs">Longer blocks for repeat offenders (Production)</span>
             <input
               type="checkbox"
               checked={backoffEnabled}
@@ -291,7 +309,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-slate-300 text-xs">Allowlist Guard (Production):</span>
+            <span className="text-slate-300 text-xs">Allowlist guard (Production)</span>
             <input
               type="checkbox"
               checked={allowlistEnabled}
@@ -300,15 +318,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onConfigUpdated }) =
             />
           </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-slate-300 text-xs">Enable 3D Parallax Mouse Tilt:</span>
-            <input
-              type="checkbox"
-              checked={tiltEnabled}
-              onChange={(e) => setTiltEnabled(e.target.checked)}
-              className="accent-cyan-400 w-4 h-4 cursor-pointer"
-            />
-          </div>
         </div>
       </div>
     </div>
