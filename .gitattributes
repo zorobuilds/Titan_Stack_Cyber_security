@@ -1,0 +1,9 @@
+# Enforce LF endings and UTF-8 encoding for markdown and code files
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
