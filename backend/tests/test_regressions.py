@@ -252,3 +252,8 @@ def test_mlx_dataset_is_staged_under_the_names_mlx_lm_reads(tmp_path):
     root = Path(__file__).resolve().parents[2]
     staged = stage_mlx_dataset(root / "backend" / "ml" / "datasets", tmp_path / "data")
     assert sorted(p.name for p in staged.iterdir()) == ["train.jsonl", "valid.jsonl"]
+
+
+def test_copilot_horizon_ends_at_the_requested_flow(client):
+    body = client.post("/api/copilot/analyze", json={"record_id": "F000014"}).json()
+    assert body["causal_horizon_count"] == 14

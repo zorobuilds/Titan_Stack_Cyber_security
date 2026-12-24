@@ -28,8 +28,6 @@ SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
 # - "competition": preserves strict SOURCE_IP-only policies, BLOCK action, and 5-class submission schema
 # - "production": enables /24 subnet & port scopes, exponential backoff, allowlists, ZERO_DAY_ANOMALY, & A8 copilot
 VALID_SYSTEM_MODES = ("competition", "production")
-VALID_POLICY_ACTIONS = ("BLOCK", "RATE_LIMIT", "ALERT_ONLY")
-VALID_SCOPE_TYPES = ("SOURCE_IP", "SUBNET_24")
 SYSTEM_MODE: str = os.getenv("CYBERSENTINEL_MODE", "competition").lower()
 if SYSTEM_MODE not in VALID_SYSTEM_MODES:
     SYSTEM_MODE = "competition"
@@ -114,10 +112,6 @@ def update_agent_config(updates: Dict[str, Any]) -> Dict[str, Any]:
     # Validate before mutating anything so a rejected update leaves the config untouched
     if "system_mode" in updates and str(updates["system_mode"]).lower() not in VALID_SYSTEM_MODES:
         raise ValueError(f"Invalid system_mode '{updates['system_mode']}'. Must be one of {VALID_SYSTEM_MODES}.")
-    if "policy_action" in updates and updates["policy_action"] not in VALID_POLICY_ACTIONS:
-        raise ValueError(f"Invalid policy_action '{updates['policy_action']}'. Must be one of {VALID_POLICY_ACTIONS}.")
-    if "policy_scope_type" in updates and updates["policy_scope_type"] not in VALID_SCOPE_TYPES:
-        raise ValueError(f"Invalid policy_scope_type '{updates['policy_scope_type']}'. Must be one of {VALID_SCOPE_TYPES}.")
     for key, value in updates.items():
         if key not in DEFAULT_AGENT_CONFIG:
             continue

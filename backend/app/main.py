@@ -487,7 +487,8 @@ def _resolve_causal_item(record_id: Optional[str], max_seq: Optional[int]):
     if record_id:
         for it in causal_items:
             if it.record_id == record_id:
-                return it, len(causal_items)
+                # Without an explicit horizon, the requested flow itself is the horizon
+                return it, len(causal_items) if max_seq is not None else sum(c.seq <= it.seq for c in causal_items)
         raise HTTPException(status_code=404, detail=f"Record '{record_id}' not found within causal horizon")
     # Default to most recent suspicious flow within causal horizon, or last causal flow
     flagged = [it for it in causal_items if it.agent3 and it.agent3.final_class != "BENIGN"]
