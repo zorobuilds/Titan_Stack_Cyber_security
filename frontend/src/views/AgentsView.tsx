@@ -1,194 +1,237 @@
-import React, { useState } from 'react';
-import type { ReplayFlowItem } from '../types';
-import { ShieldAlert, Activity, GitMerge, Clock, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import type { AgentConfigMap, EvaluationSummary, ReplayFlowItem } from '../types';
+import { ShieldAlert, Activity, GitMerge, Clock, ShieldCheck, Waves, Server, Bot } from 'lucide-react';
+import { formatLatency, humanize } from '../lib/format';
+import { readJson } from '../lib/upload';
 
 interface AgentsViewProps {
   currentFlow: ReplayFlowItem | null;
 }
 
-export const AgentsView: React.FC<AgentsViewProps> = ({ currentFlow }) => {
-  const [selectedAgent, setSelectedAgent] = useState<'a1' | 'a2' | 'a3' | 'a4' | 'a5'>('a1');
+interface SystemStatus {
+  agents: { A6_ZeroDayDrift: string; A8_LlamaCopilot: string };
+}
 
-  const agents = [
+export const AgentsView: React.FC<AgentsViewProps> = ({ currentFlow }) => {
+  const [selected, setSelected] = useState('A1');
+  const [metrics, setMetrics] = useState<EvaluationSummary | null>(null);
+  const [config, setConfig] = useState<AgentConfigMap | null>(null);
+  const [status, setStatus] = useState<SystemStatus | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const load = <T,>(url: string, apply: (data: T) => void) =>
+      fetch(url)
+        .then((res) => readJson<T>(res))
+        .then((data) => active && apply(data))
+        .catch(() => undefined); // the fields below fall back to '---'
+    void load<EvaluationSummary>('/api/metrics', setMetrics);
+    void load<{ config: AgentConfigMap }>('/api/config/agents', (d) => setConfig(d.config));
+    void load<SystemStatus>('/api/status', setStatus);
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const { agent1: a1, agent2: a2, agent3: a3, agent4: a4, agent5: a5, agent6: a6, agent7: a7 } = currentFlow ?? {};
+  const skipped = currentFlow?.action === 'BLOCK' ? 'Skipped: the flow was already blocked' : '---';
+  // The API reports e.g. "ONLINE (pytorch_cpu)"
+  const engine = (value?: string) => value?.match(/\((.+)\)/)?.[1] ?? '---';
+  const a8Engine = engine(status?.agents.A8_LlamaCopilot);
+  const count = (n?: number) => n?.toLocaleString() ?? '---';
+
+  const agents: {
+    code: string;
+    name: string;
+    role: string;
+    icon: typeof Bot;
+    facts: [string, string][];
+    live: [string, string][];
+  }[] = [
     {
-      id: 'a1',
       code: 'A1',
-      name: 'Threat Detection Agent',
-      role: 'Supervised 5-Class Classifier',
-      algo: 'XGBoost (Hist Tree Method, balanced sample weights)',
-      metrics: '100.0% Accuracy, 1.0000 Macro-F1',
-      status: 'ONLINE',
-      color: 'cyan',
+      name: 'Threat Detection',
+      role: 'Classifies each flow into five classes',
       icon: ShieldAlert,
-      details: [
-        { label: 'Classes Handled', value: 'BENIGN, BRUTE_FORCE, DOS, DDOS, PORT_SCAN' },
-        { label: 'Training Set Size', value: '456,737 flows (0 nulls, 0 infs)' },
-        { label: 'Evaluation Set Size', value: '114,185 flows' },
-        { label: 'Class Imbalance Strategy', value: 'Balanced compute_sample_weight for BRUTE_FORCE (1.2%)' },
-        { label: 'Current Flow Prediction', value: `${currentFlow?.agent1?.predicted_class || 'DOS'} (${((currentFlow?.agent1?.confidence || 0.92) * 100).toFixed(0)}%)` },
+      facts: [
+        ['Method', 'XGBoost, histogram trees, balanced class weights'],
+        ['Training flows', count(metrics?.train_samples)],
+        ['Evaluation', metrics ? `${(metrics.accuracy * 100).toFixed(2)}% accuracy on ${count(metrics.eval_samples)} CICIDS2017 flows` : '---'],
+        ['Limit', 'Reliable on attack types it was trained on, not on new families'],
+      ],
+      live: [
+        ['Prediction', a1 ? `${a1.predicted_class} (${(a1.confidence * 100).toFixed(1)}%)` : '---'],
+        ['Compute time', formatLatency(a1?.latency_ms)],
       ],
     },
     {
-      id: 'a2',
       code: 'A2',
-      name: 'Anomaly Detection Agent',
-      role: 'Unsupervised Behavioral Profiler',
-      algo: 'Dual-Factor: Isolation Forest + Empirical Baseline Z-Score Deviance',
-      metrics: 'Normalized Anomaly Score [0.0, 1.0]',
-      status: 'ONLINE',
-      color: 'emerald',
+      name: 'Anomaly Detection',
+      role: 'Scores how unusual a flow is, without labels',
       icon: Activity,
-      details: [
-        { label: 'Independence', value: 'Operates 100% blind to class labels' },
-        { label: 'Baseline Sample', value: 'Benign baseline distribution over 78 features' },
-        { label: 'Anomaly Threshold', value: 'Score >= 0.65 (Suspicious), >= 0.85 (Extreme)' },
-        { label: 'Current Anomaly Score', value: currentFlow?.agent2?.anomaly_score.toFixed(3) || '0.870' },
-        { label: 'Top Deviance Features', value: currentFlow?.agent2?.top_features.map((f) => f.feature_name).join(', ') || 'Flow Packets/s, Flow Duration' },
+      facts: [
+        ['Method', 'Isolation Forest plus z-scores against a benign baseline'],
+        ['Benign training flows', count(metrics?.benign_train_samples)],
+        ['Threshold', config ? `${config.anomaly_threshold} flagged, ${config.extreme_anomaly_threshold} extreme` : '---'],
+        ['Limit', 'Catches few attacks alone. Used as supporting evidence'],
+      ],
+      live: [
+        ['Anomaly score', a2 ? `${a2.anomaly_score.toFixed(3)} (${a2.is_anomaly ? 'anomalous' : 'normal'})` : '---'],
+        ['Largest deviations', a2?.top_features.map((f) => f.feature_name).join(', ') || 'None'],
+        ['Compute time', formatLatency(a2?.latency_ms)],
       ],
     },
     {
-      id: 'a3',
       code: 'A3',
-      name: 'Evidence Fusion Agent',
-      role: 'Consensus & Decision Arbiter',
-      algo: 'Deterministic Arbitration Matrix with Confidence Calibration',
-      metrics: 'Outputs final_class, evidence_status, rationale',
-      status: 'ONLINE',
-      color: 'purple',
+      name: 'Evidence Fusion',
+      role: 'Combines A1 and A2 into one verdict',
       icon: GitMerge,
-      details: [
-        { label: 'Evidence Statuses', value: 'AGREED, DISAGREED, UNCERTAIN, CONFIRMED_ANOMALY' },
-        { label: 'Arbitration Rule 1', value: 'Attack class corroborated by anomaly >= 0.65 -> AGREED' },
-        { label: 'Arbitration Rule 2', value: 'High confidence A1 (>= 85%) overrides low A2 anomaly -> DISAGREED' },
-        { label: 'Arbitration Rule 3', value: 'Benign + Extreme Anomaly (>= 0.85) -> CONFIRMED_ANOMALY' },
-        { label: 'Current Rationale', value: currentFlow?.agent3?.rationale || 'Consensus verified' },
+      facts: [
+        ['Method', 'Fixed decision rules, no model'],
+        ['Outputs', 'Final class, evidence status and a written reason'],
+      ],
+      live: [
+        ['Verdict', a3 ? `${a3.final_class} (${humanize(a3.evidence_status).toLowerCase()})` : '---'],
+        ['Reason', a3?.rationale ?? '---'],
+        ['Compute time', formatLatency(a3?.latency_ms)],
       ],
     },
     {
-      id: 'a4',
       code: 'A4',
-      name: 'Temporal Correlation Agent',
-      role: 'Multi-Flow Attack Pattern Clusterer',
-      algo: 'Chronological Sliding Time-Window Buffer over Endpoints & Ports',
-      metrics: 'Groups related flows, identifies PORT_SWEEP, HOST_FLOOD',
-      status: 'ONLINE',
-      color: 'amber',
+      name: 'Temporal Correlation',
+      role: 'Links related flows from the same source',
       icon: Clock,
-      details: [
-        { label: 'Time Window', value: '300.0 seconds sliding horizon' },
-        { label: 'Port Sweep Detection', value: '>= 2 distinct destination ports from same source_ip' },
-        { label: 'Flood Detection', value: '>= 3 burst flows targeting single destination_ip' },
-        { label: 'Current Pattern', value: currentFlow?.agent4?.pattern_type || 'PORT_SWEEP' },
-        { label: 'Cluster Group ID', value: currentFlow?.agent4?.group_id || 'Group #12' },
+      facts: [
+        ['Method', 'Sliding time window per source IP'],
+        ['Window', config ? `${config.time_window_seconds} seconds` : '---'],
+        ['Triggers', config ? `${config.port_sweep_threshold} ports for a sweep, ${config.flow_burst_threshold} flows for a burst` : '---'],
+      ],
+      live: [
+        ['Pattern', a4 && currentFlow?.action !== 'BLOCK' ? humanize(a4.pattern_type) : skipped],
+        ['Group', a4 && currentFlow?.action !== 'BLOCK' ? (a4.group_id ? `${a4.group_id} (${a4.member_records.length} flows)` : 'None') : skipped],
+        ['Compute time', formatLatency(a4?.latency_ms)],
       ],
     },
     {
-      id: 'a5',
       code: 'A5',
-      name: 'Adaptive Defense Agent',
-      role: 'Dynamic Firewall Policy Engine',
-      algo: 'Stateful Causal Policy Lifecycle Manager with Horizon Expiry',
-      metrics: 'Generates policy.csv, enforces zero-leakage BLOCKs',
-      status: 'ONLINE',
-      color: 'rose',
+      name: 'Adaptive Defense',
+      role: 'Creates temporary firewall rules',
       icon: ShieldCheck,
-      details: [
-        { label: 'Scope Type', value: 'SOURCE_IP (as specified for summit scored interface)' },
-        { label: 'Policy Action', value: 'BLOCK' },
-        { label: 'Default Expiry Window', value: '25 records after activation' },
-        { label: 'Causality Constraint', value: 'Active policies checked BEFORE analyzing newly allowed flows' },
-        { label: 'Active Rule Status', value: currentFlow?.agent5?.policy_created ? 'Policy Activated' : 'Policy Inactive' },
+      facts: [
+        ['Rule', config ? `${humanize(config.system_mode === 'production' ? config.policy_action : 'BLOCK')} by ${config.system_mode === 'production' && config.policy_scope_type === 'SUBNET_24' ? '/24 subnet' : 'source IP'}` : '---'],
+        ['Duration', config ? `${config.default_policy_expiry_window} flows` : '---'],
+        ['Order', 'Existing rules are checked before a flow is analysed'],
+        ['Scope', 'Simulated. No real firewall is changed'],
       ],
+      live: [
+        ['Action', currentFlow ? `${currentFlow.action}${currentFlow.applied_policy_id ? ` by ${currentFlow.applied_policy_id}` : ''}` : '---'],
+        ['New rule', a5?.policy ? `${a5.policy.policy_id} for ${a5.policy.scope_value}` : 'None'],
+        ['Compute time', formatLatency(a5?.latency_ms)],
+      ],
+    },
+    {
+      code: 'A6',
+      name: 'Zero-Day and Drift',
+      role: 'Experimental: watches for traffic unlike the baseline',
+      icon: Waves,
+      facts: [
+        ['Method', 'Autoencoder reconstruction error and population stability index'],
+        ['Runtime', engine(status?.agents.A6_ZeroDayDrift)],
+        ['Thresholds', config ? `${config.autoencoder_threshold} score, ${config.psi_drift_threshold} PSI` : '---'],
+        ['Limit', 'Experimental. Flags only a few percent of known attacks alone'],
+      ],
+      live: [
+        ['Reconstruction score', a6 ? `${a6.reconstruction_score.toFixed(3)} (${a6.is_zero_day_candidate ? 'candidate' : 'normal'})` : '---'],
+        ['Drift (PSI)', a6 ? `${a6.drift_psi.toFixed(3)} (${a6.drift_detected ? 'drift' : 'stable'})` : '---'],
+        ['Compute time', formatLatency(a6?.latency_ms)],
+      ],
+    },
+    {
+      code: 'A7',
+      name: 'Asset Guard',
+      role: 'Stops rules from cutting off critical hosts',
+      icon: Server,
+      facts: [
+        ['Method', 'Allowlist and destination port tiers'],
+        ['Allowlist guard', config ? (config.enable_allowlist_guard ? 'On in Production mode' : 'Off') : '---'],
+      ],
+      live: [
+        ['Target tier', a7 ? humanize(a7.dst_asset_tier) : skipped],
+        ['Source allowlisted', a7 ? (a7.src_is_allowlisted ? 'Yes' : 'No') : skipped],
+        ['Compute time', formatLatency(a7?.latency_ms)],
+      ],
+    },
+    {
+      code: 'A8',
+      name: 'Incident Copilot',
+      role: 'Explains a flow and drafts firewall rules, offline',
+      icon: Bot,
+      facts: [
+        ['Engine now', a8Engine === 'deterministic_fallback' ? 'Rule-based (no LLM loaded)' : a8Engine],
+        ['Optional engine', 'Fine-tuned Llama 3.2 3B, if installed locally'],
+        ['Safety', 'A rule must target the flow’s own source IP or it is replaced'],
+      ],
+      live: [['How to use', 'Open Copilot in the header to ask about the current flow']],
     },
   ];
 
-  const currentAgent = agents.find((a) => a.id === selectedAgent)!;
-  const AgentIcon = currentAgent.icon;
+  const agent = agents.find((a) => a.code === selected)!;
+  const AgentIcon = agent.icon;
 
   return (
     <div className="space-y-4 font-mono">
-      {/* Agent Selector Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-        {agents.map((ag) => {
-          const isSelected = selectedAgent === ag.id;
-          return (
-            <button
-              key={ag.id}
-              onClick={() => setSelectedAgent(ag.id as any)}
-              className={`p-3.5 rounded-xl border text-left transition-all ${
-                isSelected
-                  ? 'bg-gradient-to-br from-[#0c1a36] to-[#081226] border-cyan-400 glow-cyan scale-[1.02]'
-                  : 'cyber-panel border-cyan-500/20 hover:border-cyan-400/50'
-              }`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-xs font-bold text-cyan-300">
-                  {ag.code}
-                </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              </div>
-              <div className="text-xs font-bold text-white truncate">{ag.name}</div>
-              <div className="text-[10px] text-slate-400 truncate mt-0.5">{ag.role}</div>
-            </button>
-          );
-        })}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3" role="tablist" aria-label="Agents">
+        {agents.map((a) => (
+          <button
+            key={a.code}
+            role="tab"
+            aria-selected={a.code === selected}
+            onClick={() => setSelected(a.code)}
+            className={`p-3 rounded-xl border text-left cursor-pointer transition-colors ${
+              a.code === selected ? 'bg-[#0c1a36] border-cyan-400' : 'cyber-panel border-cyan-500/20 hover:border-cyan-400/50'
+            }`}
+          >
+            <span className="flex items-center gap-2 text-xs font-bold text-white">
+              <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 text-cyan-300">{a.code}</span>
+              <span className="truncate">{a.name}</span>
+            </span>
+            <span className="block mt-1.5 text-[11px] leading-snug text-slate-400 font-sans">{a.role}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Selected Agent In-Depth Inspector */}
-      <div className="p-6 rounded-2xl cyber-panel border border-cyan-500/30 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-cyan-500/20 pb-4 mb-5">
-          <div className="flex items-center gap-3">
-            <div className="p-3 rounded-xl bg-cyan-500/20 border border-cyan-400/50 glow-cyan">
-              <AgentIcon className="w-6 h-6 text-cyan-300" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-white">
-                  {currentAgent.name} ({currentAgent.code})
-                </h2>
-                <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-950 border border-emerald-500/40 text-emerald-400 font-bold">
-                  {currentAgent.status}
-                </span>
-              </div>
-              <p className="text-xs text-slate-400">{currentAgent.role}</p>
-            </div>
+      <div className="p-5 rounded-2xl cyber-panel border border-cyan-500/30">
+        <div className="flex items-center gap-3 border-b border-cyan-500/20 pb-4 mb-4">
+          <div className="p-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50">
+            <AgentIcon className="w-5 h-5 text-cyan-300" />
           </div>
-          <div className="text-right">
-            <div className="text-[10px] uppercase text-slate-500">Benchmark Performance</div>
-            <div className="text-xs font-bold text-cyan-300">{currentAgent.metrics}</div>
+          <div>
+            <h2 className="text-base font-bold text-white">
+              {agent.code} {agent.name}
+            </h2>
+            <p className="text-xs text-slate-400 font-sans">{agent.role}</p>
           </div>
         </div>
 
-        {/* Specifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-3">
-            <h3 className="text-xs uppercase tracking-wider text-cyan-400 font-bold">
-              Architecture & Strategy
-            </h3>
-            <div className="p-3.5 rounded-xl bg-[#091124] border border-cyan-500/20 text-xs">
-              <span className="text-slate-400">Core Engine:</span>
-              <div className="text-slate-100 font-semibold mt-1">{currentAgent.algo}</div>
-            </div>
-
-            {currentAgent.details.slice(0, 3).map((d, i) => (
-              <div key={i} className="p-3 rounded-lg bg-[#091124]/70 border border-slate-800 text-xs flex justify-between">
-                <span className="text-slate-400">{d.label}:</span>
-                <span className="text-cyan-200 font-semibold text-right max-w-[280px]">{d.value}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-xs uppercase tracking-wider text-cyan-400 font-bold">
-              Live Flow Telemetry
-            </h3>
-            {currentAgent.details.slice(3).map((d, i) => (
-              <div key={i} className="p-3.5 rounded-xl bg-[#091124] border border-cyan-500/20 text-xs">
-                <span className="text-slate-400">{d.label}:</span>
-                <div className="text-slate-100 font-bold mt-1 text-sm">{d.value}</div>
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+          {(
+            [
+              ['How it works', agent.facts],
+              [`Current flow ${currentFlow?.record_id ?? ''}`, agent.live],
+            ] as const
+          ).map(([title, rows]) => (
+            <section key={title}>
+              <h3 className="text-xs uppercase tracking-wider text-cyan-400 font-bold mb-2">{title}</h3>
+              <dl className="space-y-2">
+                {rows.map(([label, value]) => (
+                  <div key={label} className="p-3 rounded-lg bg-[#091124] border border-slate-800 text-xs">
+                    <dt className="text-slate-400">{label}</dt>
+                    <dd className="text-slate-100 font-semibold mt-1 break-words">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
         </div>
       </div>
     </div>

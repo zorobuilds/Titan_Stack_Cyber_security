@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import type { ReplayFlowItem } from '../types';
+import { isThreat } from '../lib/format';
+
+const MAX_ROWS = 500;
 import { SearchCode } from 'lucide-react';
 
 interface InvestigationViewProps {
@@ -13,7 +16,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({ records })
       for (const ip of [r.source_ip, r.destination_ip]) {
         const cur = counts.get(ip) || { total: 0, flagged: 0 };
         cur.total += 1;
-        if (r.action === 'BLOCK' || (r.agent3 && r.agent3.final_class !== 'BENIGN')) {
+        if (r.action === 'BLOCK' || isThreat(r)) {
           cur.flagged += 1;
         }
         counts.set(ip, cur);
@@ -34,7 +37,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({ records })
     (r) => r.source_ip === targetIp || r.destination_ip === targetIp,
   );
   const blockedCount = ipRecords.filter((r) => r.action === 'BLOCK').length;
-  const allowedCount = ipRecords.filter((r) => r.action === 'ALLOW').length;
+  const allowedCount = ipRecords.length - blockedCount;
   const threatVectors = Array.from(
     new Set(
       ipRecords
@@ -50,10 +53,10 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({ records })
         <div>
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <SearchCode className="w-4 h-4 text-cyan-400" />
-            Forensic Threat Investigation & Root-Cause Trace
+            Investigation
           </h2>
           <p className="text-xs text-slate-400 font-sans mt-0.5">
-            Deep forensic timeline reconstruction across {ipChoices.length} observed IP entities
+            {ipChoices.length} IP addresses seen so far
           </p>
         </div>
 
@@ -76,7 +79,7 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({ records })
       {/* Forensic Overview Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-xl cyber-panel border border-cyan-500/20">
-          <div className="text-[10px] text-slate-400 uppercase">Total Intercepted Flows</div>
+          <div className="text-[10px] text-slate-400 uppercase">Flows</div>
           <div className="text-lg font-bold text-white mt-1">{ipRecords.length} flows</div>
         </div>
         <div className="p-3.5 rounded-xl cyber-panel border border-rose-500/30 glow-rose">
@@ -84,25 +87,25 @@ export const InvestigationView: React.FC<InvestigationViewProps> = ({ records })
           <div className="text-lg font-bold text-rose-400 mt-1">{blockedCount} flows</div>
         </div>
         <div className="p-3.5 rounded-xl cyber-panel border border-emerald-500/30">
-          <div className="text-[10px] text-emerald-300 uppercase">Permitted / Analyzed</div>
+          <div className="text-[10px] text-emerald-300 uppercase">Allowed</div>
           <div className="text-lg font-bold text-emerald-400 mt-1">{allowedCount} flows</div>
         </div>
         <div className="p-3.5 rounded-xl cyber-panel border border-amber-500/30">
-          <div className="text-[10px] text-amber-300 uppercase">Attributed Threat Vectors</div>
+          <div className="text-[10px] text-amber-300 uppercase">Attack classes</div>
           <div className="text-xs font-bold text-amber-300 mt-1">
-            {threatVectors.length > 0 ? threatVectors.join(', ') : 'BENIGN ONLY'}
+            {threatVectors.length > 0 ? threatVectors.join(', ') : 'None'}
           </div>
         </div>
       </div>
 
       {/* Forensic Chronological Event Log */}
-      <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[460px] flex flex-col justify-between">
+      <div className="p-4 rounded-xl cyber-panel border border-cyan-500/20 shadow-lg h-[max(400px,calc(100vh-17rem))] flex flex-col justify-between">
         <div className="text-xs font-bold text-white uppercase tracking-wider mb-2">
-          Chronological Attack Lifecycle for {targetIp || '---'}
+          Timeline for {targetIp || '---'}{ipRecords.length > MAX_ROWS ? ` (latest ${MAX_ROWS})` : ''}
         </div>
 
         <div className="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
-          {ipRecords.map((r) => (
+          {ipRecords.slice(-MAX_ROWS).map((r) => (
             <div
               key={r.record_id}
               className={`p-3 rounded-xl border flex items-center justify-between text-xs transition-all ${

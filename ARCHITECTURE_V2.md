@@ -2,6 +2,8 @@
 
 > **Design Principle:** *Wire-speed deterministic/ML defense on the Fast Path + Air-gapped, custom-trained Llama intelligence on the Cognitive Slow Path — with **zero external API calls** and **zero data ever leaving the local machine**.*
 
+> **Status:** this is a design document. These parts are **not in the current code**: DuckDB/SQLite storage, ONNX export of A1, PCAP/eBPF live capture, applying rules to a real firewall, automatic Agent 8 triggering (it runs when an analyst asks), and a bundled GGUF model (Agent 8 uses its rule-based engine until you add one). Latency and memory figures for Llama below are estimates. Measured results are in the [README](README.md#-measured-speed-and-detection).
+
 ---
 
 ## 1. Core Design Goals & Offline Privacy Guarantee
@@ -116,12 +118,12 @@ sequenceDiagram
 
 | Agent | Role | v2 Upgrade Over v1 |
 | :--- | :--- | :--- |
-| **A1 — Threat Detection** | 5-class supervised classification (`BENIGN`, `BRUTE_FORCE`, `DOS`, `DDOS`, `PORT_SCAN`) | Exported to **ONNX Runtime** and executed in vectorized batches instead of `1x78` row-by-row Python calls (10x–50x faster). |
+| **A1 — Threat Detection** | 5-class supervised classification (`BENIGN`, `BRUTE_FORCE`, `DOS`, `DDOS`, `PORT_SCAN`) | Runs in vectorized batches instead of `1x78` row-by-row Python calls. ONNX export is planned. |
 | **A2 — Anomaly Detection** | Unsupervised behavioral scoring & top-3 feature deviance | **Critical Fix:** Trained strictly on **`BENIGN`-only** flows (v1 accidentally sampled attacks in `IsolationForest`). Uses `log1p` + `RobustScaler` (median/IQR) so skewed metrics (`Flow Bytes/s`) don't drown out subtle anomalies. |
 | **A3 — Evidence Fusion** | Fast arbitration between A1, A2, and A6 | Respects `config.py` thresholds (`threat_confidence_threshold`, `extreme_anomaly_threshold`). Replaces naive `"Port" in feature_name` guessing with `ZERO_DAY_ANOMALY` labeling and escalates ambiguous/disagreed cases to **Agent 8 (Llama)**. |
 | **A4 — Temporal Correlation** | Multi-flow pattern clustering (`PORT_SWEEP`, `HOST_FLOOD`, `BRUTE_FORCE_BURST`, `DISTRIBUTED_FLOOD`) | Replaced `O(H)` list rebuilds with **$O(1)$ `collections.deque`** buckets per IP. Uses unified epoch timestamps so attacks spanning midnight (`23:59` $\to$ `00:01`) correlate accurately. Tracks multi-stage chains (`PORT_SCAN` $\to$ `BRUTE_FORCE`). |
 | **A5 — Adaptive Defense** | Stateful causal policy synthesis & enforcement | **$O(1)$ lookup** via `active_by_ip` hash map + min-heap expiry. Adds **exponential backoff** for repeat offenders (25 $\to$ 100 $\to$ 500 flows) and dual scopes (`SOURCE_IP` in `competition` mode; `/24` subnet & port-service scopes in `production` mode). |
-| **A6 — Zero-Day & Drift *(NEW)*** | Deep tabular Autoencoder + Concept Drift monitor | Trained strictly on `BENIGN` flows in PyTorch/ONNX. Reconstruction MSE catches correlated multi-feature zero-days missed by trees/IsoForest; tracks Population Stability Index (PSI) to alert when live network traffic drifts from training baselines. |
+| **A6 — Zero-Day & Drift *(NEW)*** | Deep tabular Autoencoder + Concept Drift monitor | Trained strictly on `BENIGN` flows in PyTorch/ONNX. Experimental: reconstruction error flags unusual flows, but only a few percent of known attacks when used alone; tracks Population Stability Index (PSI) to alert when live network traffic drifts from training baselines. |
 | **A7 — Asset & Blast-Radius Guard *(NEW)*** | Critical asset protection & safe-action guard | Maintains an Allowlist (gateways, DNS servers like `8.8.8.8`, internal DBs, loopback) and asset criticality tiers. Prevents self-inflicted DoS from IP spoofing by downgrading allowlisted targets from `BLOCK` to `RATE_LIMIT` / `ALERT_ONLY`. |
 
 ### Cognitive Slow Path Agent (100% Offline Custom-Trained Llama)
@@ -142,7 +144,7 @@ A generic base LLM wastes tokens, rambles, invents non-existent network metrics,
 
 ### B. Recommended Model & Hardware Footprint
 
-| Target Hardware | Base Model | Quantization | RAM / VRAM Needed | Typical Latency |
+| Target Hardware | Base Model | Quantization | RAM / VRAM Needed | Expected Latency (estimate) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Standard Laptop (CPU-only, 16 GB RAM)** | `Llama-3.2-1B-Instruct` + QLoRA | `Q4_K_M` (~0.8 GB file) | ~1.5 GB RAM | ~0.8–1.5s / incident |
 | **Laptop / Desktop GPU (4–8 GB VRAM)** | `Llama-3.2-3B-Instruct` + QLoRA | `Q4_K_M` (~2.0 GB file) | ~2.8 GB VRAM | ~150–400 ms / incident |
@@ -221,7 +223,7 @@ Using `data/training/.../flows.parquet` (456,737 records) and `data/eval/.../flo
 | **`trainer.py`** | `IsolationForest` trained on `X_train` (included attack rows). | Trained strictly on `X_train[y_train == BENIGN]` + `RobustScaler`. |
 | **`fusion_agent.py`** | Ignored `AGENT_CONFIG` thresholds; guessed `"PORT_SCAN"` vs `"DOS"` by string matching `"Port"`. | Uses config thresholds, integrates A6 reconstruction score, labels `ZERO_DAY_ANOMALY`, escalates edge cases to A8 Llama. |
 | **`correlation_agent.py`** | Broken ISO timestamp parsing; midnight reset; `O(H)` linear history scan. | Unified epoch parser + $O(1)$ per-IP `deque` sliding window. |
-| **`main.py`** | Startup crashed if `records.csv` missing; path traversal risk on upload filename; global singleton race condition; huge `/api/replay/records` payload. | FastAPI `lifespan` loader; `Path(file.filename).name` + size cap; DuckDB/SQLite session store; paginated REST + lazy 78-feature fetch + real `/ws/replay` streaming. |
+| **`main.py`** | Startup crashed if `records.csv` missing; path traversal risk on upload filename; global singleton race condition; huge `/api/replay/records` payload. | FastAPI `lifespan` loader; `Path(file.filename).name` + size cap; paginated REST + lazy 78-feature fetch + real `/ws/replay` streaming. |
 | **Frontend Views** | `SettingsView`, `NetworkGraphView`, `InvestigationView`, `AnalyticsView`, and `ModelLabView` had hardcoded/stubbed data. | Wired all views to live `/api/config/agents`, `/api/metrics`, dynamic record-derived topology graphs, and Agent 8 Copilot chat drawer. |
 
 ---

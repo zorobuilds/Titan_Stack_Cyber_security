@@ -84,7 +84,7 @@ class AnomalyDetectionAgent:
         # Argpartition is O(F) vs O(F log F) argsort; sort only the top 3 indices per row
         top3_part = np.argpartition(z_matrix, -3, axis=1)[:, -3:]
         total_ms = (time.perf_counter() - t0) * 1000.0
-        per_flow_ms = round(max(total_ms / len(X_raw), 0.01), 3)
+        per_flow_ms = round(total_ms / len(X_raw), 5)
 
         thresh = float(AGENT_CONFIG.get("anomaly_threshold", self.threshold))
         results: List[Agent2Result] = []
@@ -119,5 +119,5 @@ class AnomalyDetectionAgent:
         t0 = time.perf_counter()
         X = self._to_matrix(flow_features)
         res = self.evaluate_batch(X)[0]
-        res.latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        res.latency_ms = round((time.perf_counter() - t0) * 1000.0, 4)
         return res

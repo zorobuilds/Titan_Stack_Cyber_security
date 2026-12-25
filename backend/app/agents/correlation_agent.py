@@ -208,5 +208,5 @@ class TemporalCorrelationAgent:
             group_id=assigned_group_id,
             pattern_type=pattern_type,
             member_records=member_records,
-            latency_ms=round(latency_ms, 2),
+            latency_ms=round(latency_ms, 5),
         )

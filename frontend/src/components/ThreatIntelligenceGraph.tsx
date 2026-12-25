@@ -1,136 +1,113 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Network } from 'lucide-react';
 import type { ReplayFlowItem } from '../types';
+import { isThreat } from '../lib/format';
 
 interface ThreatGraphProps {
   currentFlow: ReplayFlowItem | null;
+  /** Flows scanned so far, never future ones */
+  records: ReplayFlowItem[];
 }
 
-export const ThreatIntelligenceGraph: React.FC<ThreatGraphProps> = ({ currentFlow: _currentFlow }) => {
-  const [is3D, setIs3D] = useState(false);
+type NodeState = 'benign' | 'suspicious' | 'blocked';
+const COLORS: Record<NodeState, string> = { benign: '#34d399', suspicious: '#fbbf24', blocked: '#f43f5e' };
+const RANK: Record<NodeState, number> = { benign: 0, suspicious: 1, blocked: 2 };
+const MAX_SOURCES = 6;
 
-  // Dynamic topology nodes
-  const nodes = [
-    { id: 'victim', label: '192.168.1.10', x: 180, y: 90, color: '#f43f5e', type: 'target' },
-    { id: 'n1', label: '172.16.0.1', x: 70, y: 50, color: '#f43f5e', type: 'blocked' },
-    { id: 'n2', label: '10.0.0.8', x: 280, y: 40, color: '#10b981', type: 'benign' },
-    { id: 'n3', label: '192.168.2.5', x: 290, y: 130, color: '#38bdf8', type: 'correlated' },
-    { id: 'n4', label: '122.0.0.5', x: 60, y: 130, color: '#06b6d4', type: 'correlated' },
-    { id: 'n5', label: '8.8.0.6', x: 130, y: 155, color: '#06b6d4', type: 'correlated' },
-    { id: 'n6', label: '10.0.0.5', x: 230, y: 160, color: '#10b981', type: 'benign' },
-  ];
+export const ThreatIntelligenceGraph: React.FC<ThreatGraphProps> = ({ currentFlow, records }) => {
+  const target = currentFlow?.destination_ip;
 
-  const links = [
-    { from: 'n1', to: 'victim', active: true, color: '#f43f5e' },
-    { from: 'n2', to: 'victim', active: false, color: '#10b981' },
-    { from: 'n3', to: 'victim', active: true, color: '#38bdf8' },
-    { from: 'n4', to: 'victim', active: false, color: '#06b6d4' },
-    { from: 'n5', to: 'victim', active: false, color: '#06b6d4' },
-    { from: 'n6', to: 'victim', active: false, color: '#10b981' },
-  ];
+  // Sources seen talking to the current target, most recent first, coloured by the worst state seen
+  const sources = new Map<string, { state: NodeState; flows: number }>();
+  for (let i = records.length - 1; i >= 0; i--) {
+    const r = records[i];
+    if (r.destination_ip !== target) continue;
+    const state: NodeState = r.action === 'BLOCK' ? 'blocked' : isThreat(r) ? 'suspicious' : 'benign';
+    const seen = sources.get(r.source_ip);
+    if (!seen) sources.set(r.source_ip, { state, flows: 1 });
+    else {
+      seen.flows += 1;
+      if (RANK[state] > RANK[seen.state]) seen.state = state;
+    }
+  }
+  const shown = [...sources.entries()].slice(0, MAX_SOURCES);
+  const hidden = sources.size - shown.length;
+  const nodes = shown.map(([ip, info], i) => {
+    // Alternate left and right of the target so labels never collide with it
+    const side = i % 2 === 0 ? -1 : 1;
+    const perSide = Math.ceil((shown.length - (side === 1 ? 1 : 0)) / 2);
+    const row = Math.floor(i / 2);
+    return { ip, ...info, x: 180 + side * 112, y: ((row + 0.5) * 132) / Math.max(1, perSide) + 2, side };
+  });
 
   return (
-    <div className="rounded-xl cyber-panel p-3.5 shadow-lg border border-cyan-500/20 flex flex-col justify-between h-[210px]">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-1.5 border-b border-cyan-500/10 pb-1.5">
-        <div className="flex items-center gap-2">
-          <Network className="w-4 h-4 text-cyan-400" />
-          <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-            Threat Intelligence Graph
-          </span>
+    <div className="rounded-xl cyber-panel p-3 shadow-lg border border-cyan-500/20 flex flex-col h-[184px] font-mono min-w-0">
+      <div className="flex items-center justify-between gap-2 border-b border-cyan-500/10 pb-1.5 whitespace-nowrap">
+        <div className="flex items-center gap-2 min-w-0">
+          <Network className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+          <span className="text-[11px] font-bold text-white uppercase tracking-wider truncate">Threat Graph</span>
         </div>
+        <span className="text-[10px] text-slate-400">
+          {sources.size} source{sources.size === 1 ? '' : 's'} → target
+        </span>
+      </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono text-slate-400">3D View</span>
-          <button
-            onClick={() => setIs3D(!is3D)}
-            className={`w-9 h-4 rounded-full transition-colors relative ${
-              is3D ? 'bg-cyan-500' : 'bg-slate-700'
-            }`}
-          >
-            <span
-              className={`absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white transition-transform ${
-                is3D ? 'translate-x-5' : 'translate-x-0'
-              }`}
+      <svg className="flex-1 min-h-0 w-full" viewBox="0 0 360 140" role="img" aria-label={`Sources seen contacting ${target ?? 'no target'}`}>
+        {nodes.map((n) => {
+          const isCurrent = n.ip === currentFlow?.source_ip;
+          return (
+            <line
+              key={n.ip}
+              x1={n.x}
+              y1={n.y}
+              x2={180}
+              y2={62}
+              stroke={COLORS[n.state]}
+              strokeWidth={isCurrent ? 2.2 : 1}
+              strokeDasharray={isCurrent ? '5 3' : undefined}
+              opacity={isCurrent ? 1 : 0.45}
             />
-          </button>
-        </div>
-      </div>
+          );
+        })}
+        {nodes.map((n) => (
+          <g key={n.ip}>
+            <title>{`${n.ip}: ${n.flows} flow${n.flows === 1 ? '' : 's'}, ${n.state}`}</title>
+            <circle cx={n.x} cy={n.y} r={6} fill={COLORS[n.state]} stroke="#e2e8f0" strokeWidth={n.ip === currentFlow?.source_ip ? 2 : 0.8} />
+            <text x={n.x + n.side * 11} y={n.y + 0.5} textAnchor={n.side < 0 ? 'end' : 'start'} fill="#e2e8f0" fontSize="8">
+              {n.ip}
+            </text>
+            <text x={n.x + n.side * 11} y={n.y + 9.5} textAnchor={n.side < 0 ? 'end' : 'start'} fill="#94a3b8" fontSize="7">
+              {n.flows} flow{n.flows === 1 ? '' : 's'}
+            </text>
+          </g>
+        ))}
+        {target && (
+          <g>
+            <circle cx={180} cy={62} r={15} fill="none" stroke="#38bdf8" strokeWidth="1" strokeDasharray="4 4" opacity="0.7" />
+            <circle cx={180} cy={62} r={9} fill="#0ea5e9" stroke="#e2e8f0" strokeWidth="1.5" />
+            <text x={180} y={89} textAnchor="middle" fill="#e2e8f0" fontSize="8.5" fontWeight="bold">
+              {target}
+            </text>
+          </g>
+        )}
+        {hidden > 0 && (
+          <text x={180} y={136} textAnchor="middle" fill="#94a3b8" fontSize="7.5">
+            +{hidden} earlier source{hidden === 1 ? '' : 's'}
+          </text>
+        )}
+      </svg>
 
-      {/* Topology Canvas */}
-      <div className={`relative h-36 w-full flex items-center justify-center transition-transform duration-500 ${is3D ? '[transform:perspective(600px)_rotateX(25deg)]' : ''}`}>
-        <svg className="w-full h-full" viewBox="0 0 360 180">
-          {/* Links */}
-          {links.map((link, idx) => {
-            const fNode = nodes.find((n) => n.id === link.from)!;
-            const tNode = nodes.find((n) => n.id === link.to)!;
-            return (
-              <line
-                key={idx}
-                x1={fNode.x}
-                y1={fNode.y}
-                x2={tNode.x}
-                y2={tNode.y}
-                stroke={link.color}
-                strokeWidth={link.active ? 2 : 1}
-                strokeDasharray={link.active ? '4 2' : 'none'}
-                opacity={link.active ? 0.9 : 0.35}
-              />
-            );
-          })}
-
-          {/* Central Target Glowing Pulse Ring */}
-          <circle cx="180" cy="90" r="18" fill="none" stroke="#f43f5e" strokeWidth="1" strokeDasharray="4 4" opacity="0.6" className="animate-spin" style={{ animationDuration: '8s' }} />
-
-          {/* Nodes */}
-          {nodes.map((node) => (
-            <g key={node.id} className="cursor-pointer">
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={node.type === 'target' ? 10 : 6}
-                fill={node.color}
-                stroke="#ffffff"
-                strokeWidth="1.5"
-                opacity="0.9"
-              />
-              <text
-                x={node.x}
-                y={node.y + 14}
-                textAnchor="middle"
-                fill="#cbd5e1"
-                fontSize="8px"
-                fontFamily="monospace"
-              >
-                {node.label}
-              </text>
-            </g>
-          ))}
-        </svg>
-      </div>
-
-      {/* Legend */}
-      <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 pt-1 border-t border-cyan-500/10">
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          <span>Benign</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
-          <span>Suspicious</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-rose-500" />
-          <span>Blocked</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-cyan-400" />
-          <span>Active Policy</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-blue-500" />
-          <span>Correlated</span>
-        </div>
+      <div className="flex items-center justify-between text-[10px] text-slate-300 pt-1.5 border-t border-cyan-500/10 whitespace-nowrap">
+        {(['benign', 'suspicious', 'blocked'] as const).map((s) => (
+          <span key={s} className="flex items-center gap-1 capitalize">
+            <span className="w-2 h-2 rounded-full" style={{ background: COLORS[s] }} />
+            {s}
+          </span>
+        ))}
+        <span className="flex items-center gap-1">
+          <span className="w-4 border-t-2 border-dashed border-slate-300" />
+          Current flow
+        </span>
       </div>
     </div>
   );

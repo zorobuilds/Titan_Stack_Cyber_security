@@ -1,11 +1,8 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { Html } from '@react-three/drei';
 
 export interface OrchestratorBotProps {
-  statusText?: string;
-  recordId?: string | number;
   isThreat?: boolean;
   isReady?: boolean;
   position?: [number, number, number];
@@ -13,8 +10,6 @@ export interface OrchestratorBotProps {
 }
 
 export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
-  statusText = 'Monitoring all agents • Coordinating decisions',
-  recordId = 12849,
   isThreat = false,
   isReady = true,
   position = [0, 0, 0],
@@ -369,26 +364,6 @@ export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
             <meshStandardMaterial color="#09152b" metalness={0.9} roughness={0.2} />
           </mesh>
         </group>
-
-        {/* =========================================================================
-            HOLOGRAPHIC GLASS CARD ANCHORED ABOVE THE ORCHESTRATOR (Matches Image 1)
-           ========================================================================= */}
-        <Html position={[0, 0.92, 0]} center distanceFactor={7.2}>
-          <div className="flex flex-col items-center select-none pointer-events-none">
-            <div className="px-3 py-2 rounded-xl bg-[#040e20]/90 border border-cyan-400/80 shadow-[0_0_25px_rgba(0,240,255,0.4)] backdrop-blur-md font-mono text-center min-w-[175px]">
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-black tracking-wider text-cyan-300">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-                <span>ORCHESTRATOR</span>
-              </div>
-              <div className="text-[9px] text-cyan-200/90 mt-0.5 font-semibold leading-tight">
-                {statusText}
-              </div>
-              <div className="text-[8px] text-slate-400 mt-0.5">
-                Record #{recordId} • Multi-Agent Pipeline
-              </div>
-            </div>
-          </div>
-        </Html>
       </group>
     </group>
   );

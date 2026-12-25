@@ -120,5 +120,5 @@ class EvidenceFusionAgent:
             final_class=final_class,
             evidence_status=evidence_status,
             rationale=rationale,
-            latency_ms=round(latency_ms, 2),
+            latency_ms=round(latency_ms, 5),
         )

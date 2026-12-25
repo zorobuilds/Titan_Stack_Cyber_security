@@ -22,6 +22,7 @@ from backend.app.config import (
     CLASSES,
     DATA_DIR,
     HIDDEN_CSV_PATH,
+    MAX_REPLAY_FLOWS,
     MAX_UPLOAD_BYTES,
     SAVED_MODELS_DIR,
     SUBMISSIONS_DIR,
@@ -99,8 +100,7 @@ app = FastAPI(
 # Enable CORS for frontend Vite dev server and production
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -187,14 +187,17 @@ def reset_agents_config(re_evaluate: bool = True) -> Dict[str, Any]:
 def get_current_dataset() -> Dict[str, Any]:
     orch = get_orchestrator()
     items = orch.replay_items if orch else []
-    allowed_count = sum(1 for item in items if item.action == "ALLOW")
     blocked_count = sum(1 for item in items if item.action == "BLOCK")
+    rate_limited_count = sum(1 for item in items if item.action == "RATE_LIMIT")
+    allowed_count = len(items) - blocked_count  # rate-limited and alert-only flows still pass
     return {
         "filename": current_dataset_info["filename"],
         "source": current_dataset_info["source"],
         "total_records": len(items),
         "allowed_count": allowed_count,
         "blocked_count": blocked_count,
+        "rate_limited_count": rate_limited_count,
+        "synthesized_metadata": current_dataset_info.get("synthesized_metadata", []),
         "policies_count": len(orch.agent5.policies) if orch else 0,
         "matched_features_count": current_dataset_info.get("matched_features_count", 0),
         "missing_features_count": current_dataset_info.get("missing_features_count", 78),
@@ -263,6 +266,7 @@ def load_sample_eval_dataset() -> Dict[str, Any]:
             "missing_features_count": audit_info["missing_features_count"],
             "match_ratio": audit_info["match_ratio"],
             "is_insufficient": audit_info["is_insufficient"],
+            "synthesized_metadata": audit_info["synthesized_metadata"],
         }
 
     return {
@@ -276,7 +280,7 @@ def load_sample_eval_dataset() -> Dict[str, Any]:
         "missing_features_count": audit_info["missing_features_count"],
         "match_ratio": audit_info["match_ratio"],
         "is_insufficient": audit_info["is_insufficient"],
-        "message": "Loaded 300 flows from CICIDS2017 validation partition.",
+        "message": "Loaded 300 flows from CICIDS2017 validation partition. This partition has no IP columns, so placeholder IPs are used: correlation and blocking results are not meaningful.",
     }
 
 
@@ -380,11 +384,25 @@ async def upload_new_dataset(file: UploadFile = File(...)) -> Dict[str, Any]:
                 )
             buffer.write(chunk)
 
+    # Parsing, inference, and replay are CPU-bound: keep them off the event loop so /ws/replay stays live
+    return await asyncio.to_thread(_ingest_uploaded_file, dest_path, safe_filename)
+
+
+def _ingest_uploaded_file(dest_path: Path, safe_filename: str) -> Dict[str, Any]:
+    global _orchestrator, current_dataset_info
+    upload_dir = dest_path.parent
     try:
-        if suffix == ".parquet":
+        if dest_path.suffix.lower() == ".parquet":
             raw_df = pl.read_parquet(dest_path)
         else:
-            raw_df = pl.read_csv(dest_path)
+            raw_df = pl.read_csv(dest_path, infer_schema_length=None)
+        if raw_df.is_empty():
+            raise HTTPException(status_code=400, detail="Dataset contains no rows; the current dataset was kept.")
+        if len(raw_df) > MAX_REPLAY_FLOWS:
+            raise HTTPException(
+                status_code=413,
+                detail=f"Dataset has {len(raw_df):,} flows; the interactive replay limit is {MAX_REPLAY_FLOWS:,}.",
+            )
 
         df, audit_info = sanitize_dataframe(raw_df)
 
@@ -403,6 +421,7 @@ async def upload_new_dataset(file: UploadFile = File(...)) -> Dict[str, Any]:
                 "missing_features_count": audit_info["missing_features_count"],
                 "match_ratio": audit_info["match_ratio"],
                 "is_insufficient": audit_info["is_insufficient"],
+                "synthesized_metadata": audit_info["synthesized_metadata"],
             }
 
         return {
@@ -416,7 +435,10 @@ async def upload_new_dataset(file: UploadFile = File(...)) -> Dict[str, Any]:
             "missing_features_count": audit_info["missing_features_count"],
             "match_ratio": audit_info["match_ratio"],
             "is_insufficient": audit_info["is_insufficient"],
-            "message": f"Successfully loaded and replayed {len(orch.replay_items)} flows from {safe_filename} ({audit_info['matched_features_count']}/78 features matched).",
+            "message": f"Successfully loaded and replayed {len(orch.replay_items)} flows from {safe_filename} ({audit_info['matched_features_count']}/78 features matched)."
+            + (" Source IPs were missing, so placeholders were used: correlation and blocking results are not meaningful."
+               if "source_ip" in audit_info["synthesized_metadata"] else ""),
+            "synthesized_metadata": audit_info["synthesized_metadata"],
         }
 
     except HTTPException:
@@ -431,7 +453,7 @@ def get_model_metrics() -> Dict[str, Any]:
     if summary_path.exists():
         summary = joblib.load(summary_path)
         return dict(summary)
-    return {"accuracy": 1.0, "macro_f1": 1.0, "classes": CLASSES}
+    raise HTTPException(status_code=404, detail="No evaluation summary found. Run backend/app/engine/trainer.py first.")
 
 
 @app.get("/api/submissions/download/{filename}")
@@ -440,7 +462,8 @@ def download_submission_file(filename: str):
     if filename not in allowed_files:
         raise HTTPException(status_code=400, detail="Invalid submission filename")
 
-    file_path = SUBMISSIONS_DIR / filename
+    orch = get_orchestrator()
+    file_path = (orch.export_dir if orch is not None else SUBMISSIONS_DIR) / filename
     if not file_path.exists():
         raise HTTPException(status_code=404, detail="File not found")
 
@@ -464,11 +487,25 @@ def _resolve_causal_item(record_id: Optional[str], max_seq: Optional[int]):
     if record_id:
         for it in causal_items:
             if it.record_id == record_id:
-                return it, len(causal_items)
+                # Without an explicit horizon, the requested flow itself is the horizon
+                return it, len(causal_items) if max_seq is not None else sum(c.seq <= it.seq for c in causal_items)
         raise HTTPException(status_code=404, detail=f"Record '{record_id}' not found within causal horizon")
     # Default to most recent suspicious flow within causal horizon, or last causal flow
     flagged = [it for it in causal_items if it.agent3 and it.agent3.final_class != "BENIGN"]
     return (flagged[-1] if flagged else causal_items[-1]), len(causal_items)
+
+
+def _prior_offenses(item: Any) -> int:
+    """Policies already raised against this source before this flow (never counts future policies)."""
+    orch = get_orchestrator()
+    if orch is None or item is None:
+        return 0
+    activation_seq = orch.agent5.record_id_to_seq
+    return sum(
+        1
+        for p in orch.agent5.policies
+        if p.scope_value == item.source_ip and activation_seq.get(p.activated_after_record_id, item.seq) < item.seq
+    )
 
 
 @app.post("/api/copilot/analyze")
@@ -478,20 +515,25 @@ def analyze_with_copilot(req: CopilotQueryRequest) -> Dict[str, Any]:
     """
     item, causal_count = _resolve_causal_item(req.record_id, req.max_seq)
     if req.question:
-        return _copilot.answer_analyst_query(req.question, item, causal_count)
+        return _copilot.answer_analyst_query(req.question, item, causal_count, _prior_offenses(item))
     if item is None:
         raise HTTPException(status_code=404, detail="No flows available in causal horizon")
-    offenses = 0
-    orch = get_orchestrator()
-    if orch is not None:
-        offenses = sum(1 for p in orch.agent5.policies if p.scope_value == item.source_ip)
-    incident = _copilot.analyze_incident(item, prior_offenses=offenses)
+    incident = _copilot.analyze_incident(item, prior_offenses=_prior_offenses(item))
     return {
         "record_id": item.record_id,
         "seq": item.seq,
         "causal_horizon_count": causal_count,
         "incident": incident.model_dump(),
     }
+
+
+async def _receive_command(websocket: WebSocket) -> Optional[Dict[str, Any]]:
+    """Read one client command; returns None for anything that is not a JSON object."""
+    try:
+        msg = await websocket.receive_json()
+    except (ValueError, KeyError):
+        return None
+    return msg if isinstance(msg, dict) else None
 
 
 @app.websocket("/ws/copilot")
@@ -504,7 +546,10 @@ async def websocket_copilot_stream(websocket: WebSocket):
     await websocket.accept()
     try:
         while True:
-            msg = await websocket.receive_json()
+            msg = await _receive_command(websocket)
+            if msg is None:
+                await websocket.send_json({"type": "COPILOT_ERROR", "detail": "Expected a JSON object"})
+                continue
             action = msg.get("command", "ask")
             rec_id = msg.get("record_id")
             max_seq = msg.get("max_seq")
@@ -513,9 +558,12 @@ async def websocket_copilot_stream(websocket: WebSocket):
             except HTTPException as exc:
                 await websocket.send_json({"type": "COPILOT_ERROR", "detail": exc.detail})
                 continue
+            except (TypeError, ValueError):
+                await websocket.send_json({"type": "COPILOT_ERROR", "detail": "max_seq must be an integer"})
+                continue
 
             if action == "analyze_record" and item is not None:
-                incident = await asyncio.to_thread(_copilot.analyze_incident, item)
+                incident = await asyncio.to_thread(_copilot.analyze_incident, item, _prior_offenses(item))
                 await websocket.send_json({
                     "type": "INCIDENT_BRIEF",
                     "record_id": item.record_id,
@@ -524,7 +572,9 @@ async def websocket_copilot_stream(websocket: WebSocket):
                 })
             else:
                 question = str(msg.get("question", "Summarize current threat posture."))
-                reply = await asyncio.to_thread(_copilot.answer_analyst_query, question, item, causal_count)
+                reply = await asyncio.to_thread(
+                    _copilot.answer_analyst_query, question, item, causal_count, _prior_offenses(item)
+                )
                 await websocket.send_json({
                     "type": "COPILOT_REPLY",
                     **reply,
@@ -570,9 +620,12 @@ async def websocket_replay_stream(websocket: WebSocket):
             items = orch.replay_items if orch else []
             try:
                 msg = await asyncio.wait_for(
-                    websocket.receive_json(),
+                    _receive_command(websocket),
                     timeout=playback_state["delay_seconds"] if playback_state["running"] else None,
                 )
+                if msg is None:
+                    await websocket.send_json({"type": "ERROR", "detail": "Expected a JSON object"})
+                    continue
                 cmd = msg.get("command")
                 if cmd == "start":
                     playback_state["running"] = True
@@ -603,6 +656,9 @@ async def websocket_replay_stream(websocket: WebSocket):
                         playback_state["current_idx"] = 0
             except asyncio.TimeoutError:
                 pass
+            except (TypeError, ValueError, OverflowError):
+                await websocket.send_json({"type": "ERROR", "detail": "Invalid command value"})
+                continue
 
             if playback_state["running"]:
                 if playback_state["current_idx"] < len(items):
@@ -620,24 +676,6 @@ async def websocket_replay_stream(websocket: WebSocket):
 
     except WebSocketDisconnect:
         pass
-
-
-@app.get("/api/firewall/status")
-def get_firewall_and_ingress_status() -> Dict[str, Any]:
-    return {
-        "ingress": _live_ingress.status(),
-        "firewall_enforce": _firewall_enforcer.enforce,
-        "recent_audit": _firewall_enforcer.audit_log[-20:],
-    }
-
-
-@app.post("/api/firewall/dry-run")
-def dry_run_firewall_rule(target: str, action: str = "BLOCK", timeout_seconds: int = 300) -> Dict[str, Any]:
-    """Validate and dry-run an nftables rule through Agent 7's allowlist & IP/CIDR parser."""
-    try:
-        return _firewall_enforcer.apply_ip_rule(target, action=action, timeout_seconds=timeout_seconds)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 # Serve compiled frontend static files if present

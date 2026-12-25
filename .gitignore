@@ -28,6 +28,8 @@ Thumbs.db
 
 # Temporary scratch & upload files (keep official datasets only)
 data/uploads/*.csv
+data/uploads/*.parquet
+backend/submissions/session/
 !data/uploads/.gitkeep
 
 # Exclude presentation binaries, workspaces, assets, Office lock files, and local agent rules
@@ -36,3 +38,6 @@ data/uploads/*.csv
 .agents/
 projects/
 presentation_assets/
+backend/saved_models/mlx_data/
+backend/saved_models/mlx_adapters/
+backend/saved_models/fused_hf/

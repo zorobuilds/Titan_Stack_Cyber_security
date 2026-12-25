@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { ReplayFlowItem } from '../types';
+import { protocolName } from '../lib/format';
 
 interface FlowDetailsWidgetProps {
   currentFlow: ReplayFlowItem | null;
@@ -8,12 +9,25 @@ interface FlowDetailsWidgetProps {
 export const FlowDetailsWidget: React.FC<FlowDetailsWidgetProps> = ({ currentFlow }) => {
   const [activeTab, setActiveTab] = useState<'features' | 'raw' | 'agent' | 'policy'>('features');
   const f = currentFlow?.features;
+  const num = (name: string, digits = 0) =>
+    (f?.[name] ?? 0).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const rows: [string, string][] = [
+    ['Flow duration', `${((f?.['Flow Duration'] ?? 0) / 1_000_000).toFixed(2)} s`],
+    ['Forward packets', num('Total Fwd Packets')],
+    ['Backward packets', num('Total Backward Packets')],
+    ['Bytes per second', num('Flow Bytes/s', 1)],
+    ['Mean forward packet length', num('Fwd Packet Length Mean', 1)],
+    ['Mean backward packet length', num('Bwd Packet Length Mean', 1)],
+    ['SYN flags', num('SYN Flag Count')],
+    ['ACK flags', num('ACK Flag Count')],
+    ['Protocol', protocolName(currentFlow?.protocol)],
+  ];
 
   return (
-    <div className="rounded-xl cyber-panel p-3.5 shadow-lg border border-cyan-500/20 flex flex-col justify-between h-[210px]">
+    <div className="rounded-xl cyber-panel p-3 shadow-lg border border-cyan-500/20 flex flex-col h-[184px] min-w-0">
       {/* Header with Tab Navigation */}
-      <div className="flex items-center justify-between mb-2 border-b border-cyan-500/10 pb-1.5">
-        <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+      <div className="flex items-center justify-between gap-2 mb-2 border-b whitespace-nowrap border-cyan-500/10 pb-1.5">
+        <span className="text-[11px] font-bold text-white uppercase tracking-wider font-mono">
           Flow Details
         </span>
 
@@ -22,59 +36,29 @@ export const FlowDetailsWidget: React.FC<FlowDetailsWidgetProps> = ({ currentFlo
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-2.5 py-0.5 rounded text-[10px] font-mono capitalize transition-colors ${
+              className={`px-2 py-0.5 rounded text-[10px] font-mono capitalize transition-colors ${
                 activeTab === tab
                   ? 'bg-cyan-500/25 border border-cyan-400/50 text-cyan-300 font-bold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              {tab === 'agent' ? 'Agent Output' : tab}
+              {tab}
             </button>
           ))}
         </div>
       </div>
 
       {/* Content Body */}
-      <div className="h-44 overflow-y-auto scrollbar-thin text-xs font-mono pr-1">
+      <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin text-xs font-mono pr-1">
         {activeTab === 'features' && f && (
-          <div className="space-y-1.5">
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">Flow Duration</span>
-              <span className="text-cyan-300 font-semibold">{(f['Flow Duration'] / 1_000_000).toFixed(2)} s</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">Total Fwd Packets</span>
-              <span className="text-slate-200">{f['Total Fwd Packets']}</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">Total Backward Packets</span>
-              <span className="text-slate-200">{f['Total Backward Packets']}</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">Flow Bytes/s</span>
-              <span className="text-slate-200">{f['Flow Bytes/s'].toFixed(1)}</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">Fwd Packet Length Mean</span>
-              <span className="text-slate-200">{f['Fwd Packet Length Mean'].toFixed(1)}</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">Bwd Packet Length Mean</span>
-              <span className="text-slate-200">{f['Bwd Packet Length Mean'].toFixed(1)}</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">SYN Flag Count</span>
-              <span className="text-slate-200">{f['SYN Flag Count']}</span>
-            </div>
-            <div className="flex justify-between py-0.5 border-b border-slate-800/40">
-              <span className="text-slate-400">ACK Flag Count</span>
-              <span className="text-slate-200">{f['ACK Flag Count']}</span>
-            </div>
-            <div className="flex justify-between py-0.5">
-              <span className="text-slate-400">Protocol</span>
-              <span className="text-cyan-300 font-bold">{currentFlow?.protocol === 6 ? 'TCP' : 'UDP'}</span>
-            </div>
-          </div>
+          <dl>
+            {rows.map(([label, value]) => (
+              <div key={label} className="flex justify-between py-1 border-b border-slate-800/40 last:border-0">
+                <dt className="text-slate-400">{label}</dt>
+                <dd className="text-slate-200">{value}</dd>
+              </div>
+            ))}
+          </dl>
         )}
 
         {activeTab === 'raw' && currentFlow && (
@@ -91,11 +75,11 @@ export const FlowDetailsWidget: React.FC<FlowDetailsWidgetProps> = ({ currentFlo
             </div>
             {currentFlow.agent2?.top_features && (
               <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/20">
-                <span className="text-emerald-400 font-bold">A2 Top Deviance Features:</span>
+                <span className="text-emerald-400 font-bold">A2 largest deviations:</span>
                 <ul className="list-disc list-inside text-slate-300 text-[11px] mt-0.5">
                   {currentFlow.agent2.top_features.map((tf, i) => (
                     <li key={i}>
-                      {tf.feature_name}: val={tf.value} (z-score: {tf.deviation_score})
+                      {tf.feature_name}: {tf.value.toLocaleString('en-US', { maximumFractionDigits: 2 })} (z-score {tf.deviation_score})
                     </li>
                   ))}
                 </ul>

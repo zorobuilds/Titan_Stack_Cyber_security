@@ -10,6 +10,9 @@ import numpy as np
 import polars as pl
 
 from backend.app.config import (
+    AGENT_CONFIG,
+    DEFAULT_AGENT_CONFIG,
+    SESSION_EXPORT_DIR,
     HIDDEN_CSV_PATH,
     HIDDEN_METADATA_COLS,
     SUBMISSIONS_DIR,
@@ -46,6 +49,7 @@ class ReplayOrchestrator:
     def __init__(self, hidden_csv_path: Path = HIDDEN_CSV_PATH, audit_info: Optional[Dict[str, Any]] = None):
         self.csv_path = hidden_csv_path
         self.audit_info = audit_info
+        self.export_dir = SUBMISSIONS_DIR
         self.df_hidden: Optional[pl.DataFrame] = None
         
         # Instantiate agents
@@ -65,7 +69,8 @@ class ReplayOrchestrator:
         if not self.csv_path.exists():
             raise FileNotFoundError(f"Hidden records CSV not found at {self.csv_path}")
 
-        raw_df = pl.read_csv(self.csv_path)
+        # Scan the whole file for dtypes: a column that starts with integers may contain floats later.
+        raw_df = pl.read_csv(self.csv_path, infer_schema_length=None, schema_overrides={"record_id": pl.Utf8})
         if self.audit_info is None:
             self.df_hidden, self.audit_info = sanitize_dataframe(raw_df)
         else:
@@ -88,11 +93,13 @@ class ReplayOrchestrator:
         # Reset stateful agents
         self.agent4.reset()
         self.agent5.reset()
-        self.replay_items.clear()
+        # Build into a new list and swap at the end so concurrent readers never see a half-built replay
+        items: List[ReplayFlowItem] = []
 
         meta_rows = self.df_hidden.select(HIDDEN_METADATA_COLS).to_dicts()
         total_records = len(meta_rows)
         blocked_count = 0
+        rate_limited_count = 0
         allowed_count = 0
 
         print(f"Starting Replay across {total_records} official hidden flows in chronological order...")
@@ -109,7 +116,7 @@ class ReplayOrchestrator:
                     predicted_class="UNMAPPED / insufficient data",
                     confidence=0.0,
                     probabilities={c: 0.0 for c in CLASSES},
-                    latency_ms=0.1,
+                    latency_ms=0.0,
                 )
                 for _ in range(total_records)
             ]
@@ -118,7 +125,7 @@ class ReplayOrchestrator:
                     anomaly_score=0.0,
                     is_anomaly=False,
                     top_features=[],
-                    latency_ms=0.1,
+                    latency_ms=0.0,
                 )
                 for _ in range(total_records)
             ]
@@ -129,7 +136,7 @@ class ReplayOrchestrator:
                     is_zero_day_candidate=False,
                     drift_psi=0.0,
                     drift_detected=False,
-                    latency_ms=0.1,
+                    latency_ms=0.0,
                 )
                 for _ in range(total_records)
             ]
@@ -137,6 +144,10 @@ class ReplayOrchestrator:
             a1_batch = self.agent1.predict_batch(X_matrix)
             a2_batch = self.agent2.evaluate_batch(X_matrix)
             a6_batch = self.agent6.evaluate_batch(X_matrix)
+
+        is_production = get_system_mode() == "production"
+        guard_active = is_production and bool(AGENT_CONFIG.get("enable_allowlist_guard", True))
+        proposed_action = str(AGENT_CONFIG.get("policy_action", "BLOCK")) if is_production else "BLOCK"
 
         for idx, row in enumerate(meta_rows):
             record_id = str(row["record_id"])
@@ -154,6 +165,9 @@ class ReplayOrchestrator:
 
             # --- STEP 1: APPLY ACTIVE DEFENSE POLICIES BEFORE ANALYZING (STRICT CAUSALITY) ---
             action, applied_policy_id = self.agent5.check_active_policies(record_id, seq, source_ip)
+            if action == "BLOCK" and guard_active and self.agent7.is_allowlisted(source_ip):
+                # A /24 rule raised by a neighbour must not cut off an allowlisted host in that subnet
+                action, applied_policy_id = "ALLOW", ""
 
             # Per Summit requirements:
             # All hidden records must be classified for classification.csv (even if blocked during replay)
@@ -166,7 +180,7 @@ class ReplayOrchestrator:
                     final_class="UNMAPPED / insufficient data",
                     evidence_status="UNCERTAIN",
                     rationale=f"Insufficient flow features mapped ({matched_c}/78 matched). Cannot reliably classify flow.",
-                    latency_ms=0.1,
+                    latency_ms=0.0,
                 )
             else:
                 a6_score = a6_res.reconstruction_score if get_system_mode() == "production" else None
@@ -204,6 +218,7 @@ class ReplayOrchestrator:
                 )
             else:
                 allowed_count += 1
+                rate_limited_count += action == "RATE_LIMIT"
                 # --- STEP 2: ANALYZE ALLOWED FLOW WITH CORRELATION AND ADAPTIVE DEFENSE ---
                 a4_res = self.agent4.correlate(
                     record_id=record_id,
@@ -223,7 +238,7 @@ class ReplayOrchestrator:
                     source_ip=source_ip,
                     destination_ip=destination_ip,
                     destination_port=destination_port,
-                    proposed_action="BLOCK",
+                    proposed_action=proposed_action,
                 )
 
                 a5_res = self.agent5.evaluate_and_respond(
@@ -258,8 +273,9 @@ class ReplayOrchestrator:
                 agent6=a6_res,
                 agent7=a7_res,
             )
-            self.replay_items.append(item)
+            items.append(item)
 
+        self.replay_items = items
         total_time = time.perf_counter() - t_start
         print(f"Replay complete in {total_time:.3f}s: {allowed_count} Allowed, {blocked_count} Blocked, {len(self.agent5.policies)} Policies Created.")
 
@@ -270,21 +286,30 @@ class ReplayOrchestrator:
             "total_records": total_records,
             "allowed_count": allowed_count,
             "blocked_count": blocked_count,
+            "rate_limited_count": rate_limited_count,
             "policies_count": len(self.agent5.policies),
             "total_time_seconds": total_time,
         }
 
+    def is_official_run(self) -> bool:
+        official_config = {**DEFAULT_AGENT_CONFIG, "system_mode": "competition"}
+        return Path(self.csv_path).resolve() == HIDDEN_CSV_PATH.resolve() and dict(AGENT_CONFIG) == official_config
+
     def export_submission_files(self) -> Dict[str, Path]:
         """
         Generate classification.csv, policy.csv, policies.csv, and replay.csv.
+        Only the official dataset under default competition settings writes to SUBMISSIONS_DIR.
+        Uploads, samples, and tuned or production runs go to SESSION_EXPORT_DIR.
         """
-        SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
+        out_dir = SUBMISSIONS_DIR if self.is_official_run() else SESSION_EXPORT_DIR
+        out_dir.mkdir(parents=True, exist_ok=True)
+        self.export_dir = out_dir
         
         # 1. classification.csv
         # Columns: record_id, predicted_class, anomaly_score, evidence_status
-        cls_path = SUBMISSIONS_DIR / "classification.csv"
+        cls_path = out_dir / "classification.csv"
         with open(cls_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
+            writer = csv.writer(f, lineterminator="\n")
             writer.writerow(["record_id", "predicted_class", "anomaly_score", "evidence_status"])
             for item in self.replay_items:
                 writer.writerow([
@@ -308,11 +333,11 @@ class ReplayOrchestrator:
             for pol in self.agent5.policies
         ]
 
-        pol_path = SUBMISSIONS_DIR / "policy.csv"
-        pols_path = SUBMISSIONS_DIR / "policies.csv"
+        pol_path = out_dir / "policy.csv"
+        pols_path = out_dir / "policies.csv"
         for p in [pol_path, pols_path]:
             with open(p, "w", newline="", encoding="utf-8") as f:
-                writer = csv.writer(f)
+                writer = csv.writer(f, lineterminator="\n")
                 writer.writerow([
                     "policy_id",
                     "activated_after_record_id",
@@ -325,9 +350,9 @@ class ReplayOrchestrator:
 
         # 3. replay.csv
         # Columns: record_id, action, applied_policy_id
-        rep_path = SUBMISSIONS_DIR / "replay.csv"
+        rep_path = out_dir / "replay.csv"
         with open(rep_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f)
+            writer = csv.writer(f, lineterminator="\n")
             writer.writerow(["record_id", "action", "applied_policy_id"])
             for item in self.replay_items:
                 writer.writerow([
@@ -336,7 +361,7 @@ class ReplayOrchestrator:
                     item.applied_policy_id,
                 ])
 
-        print(f"Exported all submission files to {SUBMISSIONS_DIR}")
+        print(f"Exported all submission files to {out_dir}")
         return {
             "classification": cls_path,
             "policy": pol_path,

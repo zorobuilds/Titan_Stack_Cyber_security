@@ -18,6 +18,8 @@ HIDDEN_CSV_PATH = DATA_DIR / "hidden" / "Cyber" / "hidden" / "records.csv"
 
 SAVED_MODELS_DIR = BASE_DIR / "backend" / "saved_models"
 SUBMISSIONS_DIR = BASE_DIR / "backend" / "submissions"
+# Exports from uploads, samples, and tuned/production runs (never overwrites the official files)
+SESSION_EXPORT_DIR = SUBMISSIONS_DIR / "session"
 
 SAVED_MODELS_DIR.mkdir(parents=True, exist_ok=True)
 SUBMISSIONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -33,6 +35,7 @@ if SYSTEM_MODE not in VALID_SYSTEM_MODES:
 # Upload safety limits
 ALLOWED_UPLOAD_EXTENSIONS = {".csv", ".parquet"}
 MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MB
+MAX_REPLAY_FLOWS = 20_000  # every flow is held in memory and listed in the browser
 
 # 5 Benchmark classes
 CLASSES: List[str] = ["BENIGN", "BRUTE_FORCE", "DOS", "DDOS", "PORT_SCAN"]
@@ -106,14 +109,14 @@ def get_system_mode() -> str:
 
 def update_agent_config(updates: Dict[str, Any]) -> Dict[str, Any]:
     """Validate and apply runtime updates to AGENT_CONFIG."""
+    # Validate before mutating anything so a rejected update leaves the config untouched
+    if "system_mode" in updates and str(updates["system_mode"]).lower() not in VALID_SYSTEM_MODES:
+        raise ValueError(f"Invalid system_mode '{updates['system_mode']}'. Must be one of {VALID_SYSTEM_MODES}.")
     for key, value in updates.items():
         if key not in DEFAULT_AGENT_CONFIG:
             continue
         if key == "system_mode":
-            mode = str(value).lower()
-            if mode not in VALID_SYSTEM_MODES:
-                raise ValueError(f"Invalid system_mode '{value}'. Must be one of {VALID_SYSTEM_MODES}.")
-            AGENT_CONFIG[key] = mode
+            AGENT_CONFIG[key] = str(value).lower()
         else:
             AGENT_CONFIG[key] = value
     return dict(AGENT_CONFIG)

@@ -143,7 +143,7 @@ class ZeroDayDriftAgent:
             norm_scores[i] = float(np.clip((mse_vals[i] - eff_p50) / span, 0.0, 1.0))
 
         total_ms = (time.perf_counter() - t0) * 1000.0
-        per_flow_ms = round(max(total_ms / len(X), 0.01), 3)
+        per_flow_ms = round(total_ms / len(X), 5)
 
         results: List[Agent6Result] = []
         for i in range(len(X)):

@@ -4,13 +4,12 @@ import { MultiBotDeck } from './3d/MultiBotDeck';
 
 interface OrbitDeckProps {
   currentFlow: ReplayFlowItem | null;
-  isReplayRunning: boolean;
 }
 
-export const OrbitDeck: React.FC<OrbitDeckProps> = ({ currentFlow, isReplayRunning }) => {
+export const OrbitDeck: React.FC<OrbitDeckProps> = ({ currentFlow }) => {
   return (
-    <div className="relative w-full">
-      <MultiBotDeck currentFlow={currentFlow} isReplayRunning={isReplayRunning} />
+    <div className="h-full w-full">
+      <MultiBotDeck currentFlow={currentFlow} />
     </div>
   );
 };

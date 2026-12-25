@@ -5,6 +5,7 @@ and package into a 100% air-gapped Q4_K_M GGUF + Ollama Modelfile + SHA-256 chec
 """
 import argparse
 import hashlib
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -28,6 +29,20 @@ def write_sha256(file_path: Path) -> Path:
     return sha_path
 
 
+def stage_mlx_dataset(dataset_dir: Path, staged_dir: Path) -> Path:
+    """mlx_lm only reads files named train.jsonl / valid.jsonl, so stage ours under those names."""
+    staged_dir.mkdir(parents=True, exist_ok=True)
+    for src_name, dst_name in (
+        ("cybersentinel_llama_train.jsonl", "train.jsonl"),
+        ("cybersentinel_llama_val.jsonl", "valid.jsonl"),
+    ):
+        src = dataset_dir / src_name
+        if not src.exists():
+            raise FileNotFoundError(f"{src} not found. Run backend/ml/build_llama_dataset.py first.")
+        shutil.copyfile(src, staged_dir / dst_name)
+    return staged_dir
+
+
 def run_mac_mlx(dataset_dir: Path, output_dir: Path, base_model: str, iters: int) -> None:
     """Fine-tune Llama-3.2-3B-Instruct using Apple Silicon MLX LoRA and export fused weights."""
     adapter_dir = output_dir / "mlx_adapters"
@@ -35,24 +50,27 @@ def run_mac_mlx(dataset_dir: Path, output_dir: Path, base_model: str, iters: int
     adapter_dir.mkdir(parents=True, exist_ok=True)
     fused_dir.mkdir(parents=True, exist_ok=True)
 
+    data_dir = stage_mlx_dataset(dataset_dir, output_dir / "mlx_data")
+
     train_cmd = [
-        sys.executable, "-m", "mlx_lm.lora",
+        sys.executable, "-m", "mlx_lm", "lora",
         "--model", base_model,
         "--train",
-        "--data", str(dataset_dir),
+        "--data", str(data_dir),
         "--iters", str(iters),
         "--batch-size", "4",
-        "--lora-layers", "16",
+        "--num-layers", "16",
         "--adapter-path", str(adapter_dir),
     ]
     print("Running Apple Silicon MLX QLoRA:", " ".join(train_cmd))
     subprocess.run(train_cmd, check=True)
 
     fuse_cmd = [
-        sys.executable, "-m", "mlx_lm.fuse",
+        sys.executable, "-m", "mlx_lm", "fuse",
         "--model", base_model,
         "--adapter-path", str(adapter_dir),
         "--save-path", str(fused_dir),
+        "--dequantize",  # llama.cpp cannot convert MLX-quantized weights
     ]
     print("Fusing LoRA adapter into base model:", " ".join(fuse_cmd))
     subprocess.run(fuse_cmd, check=True)
@@ -74,6 +92,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     gguf_file = args.output_dir / "cybersentinel-llama-3.2-3b-q4_k_m.gguf"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     if args.backend == "mlx":
         run_mac_mlx(args.dataset_dir, args.output_dir, args.base_model, args.iters)
     write_ollama_modelfile(gguf_file, args.output_dir / "Modelfile")

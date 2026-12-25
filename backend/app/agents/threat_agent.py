@@ -52,7 +52,7 @@ class ThreatDetectionAgent:
         probs_batch = self.model.predict_proba(X_clean)
         pred_indices = np.argmax(probs_batch, axis=1)
         total_ms = (time.perf_counter() - t0) * 1000.0
-        per_flow_ms = round(max(total_ms / len(X_clean), 0.01), 3)
+        per_flow_ms = round(total_ms / len(X_clean), 5)
 
         results: List[Agent1Result] = []
         for i in range(len(X_clean)):
@@ -75,5 +75,5 @@ class ThreatDetectionAgent:
         t0 = time.perf_counter()
         X = self._to_matrix(flow_features)
         res = self.predict_batch(X)[0]
-        res.latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        res.latency_ms = round((time.perf_counter() - t0) * 1000.0, 4)
         return res
