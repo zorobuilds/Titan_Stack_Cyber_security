@@ -45,7 +45,7 @@ export const ThreatIntelligenceGraph: React.FC<ThreatGraphProps> = ({ currentFlo
       <div className="flex items-center justify-between gap-2 border-b border-cyan-500/10 pb-1.5 whitespace-nowrap">
         <div className="flex items-center gap-2 min-w-0">
           <Network className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-          <span className="text-[11px] font-bold text-white uppercase tracking-wider truncate">Threat Graph</span>
+          <span className="text-[11px] font-bold text-white uppercase tracking-wider truncate">Target Peers</span>
         </div>
         <span className="text-[10px] text-slate-400">
           {sources.size} source{sources.size === 1 ? '' : 's'} → target

@@ -70,12 +70,12 @@ export const FlowDetailsWidget: React.FC<FlowDetailsWidgetProps> = ({ currentFlo
         {activeTab === 'agent' && currentFlow && (
           <div className="space-y-2 text-xs">
             <div className="p-2 rounded bg-cyan-950/40 border border-cyan-500/20">
-              <span className="text-cyan-400 font-bold">A3 Fusion Rationale:</span>
+              <span className="text-cyan-400 font-bold">Fusion note:</span>
               <p className="text-slate-300 text-[11px] mt-0.5">{currentFlow.agent3?.rationale}</p>
             </div>
             {currentFlow.agent2?.top_features && (
               <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/20">
-                <span className="text-emerald-400 font-bold">A2 largest deviations:</span>
+                <span className="text-emerald-400 font-bold">Top deviations:</span>
                 <ul className="list-disc list-inside text-slate-300 text-[11px] mt-0.5">
                   {currentFlow.agent2.top_features.map((tf, i) => (
                     <li key={i}>
@@ -91,14 +91,14 @@ export const FlowDetailsWidget: React.FC<FlowDetailsWidgetProps> = ({ currentFlo
         {activeTab === 'policy' && currentFlow && (
           <div className="space-y-2 text-xs">
             <div className="p-2 rounded bg-[#0b1428] border border-cyan-500/20">
-              <div className="text-slate-400 text-[11px]">Replay Action:</div>
+              <div className="text-slate-400 text-[11px]">Action:</div>
               <div className={`text-sm font-bold ${currentFlow.action === 'BLOCK' ? 'text-rose-400' : 'text-emerald-400'}`}>
                 {currentFlow.action} {currentFlow.applied_policy_id ? `(${currentFlow.applied_policy_id})` : ''}
               </div>
             </div>
             {currentFlow.agent5?.policy && (
               <div className="p-2 rounded bg-amber-950/40 border border-amber-500/30">
-                <div className="text-amber-400 font-bold text-[11px]">Policy Generated:</div>
+                <div className="text-amber-400 font-bold text-[11px]">Rule created:</div>
                 <div className="text-slate-300 text-[11px]">
                   ID: {currentFlow.agent5.policy.policy_id} | Scope: {currentFlow.agent5.policy.scope_type} ({currentFlow.agent5.policy.scope_value})
                   <br />

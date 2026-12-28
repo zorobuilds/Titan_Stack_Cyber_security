@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
             CyberSentinel <span className="text-cyan-400 font-sans">X</span>
           </div>
           <p className="hidden 2xl:block text-[11px] text-slate-400 font-medium tracking-tight">
-            Multi-Agent Network Intrusion Detection &amp; Adaptive Defense
+            Network intrusion replay &amp; rule engine
           </p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({
           className={`${actionClass} bg-cyan-500/15 hover:bg-cyan-500/25 border-cyan-400/40 text-cyan-300`}
           title="Download the CSV exports for this run"
         >
-          <Download className="w-3.5 h-3.5" /> Submissions
+          <Download className="w-3.5 h-3.5" /> Exports
         </button>
 
         <div className="flex items-center gap-2 pl-3 ml-1 border-l border-cyan-500/20 whitespace-nowrap">

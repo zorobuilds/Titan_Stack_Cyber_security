@@ -155,7 +155,7 @@ export const LiveReplayWidget: React.FC<LiveReplayWidgetProps> = ({
         className="w-full mt-2.5 py-1.5 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
       >
         <Upload className="w-3.5 h-3.5" />
-        Upload dataset (.csv / .parquet)
+        Load CSV / Parquet
       </button>
     </div>
   );

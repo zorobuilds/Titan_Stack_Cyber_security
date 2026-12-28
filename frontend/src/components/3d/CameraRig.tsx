@@ -11,13 +11,13 @@ interface CameraRigProps {
   onUserMove: () => void;
 }
 
-const TARGET: [number, number, number] = [0, 1.12, 0.3];
-const HEIGHT = 2.9;
-/** Half-width of the bot line-up, with a little margin */
-const HALF_WIDTH = 3.45;
-const DRIFT_RADIANS = 0.2;
+const TARGET: [number, number, number] = [0, 1.05, -0.25];
+const HEIGHT = 5.45;
+/** Half-width of the huge glowing outer perimeter ring (R=5.85) with margin */
+const HALF_WIDTH = 6.55;
+const DRIFT_RADIANS = 0.14;
 
-/** Keeps all six bots in frame at any aspect ratio, and sways gently around the front view. */
+/** Keeps all 8 workstations + central orchestrator framed cleanly at any aspect ratio. */
 export const CameraRig: React.FC<CameraRigProps> = ({ enabled, drift, resetKey, onUserMove }) => {
   const controls = useRef<OrbitControlsImpl | null>(null);
   const phase = useRef(0);
@@ -25,9 +25,11 @@ export const CameraRig: React.FC<CameraRigProps> = ({ enabled, drift, resetKey, 
   const aspect = size.width / Math.max(1, size.height);
 
   useEffect(() => {
-    const vFov = (43 * Math.PI) / 180;
+    const vFov = (42 * Math.PI) / 180;
     const forWidth = HALF_WIDTH / (Math.tan(vFov / 2) * aspect);
-    const distance = Math.min(13, Math.max(6.6, forWidth + 1.2));
+    // Keep camera strictly inside the R=12.4 enclosed 360° room wall on any orbit angle
+    // (nearest wall-mounted display/airlock sits at r ~11.8).
+    const distance = Math.min(10.0, Math.max(8.6, forWidth));
     camera.position.set(0, HEIGHT, distance);
     phase.current = 0;
     controls.current?.target.set(...TARGET);
@@ -36,7 +38,7 @@ export const CameraRig: React.FC<CameraRigProps> = ({ enabled, drift, resetKey, 
 
   useFrame((_, delta) => {
     if (!drift || !controls.current) return;
-    phase.current += Math.min(delta, 0.1) * 0.25;
+    phase.current += Math.min(delta, 0.1) * 0.2;
     controls.current.setAzimuthalAngle(DRIFT_RADIANS * Math.sin(phase.current));
   });
 
@@ -47,13 +49,13 @@ export const CameraRig: React.FC<CameraRigProps> = ({ enabled, drift, resetKey, 
       enableDamping
       dampingFactor={0.06}
       enablePan={false}
-      minDistance={3}
-      maxDistance={14}
+      minDistance={5}
+      maxDistance={10.2}
       zoomSpeed={0.9}
-      minPolarAngle={Math.PI / 6}
-      maxPolarAngle={Math.PI / 2.05}
-      minAzimuthAngle={-Math.PI / 2}
-      maxAzimuthAngle={Math.PI / 2}
+      minPolarAngle={Math.PI / 8}
+      maxPolarAngle={Math.PI / 2.08}
+      minAzimuthAngle={-Math.PI}
+      maxAzimuthAngle={Math.PI}
       target={TARGET}
       onStart={onUserMove}
     />
