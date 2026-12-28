@@ -5,6 +5,9 @@ import * as THREE from 'three';
 export interface OrchestratorBotProps {
   isThreat?: boolean;
   isReady?: boolean;
+  /** Optional target yaw angle (radians) so the orchestrator turns toward the busy/alert agent */
+  focusYaw?: number;
+  reducedMotion?: boolean;
   position?: [number, number, number];
   rotation?: [number, number, number];
 }
@@ -12,6 +15,8 @@ export interface OrchestratorBotProps {
 export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
   isThreat = false,
   isReady = true,
+  focusYaw = 0,
+  reducedMotion = false,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
 }) => {
@@ -20,46 +25,57 @@ export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
   const ring1Ref = useRef<THREE.Group>(null);
   const ring2Ref = useRef<THREE.Group>(null);
   const coneRef = useRef<THREE.Mesh>(null);
-  const coreLightRef = useRef<THREE.PointLight>(null);
 
-  const glowColor = isThreat ? '#f43f5e' : '#00f0ff';
+  // Calm sapphire-azure (#0ea5e9) hero glow when normal (distinct from all 8 agents:
+  // A1 lime, A2 emerald, A3 violet, A4 gold, A5 pink, A6 indigo, A7 orange, A8 orchid);
+  // deep crimson (#dc2626) on threat.
+  const glowColor = isThreat ? '#dc2626' : '#0ea5e9';
 
-  useFrame((state) => {
+  useFrame((state, rawDelta) => {
+    const dt = Math.min(rawDelta, 0.05);
     const t = state.clock.getElapsedTime();
+    const motion = reducedMotion ? 0 : 1;
 
     // Floating levitation bobbing (larger commanding presence elevated above agents)
     if (groupRef.current) {
-      groupRef.current.position.y = 2.15 + Math.sin(t * 1.8) * 0.04;
+      groupRef.current.position.y = 2.08 + Math.sin(t * 1.8) * 0.04 * motion;
+      groupRef.current.rotation.y = THREE.MathUtils.lerp(
+        groupRef.current.rotation.y,
+        focusYaw * 0.45,
+        reducedMotion ? 1 : Math.min(1, dt * 4.0),
+      );
     }
 
-    // Expressive head movement
+    // Expressive head movement turning toward active/alert agent
     if (headRef.current) {
-      headRef.current.rotation.y = Math.sin(t * 0.8) * 0.08;
-      headRef.current.rotation.x = Math.sin(t * 1.2) * 0.03;
+      const targetYaw = focusYaw + Math.sin(t * 0.8) * 0.06 * motion;
+      headRef.current.rotation.y = THREE.MathUtils.lerp(
+        headRef.current.rotation.y,
+        targetYaw,
+        reducedMotion ? 1 : Math.min(1, dt * 5.0),
+      );
+      headRef.current.rotation.x = Math.sin(t * 1.2) * 0.03 * motion;
     }
 
     // Continuous 3D orbiting energy rings
-    if (ring1Ref.current) {
+    if (ring1Ref.current && motion) {
       ring1Ref.current.rotation.x = t * 0.6;
       ring1Ref.current.rotation.y = t * 0.8;
     }
-    if (ring2Ref.current) {
+    if (ring2Ref.current && motion) {
       ring2Ref.current.rotation.y = -t * 0.7;
       ring2Ref.current.rotation.z = t * 0.5;
     }
 
     // Downward holographic projection cone pulse
     if (coneRef.current && isReady) {
-      coneRef.current.rotation.y = t * 0.35;
+      if (motion) coneRef.current.rotation.y = t * 0.35;
       const mat = coneRef.current.material as THREE.MeshBasicMaterial;
       if (mat) {
-        mat.opacity = 0.28 + Math.sin(t * 3.5) * 0.06;
+        mat.opacity = 0.22 + Math.sin(t * 3.5) * 0.05 * motion;
       }
     }
 
-    if (coreLightRef.current) {
-      coreLightRef.current.intensity = isReady ? (isThreat ? 5.5 : 4.0 + Math.sin(t * 2.5) * 0.8) : 0.8;
-    }
   });
 
   return (
@@ -76,11 +92,11 @@ export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
 
         {/* Tier 1 Glowing Outer Ring */}
         <mesh position={[0, 0.245, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[1.60, 1.68, 64]} />
+          <ringGeometry args={[1.60, 1.66, 64]} />
           <meshStandardMaterial
             color={glowColor}
             emissive={glowColor}
-            emissiveIntensity={3.5}
+            emissiveIntensity={1.65}
             toneMapped={false}
           />
         </mesh>
@@ -93,11 +109,11 @@ export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
 
         {/* Tier 2 Concentric Neon Ring */}
         <mesh position={[0, 0.425, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[1.20, 1.26, 64]} />
+          <ringGeometry args={[1.20, 1.25, 64]} />
           <meshStandardMaterial
             color={glowColor}
             emissive={glowColor}
-            emissiveIntensity={4.0}
+            emissiveIntensity={1.85}
             toneMapped={false}
           />
         </mesh>
@@ -108,13 +124,13 @@ export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
           <meshStandardMaterial color="#0a1a36" metalness={0.85} roughness={0.2} />
         </mesh>
 
-        {/* Glowing Center Projection Well Aperture */}
+        {/* Glowing Center Projection Well Aperture (restrained so it never blows out white) */}
         <mesh position={[0, 0.585, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.82, 48]} />
           <meshStandardMaterial
             color={glowColor}
             emissive={glowColor}
-            emissiveIntensity={3.2}
+            emissiveIntensity={1.35}
             toneMapped={false}
           />
         </mesh>
@@ -179,17 +195,7 @@ export const OrchestratorBot: React.FC<OrchestratorBotProps> = ({
           THE ORCHESTRATOR CHIBI BOT: LARGER, WHITE GLOSS, FLOATING (NO LEGS)
          ========================================================================= */}
       <group ref={groupRef} position={[0, 1.35, 0]}>
-        {/* Core Point Light Casting Radiance onto Surroundings */}
-        <pointLight
-          ref={coreLightRef}
-          color={glowColor}
-          intensity={4.0}
-          distance={6.0}
-          decay={2}
-          position={[0, 0, 0]}
-        />
-
-        {/* --- ORBITING ENERGY RINGS AROUND THE ORCHESTRATOR --- */}
+        {/* Orbiting energy rings (zero per-bot pointLight for 60fps on weak GPUs) */}
         <group ref={ring1Ref}>
           <mesh rotation={[Math.PI / 3, 0, 0]}>
             <torusGeometry args={[0.72, 0.016, 16, 64]} />

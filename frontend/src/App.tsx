@@ -26,6 +26,7 @@ import { LogsView } from './views/LogsView';
 import { SettingsView } from './views/SettingsView';
 
 import type { ReplayFlowItem, PolicyModel } from './types';
+import { INITIAL_COPILOT_STATE, type CopilotState } from './components/3d/agentStates';
 
 export const App: React.FC = () => {
   const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -45,6 +46,7 @@ export const App: React.FC = () => {
   const [isSubmissionsOpen, setIsSubmissionsOpen] = useState<boolean>(false);
   const [isUploadOpen, setIsUploadOpen] = useState<boolean>(false);
   const [isCopilotOpen, setIsCopilotOpen] = useState<boolean>(false);
+  const [copilotState, setCopilotState] = useState<CopilotState>(INITIAL_COPILOT_STATE);
   const [loading, setLoading] = useState<boolean>(true);
 
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -260,7 +262,7 @@ export const App: React.FC = () => {
                   {/* Top row fills the space above the bottom widgets; the deck stretches to the right column */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:min-h-[calc(100vh-18.6rem)]">
                     <div className="lg:col-span-7 2xl:col-span-8 min-w-0">
-                      <OrbitDeck currentFlow={currentFlow} />
+                      <OrbitDeck currentFlow={currentFlow} copilotState={copilotState} />
                     </div>
 
                     <div className="lg:col-span-5 2xl:col-span-4 min-w-0 flex flex-col gap-3">
@@ -381,6 +383,7 @@ export const App: React.FC = () => {
         isOpen={isCopilotOpen}
         onClose={() => setIsCopilotOpen(false)}
         currentFlow={currentFlow}
+        onCopilotStateChange={setCopilotState}
       />
     </div>
   );

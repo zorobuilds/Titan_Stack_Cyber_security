@@ -53,7 +53,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
         : currentFlow?.applied_policy_id
           ? `${blocked ? 'Blocked by' : 'Matched'} ${currentFlow.applied_policy_id}`
           : currentFlow
-            ? 'No action needed'
+            ? 'No rule triggered'
             : '---',
       color: a5?.policy_created || blocked ? 'text-rose-300 font-bold' : 'text-slate-300',
       latency: a5?.latency_ms,
@@ -83,7 +83,7 @@ export const AgentTraceWidget: React.FC<AgentTraceWidgetProps> = ({ currentFlow 
     <div className="rounded-xl cyber-panel p-3 shadow-lg border border-cyan-500/20 font-mono">
       <div className="flex items-center justify-between mb-2 whitespace-nowrap">
         <span className="text-[10px] uppercase tracking-wider text-cyan-400 font-bold">Agent Trace</span>
-        <span className="text-[10px] text-slate-400">Compute time per flow</span>
+        <span className="text-[10px] text-slate-400">Per-flow ms</span>
       </div>
 
       <ul className="space-y-1">

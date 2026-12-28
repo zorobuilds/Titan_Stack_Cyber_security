@@ -1,98 +1,230 @@
-import React, { Suspense, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { MeshReflectorMaterial } from '@react-three/drei';
-import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
-import { Bot } from './Bot';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+import {
+  Activity,
+  AlertTriangle,
+  Camera,
+  CheckCircle2,
+  Circle,
+  Compass,
+  Loader2,
+  PowerOff,
+  RotateCcw,
+  ShieldCheck,
+  SkipForward,
+  Zap,
+} from 'lucide-react';
+import type { ReplayFlowItem } from '../../types';
+import {
+  deriveAgentStates,
+  deriveOrchestratorStatus,
+  type AgentDisplayState,
+  type AgentId,
+  type CopilotState,
+} from './agentStates';
 import { OrchestratorBot } from './OrchestratorBot';
 import { CameraRig } from './CameraRig';
-import { CommandDeckEnvironment } from './CommandDeckEnvironment';
-import type { ReplayFlowItem } from '../../types';
-import { humanize } from '../../lib/format';
-import { Activity, Camera, Zap, RotateCcw, Compass } from 'lucide-react';
+import { SeatedWorkstation } from './SeatedWorkstation';
+import { CommandRoomBackdrop } from './CommandRoomBackdrop';
+import { createFloorTexture, createGlowDiscTexture, getAlertRingColor, getStatusAccent } from './workstationTextures';
 
-interface MultiBotDeckProps {
+export interface MultiBotDeckProps {
   currentFlow: ReplayFlowItem | null;
+  copilotState?: CopilotState | null;
 }
+
+interface DeskSlot {
+  id: AgentId;
+  pos: [number, number, number];
+  rotY: number;
+  scale: number;
+  phaseOffset: number;
+  conduitAngle: number;
+  conduitLen: number;
+}
+
+// True circular ring of radius R = 4.35 inside a glowing outer perimeter ring at R_OUTER = 5.85.
+// Offset by 22.5 deg so NO desk sits dead-center in front of or behind the central Orchestrator.
+// Middle track ring removed per feedback; workstations enlarged to scale 0.84.
+const RING_RADIUS = 4.35;
+const OUTER_RING_RADIUS = 6.05;
+const INNER_RING_RADIUS = 2.02;
+
+const ORDERED_IDS: readonly AgentId[] = ['A1', 'A2', 'A4', 'A5', 'A7', 'A8', 'A6', 'A3'];
+const RING_ANGLES_DEG: readonly number[] = [-157.5, -112.5, -67.5, -22.5, 22.5, 67.5, 112.5, 157.5];
+
+const RING_SLOTS: readonly DeskSlot[] = ORDERED_IDS.map((id, idx) => {
+  const rad = (RING_ANGLES_DEG[idx] * Math.PI) / 180;
+  const x = Math.sin(rad) * RING_RADIUS;
+  const z = Math.cos(rad) * RING_RADIUS;
+  // Softly angle each workstation toward the front viewer while preserving the circular silhouette
+  const rotY = Math.atan2(-x * 0.42, 11.5 - z);
+  return {
+    id,
+    pos: [x, 0, z],
+    rotY,
+    scale: 0.84,
+    phaseOffset: idx * 0.78,
+    conduitAngle: rad,
+    conduitLen: RING_RADIUS - 0.84,
+  };
+});
+
+const SLOT_BY_ID = new Map<AgentId, DeskSlot>(RING_SLOTS.map((s) => [s.id, s]));
+
+// Short crisp display names matching the original deck's wording
+const SHORT_LABEL: Record<AgentId, string> = {
+  A1: 'Threat',
+  A2: 'Anomaly',
+  A3: 'Fusion',
+  A4: 'Correlation',
+  A5: 'Defense',
+  A6: 'Drift',
+  A7: 'Guard',
+  A8: 'Copilot',
+};
+
+function renderStatusIcon(icon: AgentDisplayState['icon'], color: string) {
+  const cls = 'w-3.5 h-3.5 shrink-0';
+  switch (icon) {
+    case 'alert':
+      return <AlertTriangle className={cls} style={{ color }} />;
+    case 'protected':
+      return <ShieldCheck className={cls} style={{ color }} />;
+    case 'skip':
+      return <SkipForward className={cls} style={{ color }} />;
+    case 'work':
+      return <Loader2 className={`${cls} animate-spin`} style={{ color }} />;
+    case 'ok':
+      return <CheckCircle2 className={cls} style={{ color }} />;
+    case 'off':
+      return <PowerOff className={cls} style={{ color }} />;
+    default:
+      return <Circle className={cls} style={{ color }} />;
+  }
+}
+
+/** Animated glowing data pulse travelling from the central dais out along an active agent's conduit */
+const ConduitPulse: React.FC<{
+  slot: DeskSlot;
+  color: string;
+  active: boolean;
+  alert: boolean;
+  reducedMotion: boolean;
+}> = ({ slot, color, active, alert, reducedMotion }) => {
+  const dotRef = useRef<THREE.Mesh>(null);
+  useFrame((clock) => {
+    if (!dotRef.current || !active || reducedMotion) return;
+    const speed = alert ? 0.95 : 0.45;
+    const u = (clock.clock.getElapsedTime() * speed + slot.phaseOffset * 0.2) % 1.0;
+    const r = INNER_RING_RADIUS * 0.72 + u * (RING_RADIUS - INNER_RING_RADIUS * 0.72 - 0.68);
+    dotRef.current.position.set(
+      Math.sin(slot.conduitAngle) * r,
+      0.025,
+      Math.cos(slot.conduitAngle) * r,
+    );
+  });
+
+  if (!active || reducedMotion) return null;
+  return (
+    <mesh ref={dotRef} position={[0, 0.025, 0]}>
+      <sphereGeometry args={[alert ? 0.075 : 0.055, 10, 10]} />
+      <meshBasicMaterial color={color} toneMapped={false} />
+    </mesh>
+  );
+};
 
 export const MultiBotDeck: React.FC<MultiBotDeckProps> = ({
   currentFlow,
+  copilotState = null,
 }) => {
   const [controlsEnabled, setControlsEnabled] = useState(true);
   const [autoRotate, setAutoRotate] = useState(true);
   const [powered, setPowered] = useState(true);
   const [resetKey, setResetKey] = useState(0);
+  const [webglLost, setWebglLost] = useState(false);
+  const [activeWorkingIds, setActiveWorkingIds] = useState<ReadonlySet<AgentId> | undefined>(undefined);
+  const prevRecordIdRef = useRef<string | null>(null);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  );
 
-  // Extract agent results from currentFlow (Single source of truth)
-  const a1 = currentFlow?.agent1;
-  const a2 = currentFlow?.agent2;
-  const a3 = currentFlow?.agent3;
-  const a4 = currentFlow?.agent4;
-  const a5 = currentFlow?.agent5;
+  // Brief pipeline choreography (<=1.6s) when a new record_id arrives while not reduced-motion.
+  // Cancels all pending timers immediately on rapid flow change / reset / seek / unmount.
+  useEffect(() => {
+    const cancelTimers = () => {
+      timersRef.current.forEach((id) => clearTimeout(id));
+      timersRef.current = [];
+    };
+    const recId = currentFlow?.record_id ?? null;
+    if (recId === prevRecordIdRef.current) return;
+    prevRecordIdRef.current = recId;
+    cancelTimers();
 
-  // Bots stand by until a flow is loaded, or when switched off by the user
+    if (!powered || !recId || reducedMotion) {
+      return;
+    }
+
+    const stages: Array<[number, AgentId[]]> = [
+      [0, ['A1', 'A2', 'A6']],
+      [320, ['A3']],
+      [640, ['A4']],
+      [960, ['A7']],
+      [1200, ['A5']],
+      [1520, []],
+    ];
+    stages.forEach(([delay, ids]) => {
+      const t = setTimeout(() => {
+        setActiveWorkingIds(ids.length > 0 ? new Set<AgentId>(ids) : undefined);
+      }, delay);
+      timersRef.current.push(t);
+    });
+    return cancelTimers;
+  }, [currentFlow?.record_id, powered, reducedMotion]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const effectiveWorkingIds =
+    !powered || !currentFlow || reducedMotion ? undefined : activeWorkingIds;
+
+  const agentStates = useMemo(
+    () => deriveAgentStates(currentFlow, powered, copilotState, effectiveWorkingIds),
+    [currentFlow, powered, copilotState, effectiveWorkingIds],
+  );
+
+  const orch = useMemo(
+    () => deriveOrchestratorStatus(currentFlow, powered),
+    [currentFlow, powered],
+  );
+
+  const focusYaw = useMemo(() => {
+    const target =
+      agentStates.find((s) => s.status === 'alert') ??
+      agentStates.find((s) => s.status === 'working');
+    if (!target) return 0;
+    const slot = SLOT_BY_ID.get(target.id);
+    if (!slot) return 0;
+    return Math.atan2(slot.pos[0], slot.pos[2]) * 0.55;
+  }, [agentStates]);
+
+  const floorTex = useMemo(() => createFloorTexture(), []);
+  const glowTex = useMemo(() => createGlowDiscTexture(), []);
+  useEffect(() => () => {
+    floorTex.dispose();
+    glowTex.dispose();
+  }, [floorTex, glowTex]);
+
   const isReady = powered && Boolean(currentFlow);
-
-  // Threat triggers for red alert reaction
-  const isA1Threat = Boolean(a1?.predicted_class && a1.predicted_class !== 'BENIGN');
-  const isA2Threat = Boolean(a2?.is_anomaly);
-  const isA3Threat = Boolean(a3?.final_class && a3.final_class !== 'BENIGN');
-  const isA4Threat = Boolean(a4?.group_id && (a4.member_records?.length ?? 0) > 2);
-  const isA5Threat = Boolean(a5?.policy_created || currentFlow?.action === 'BLOCK');
-  const isOverallThreat = isA1Threat || isA3Threat || isA5Threat;
-
-  const blocked = currentFlow?.action === 'BLOCK';
-  const cards = [
-    {
-      id: 'A1',
-      name: 'Threat',
-      color: '#22d3ee',
-      alert: isA1Threat,
-      value: a1 ? a1.predicted_class : '---',
-      detail: a1 ? `${(a1.confidence * 100).toFixed(1)}% sure` : 'Waiting for a flow',
-    },
-    {
-      id: 'A2',
-      name: 'Anomaly',
-      color: '#34d399',
-      alert: isA2Threat,
-      value: a2 ? a2.anomaly_score.toFixed(2) : '---',
-      detail: a2 ? (a2.is_anomaly ? 'Above threshold' : 'Normal') : 'Waiting for a flow',
-    },
-    {
-      id: 'A3',
-      name: 'Fusion',
-      color: '#c084fc',
-      alert: isA3Threat,
-      value: a3 ? a3.final_class : '---',
-      detail: a3 ? humanize(a3.evidence_status) : 'Waiting for a flow',
-    },
-    {
-      id: 'A4',
-      name: 'Correlation',
-      color: '#fbbf24',
-      alert: isA4Threat,
-      value: blocked ? 'Skipped' : a4 ? (a4.group_id ?? humanize(a4.pattern_type)) : '---',
-      detail: blocked ? 'Flow already blocked' : a4 ? `${a4.member_records.length} related flow${a4.member_records.length === 1 ? '' : 's'}` : 'Waiting for a flow',
-    },
-    {
-      id: 'A5',
-      name: 'Defense',
-      color: '#fb7185',
-      alert: isA5Threat,
-      value: currentFlow ? (a5?.policy_created ? 'NEW RULE' : currentFlow.action) : '---',
-      detail: a5?.policy?.policy_id ?? (currentFlow?.applied_policy_id || (currentFlow ? 'No rule applied' : 'Waiting for a flow')),
-    },
-  ];
-
-  const orchStatus = !currentFlow
-    ? 'Waiting for a flow'
-    : blocked
-      ? `Blocked by ${currentFlow.applied_policy_id}`
-      : a5?.policy_created
-        ? `${a3?.final_class ?? 'Threat'} detected, rule ${a5.policy?.policy_id} created`
-        : isOverallThreat
-          ? `${a3?.final_class ?? 'Threat'} detected`
-          : 'Flow allowed';
 
   const controlClass =
     'px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 text-[11px] whitespace-nowrap transition-colors cursor-pointer';
@@ -100,21 +232,36 @@ export const MultiBotDeck: React.FC<MultiBotDeckProps> = ({
   const off = 'bg-slate-900/95 border-slate-700 text-slate-300';
 
   return (
-    <div className="h-full min-h-[440px] flex flex-col rounded-2xl overflow-hidden select-none shadow-2xl border border-cyan-500/30 bg-[#020612] font-mono">
-      {/* Title and scene controls */}
-      <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-cyan-500/20 bg-[#051124]">
+    <div className="h-full min-h-[480px] flex flex-col rounded-2xl overflow-hidden select-none shadow-2xl border border-cyan-500/30 bg-[#020612] font-mono">
+      {/* Title and scene controls (kept matching the original deck) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-cyan-500/20 bg-[#051124]">
         <div className="flex items-center gap-2 text-xs text-cyan-300 whitespace-nowrap min-w-0">
           <Activity className="w-3.5 h-3.5 shrink-0" />
           <span className="font-bold tracking-wide truncate">3D Command Deck</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <button onClick={() => setPowered((p) => !p)} aria-pressed={powered} className={`${controlClass} ${powered ? on : off}`} title="Wake or rest all bots">
+          <button
+            onClick={() => setPowered((p) => !p)}
+            aria-pressed={powered}
+            className={`${controlClass} ${powered ? on : off}`}
+            title="Wake or rest all bots"
+          >
             <Zap className="w-3.5 h-3.5" /> {powered ? 'Active' : 'Standby'}
           </button>
-          <button onClick={() => setAutoRotate((p) => !p)} aria-pressed={autoRotate} className={`${controlClass} ${autoRotate ? on : off}`} title="Slow camera sway">
+          <button
+            onClick={() => setAutoRotate((p) => !p)}
+            aria-pressed={autoRotate}
+            className={`${controlClass} ${autoRotate ? on : off}`}
+            title="Slow camera sway"
+          >
             <Compass className="w-3.5 h-3.5" /> Drift
           </button>
-          <button onClick={() => setControlsEnabled((p) => !p)} aria-pressed={controlsEnabled} className={`${controlClass} ${controlsEnabled ? on : off}`} title="Drag to orbit, scroll to zoom">
+          <button
+            onClick={() => setControlsEnabled((p) => !p)}
+            aria-pressed={controlsEnabled}
+            className={`${controlClass} ${controlsEnabled ? on : off}`}
+            title="Drag to orbit, scroll to zoom"
+          >
             <Camera className="w-3.5 h-3.5" /> Orbit
           </button>
           <button
@@ -130,178 +277,229 @@ export const MultiBotDeck: React.FC<MultiBotDeckProps> = ({
         </div>
       </div>
 
-      {/* Scene: text lives outside the canvas so nothing can overlap it */}
-      <div className="relative flex-1 min-h-0">
+      {/* Scene area */}
+      <div className="relative flex-1 min-h-[300px]">
         <div
           className={`absolute top-2.5 left-1/2 -translate-x-1/2 z-10 max-w-[92%] px-3 py-1 rounded-full border text-[11px] whitespace-nowrap truncate pointer-events-none ${
-            isOverallThreat ? 'bg-[#240810]/95 border-rose-500/60 text-rose-200' : 'bg-[#040e20]/95 border-cyan-400/50 text-cyan-200'
+            orch.isThreat
+              ? 'bg-[#240810]/95 border-rose-500/60 text-rose-200'
+              : 'bg-[#040e20]/95 border-cyan-400/50 text-cyan-200'
           }`}
         >
           <span className="font-bold">Orchestrator</span>
           <span className="text-slate-300"> {currentFlow?.record_id ?? ''}: </span>
-          {orchStatus}
+          {orch.text}
         </div>
-      <Canvas
-        camera={{ position: [0, 2.9, 7], fov: 43 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, toneMappingExposure: 1.22 }}
-        className="!absolute inset-0"
-      >
-        <Suspense fallback={null}>
 
-          {/* Sci-Fi Lighting Setup */}
-          <ambientLight intensity={1.2} color="#0a1936" />
-          <directionalLight
-            position={[6, 9, 7]}
-            intensity={2.6}
-            color="#38bdf8"
-            castShadow
-            shadow-mapSize-width={1024}
-            shadow-mapSize-height={1024}
-          />
-          <directionalLight position={[-6, 7, -4]} intensity={1.8} color="#a855f7" />
-          <pointLight position={[0, 4.0, 3.0]} intensity={2.0} color="#00f0ff" />
+        {webglLost ? (
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#040a16] text-slate-300 gap-2">
+            <AlertTriangle className="w-7 h-7 text-amber-400" />
+            <div className="text-sm font-bold text-white">3D view unavailable</div>
+            <div className="text-xs text-slate-400 max-w-sm">
+              WebGL is disabled or lost context. All 8 live agent results remain available in the grid below.
+            </div>
+          </div>
+        ) : (
+          <Canvas
+            camera={{ position: [0, 5.2, 13.8], fov: 42 }}
+            dpr={[1, 1.25]}
+            gl={{ antialias: true, powerPreference: 'high-performance', stencil: false, toneMappingExposure: 1.08 }}
+            onCreated={({ gl }) => {
+              const canvas = gl.domElement;
+              const onLost = (e: Event) => {
+                e.preventDefault();
+                setWebglLost(true);
+              };
+              const onRestored = () => setWebglLost(false);
+              canvas.addEventListener('webglcontextlost', onLost, false);
+              canvas.addEventListener('webglcontextrestored', onRestored, false);
+            }}
+            className="!absolute inset-0"
+          >
+            <color attach="background" args={['#050b16']} />
+            <fog attach="fog" args={['#050b16', 18, 34]} />
+            <Suspense fallback={null}>
+              {/* Clean 3-light rig (4x cheaper per pixel than 12 dynamic lights) */}
+              <hemisphereLight args={['#b8d4ff', '#111d32', 0.95]} />
+              <directionalLight position={[6, 10, 7]} intensity={2.0} color="#fff6eb" />
+              <directionalLight position={[-6, 7, -6]} intensity={1.35} color="#60a5fa" />
 
-          {/* =========================================================================
-              SCI-FI COMMAND ROOM ENVIRONMENT: SCREENS, WALLS, GLOBE, SPARKLES
-             ========================================================================= */}
-          <CommandDeckEnvironment />
+              {/* Curved CyberSentinel X Command Room Backdrop (walls, pillars, 3 displays) */}
+              <CommandRoomBackdrop isThreat={orch.isThreat} reducedMotion={reducedMotion} />
 
-          {/* =========================================================================
-              CENTRAL ORCHESTRATOR BOT (LARGER, WHITE GLOSS, FLOATING, ORBITING RINGS)
-             ========================================================================= */}
-          <group position={[0, 0, -0.4]}>
-            <OrchestratorBot
-              isThreat={isOverallThreat}
-              isReady={isReady}
-            />
-          </group>
+              {/* True Circular Operations Arena enclosing ALL 8 enlarged agents comfortably */}
+              <group position={[0, 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                {/* Inner ring around central Orchestrator dais */}
+                <mesh>
+                  <ringGeometry args={[INNER_RING_RADIUS - 0.03, INNER_RING_RADIUS + 0.03, 72]} />
+                  <meshBasicMaterial color={orch.isThreat ? '#dc2626' : '#0ea5e9'} transparent opacity={0.52} />
+                </mesh>
+                {/* Huge glowing outer perimeter ring framing the entire circle */}
+                <mesh>
+                  <ringGeometry args={[OUTER_RING_RADIUS - 0.045, OUTER_RING_RADIUS + 0.045, 112]} />
+                  <meshBasicMaterial color={orch.isThreat ? '#ef4444' : '#38bdf8'} toneMapped={false} />
+                </mesh>
+                {/* Soft zero-cost additive bloom ribbon under outer perimeter ring */}
+                <mesh position={[0, -0.002, 0]}>
+                  <ringGeometry args={[OUTER_RING_RADIUS - 0.34, OUTER_RING_RADIUS + 0.34, 96]} />
+                  <meshBasicMaterial
+                    color={orch.isThreat ? '#dc2626' : '#0ea5e9'}
+                    transparent
+                    opacity={0.22}
+                    blending={THREE.AdditiveBlending}
+                    depthWrite={false}
+                  />
+                </mesh>
+                {/* Soft additive hero glow under central Orchestrator dais */}
+                <mesh position={[0, 0.002, 0]}>
+                  <circleGeometry args={[3.4, 48]} />
+                  <meshBasicMaterial
+                    map={glowTex}
+                    color={orch.isThreat ? '#dc2626' : '#0ea5e9'}
+                    transparent
+                    opacity={0.48}
+                    blending={THREE.AdditiveBlending}
+                    depthWrite={false}
+                  />
+                </mesh>
+              </group>
 
-          {/* =========================================================================
-              FIVE AGENT CHIBI BOTS IN A SEMI-CIRCULAR ARC (Matches Image 1)
-             ========================================================================= */}
+              {/* Radial glowing conduits + live travelling data pulses in each agent's OWN color */}
+              {agentStates.map((st) => {
+                const slot = SLOT_BY_ID.get(st.id);
+                if (!slot) return null;
+                const [sx, , sz] = slot.pos;
+                const accent = getStatusAccent(st);
+                const alertColor = getAlertRingColor(st);
+                const active = st.status !== 'standby' && st.status !== 'skipped';
+                return (
+                  <React.Fragment key={`link-${st.id}`}>
+                    <mesh
+                      position={[sx * 0.44, 0.006, sz * 0.44]}
+                      rotation={[-Math.PI / 2, 0, slot.conduitAngle]}
+                    >
+                      <planeGeometry args={[0.05, slot.conduitLen]} />
+                      <meshBasicMaterial
+                        color={accent}
+                        transparent
+                        opacity={active ? 0.72 : 0.16}
+                      />
+                    </mesh>
+                    <ConduitPulse
+                      slot={slot}
+                      color={alertColor ?? accent}
+                      active={active}
+                      alert={Boolean(alertColor)}
+                      reducedMotion={reducedMotion}
+                    />
+                  </React.Fragment>
+                );
+              })}
 
-          {/* 1. AGENT 1: THREAT DETECTION (Blue/Cyan, Back-Left Wing) */}
-          <group position={[-1.85, 0, -0.2]} rotation={[0, 0.40, 0]}>
-            <Bot
-              color="#00f0ff"
-              scale={0.78}
-              variant="A1"
-              badgeLabel="A1"
-              isReady={isReady}
-              isThreat={isA1Threat}
-            />
-          </group>
+              {/* Central Floating Orchestrator Bot */}
+              <group position={[0, 0, 0]} scale={0.92}>
+                <OrchestratorBot
+                  isThreat={orch.isThreat}
+                  isReady={isReady}
+                  focusYaw={focusYaw}
+                  reducedMotion={reducedMotion}
+                />
+              </group>
 
-          {/* 2. AGENT 2: ANOMALY DETECTION (Teal/Green, Back-Right Wing) */}
-          <group position={[1.85, 0, -0.2]} rotation={[0, -0.40, 0]}>
-            <Bot
-              color="#10b981"
-              scale={0.78}
-              variant="A2"
-              badgeLabel="A2"
-              isReady={isReady}
-              isThreat={isA2Threat}
-            />
-          </group>
+              {/* All 8 Seated Workstations INSIDE the circle, each keeping its OWN unique colour */}
+              {agentStates.map((st) => {
+                const slot = SLOT_BY_ID.get(st.id);
+                if (!slot) return null;
+                return (
+                  <SeatedWorkstation
+                    key={st.id}
+                    state={st}
+                    position={slot.pos}
+                    rotation={[0, slot.rotY, 0]}
+                    scale={slot.scale}
+                    phaseOffset={slot.phaseOffset}
+                    reducedMotion={reducedMotion}
+                    showLabel
+                  />
+                );
+              })}
 
-          {/* 3. AGENT 3: EVIDENCE FUSION (Purple, Mid-Left Wing) */}
-          <group position={[-2.6, 0, 1.05]} rotation={[0, 0.35, 0]}>
-            <Bot
-              color="#a855f7"
-              scale={0.78}
-              variant="A3"
-              badgeLabel="A3"
-              isReady={isReady}
-              isThreat={isA3Threat}
-            />
-          </group>
+              {/* Fast single-pass radial floor (0 extra reflector scene renders!) */}
+              <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                <circleGeometry args={[12.5, 64]} />
+                <meshStandardMaterial
+                  map={floorTex}
+                  roughness={0.42}
+                  metalness={0.58}
+                />
+              </mesh>
 
-          {/* 4. AGENT 4: TEMPORAL CORRELATION (Amber/Gold, Center-Front) */}
-          <group position={[0, 0, 1.85]} rotation={[0, 0, 0]}>
-            <Bot
-              color="#f59e0b"
-              scale={0.78}
-              variant="A4"
-              badgeLabel="A4"
-              isReady={isReady}
-              isThreat={isA4Threat}
-            />
-          </group>
-
-          {/* 5. AGENT 5: ADAPTIVE DEFENSE (Red, Mid-Right Wing) */}
-          <group position={[2.6, 0, 1.05]} rotation={[0, -0.35, 0]}>
-            <Bot
-              color="#f43f5e"
-              scale={0.78}
-              variant="A5"
-              badgeLabel="A5"
-              isReady={isReady}
-              isThreat={isA5Threat}
-            />
-          </group>
-
-          {/* =========================================================================
-              DARK GLOSSY REFLECTIVE FLOOR (MeshReflectorMaterial)
-             ========================================================================= */}
-          <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-            <planeGeometry args={[22, 22]} />
-            <MeshReflectorMaterial
-              blur={[300, 100]}
-              resolution={1024}
-              mirror={0.65}
-              mixBlur={1.0}
-              mixStrength={1.6}
-              roughness={0.22}
-              depthScale={1.2}
-              minDepthThreshold={0.4}
-              maxDepthThreshold={1.4}
-              color="#050c18"
-              metalness={0.85}
-            />
-          </mesh>
-
-          <CameraRig
-            enabled={controlsEnabled}
-            drift={autoRotate}
-            resetKey={resetKey}
-            onUserMove={() => setAutoRotate(false)}
-          />
-
-          {/* =========================================================================
-              POSTPROCESSING: BLOOM & SUBTLE VIGNETTE
-             ========================================================================= */}
-          <EffectComposer>
-            <Bloom
-              luminanceThreshold={0.35}
-              luminanceSmoothing={0.85}
-              intensity={1.2}
-              mipmapBlur
-            />
-            <Vignette eskil={false} offset={0.12} darkness={0.65} />
-          </EffectComposer>
-        </Suspense>
-      </Canvas>
+              <CameraRig
+                enabled={controlsEnabled}
+                drift={autoRotate && !reducedMotion}
+                resetKey={resetKey}
+                onUserMove={() => setAutoRotate(false)}
+              />
+            </Suspense>
+          </Canvas>
+        )}
+        {/* Zero-GPU-cost soft CSS vignette overlay replacing EffectComposer */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse at center, transparent 58%, rgba(2,6,18,0.52) 100%)' }}
+        />
       </div>
 
-      {/* Agent results for the current flow */}
-      <ul className="grid grid-cols-5 gap-px bg-cyan-500/20 border-t border-cyan-500/20">
-        {cards.map((c) => (
-          <li key={c.id} className={`px-2.5 py-2 min-w-0 ${c.alert ? 'bg-[#1c0912]' : 'bg-[#051124]'}`}>
-            <div className="flex items-center gap-1.5 text-[11px] whitespace-nowrap">
-              <span className="font-black" style={{ color: c.color }}>
-                {c.id}
-              </span>
-              <span className="text-slate-300 truncate">{c.name}</span>
-            </div>
-            <div className={`mt-0.5 text-[13px] font-bold truncate ${c.alert ? 'text-rose-300' : 'text-white'}`} title={c.value}>
-              {c.value}
-            </div>
-            <div className="text-[10px] text-slate-400 truncate" title={c.detail}>
-              {c.detail}
-            </div>
-          </li>
-        ))}
+      {/* 8 Agent result cards (clean original wording & tone, 4x2 grid) */}
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-cyan-500/20 border-t border-cyan-500/20">
+        {agentStates.map((c) => {
+          const alertColor = getAlertRingColor(c);
+          const isRedAlert = c.status === 'alert' && !c.isProtected;
+          const isAmber = Boolean(c.isProtected);
+          const isSkipped = c.status === 'skipped';
+          return (
+            <li
+              key={c.id}
+              className={`px-2.5 py-2 min-w-0 ${
+                isRedAlert
+                  ? 'bg-[#1c0912]'
+                  : isAmber
+                    ? 'bg-[#1d1406]'
+                    : isSkipped
+                      ? 'bg-[#09111f]'
+                      : 'bg-[#051124]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-1 text-[11px] whitespace-nowrap">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="font-black" style={{ color: c.color }}>
+                    {c.id}
+                  </span>
+                  <span className="text-slate-300 truncate">{SHORT_LABEL[c.id]}</span>
+                </div>
+                {renderStatusIcon(c.icon, alertColor ?? getStatusAccent(c))}
+              </div>
+              <div
+                className={`mt-0.5 text-[13px] font-bold truncate ${
+                  isRedAlert
+                    ? 'text-rose-300'
+                    : isAmber
+                      ? 'text-amber-300'
+                      : isSkipped
+                        ? 'text-slate-400'
+                        : 'text-white'
+                }`}
+                title={c.line1}
+              >
+                {c.status === 'skipped' ? 'Skipped' : c.line1}
+              </div>
+              <div className="text-[10px] text-slate-400 truncate" title={c.line2}>
+                {c.status === 'skipped' ? `Blocked · ${c.line2}` : c.line2}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

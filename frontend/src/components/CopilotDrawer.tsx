@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Bot, Send, ShieldAlert, Terminal, X, Sparkles } from 'lucide-react';
 import type { ReplayFlowItem } from '../types';
+import type { CopilotState } from './3d/agentStates';
 
 export interface CopilotIncidentBrief {
   arbitrated_verdict: string;
@@ -22,6 +23,7 @@ interface CopilotDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   currentFlow: ReplayFlowItem | null;
+  onCopilotStateChange?: (state: CopilotState) => void;
 }
 
 interface ChatMessage {
@@ -35,6 +37,7 @@ export const CopilotDrawer: React.FC<CopilotDrawerProps> = ({
   isOpen,
   onClose,
   currentFlow,
+  onCopilotStateChange,
 }) => {
   const [question, setQuestion] = useState('');
   const [loading, setLoading] = useState(false);
@@ -51,6 +54,13 @@ export const CopilotDrawer: React.FC<CopilotDrawerProps> = ({
   const runCopilot = async (payload: { record_id?: string; question?: string; max_seq?: number }, userLabel: string) => {
     setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', text: userLabel }]);
     setLoading(true);
+    onCopilotStateChange?.({
+      loading: true,
+      recordId: payload.record_id ?? null,
+      severity: null,
+      mitreTechniqueId: null,
+      error: null,
+    });
     try {
       const res = await fetch('/api/copilot/analyze', {
         method: 'POST',
@@ -62,6 +72,13 @@ export const CopilotDrawer: React.FC<CopilotDrawerProps> = ({
         throw new Error(data.detail || 'Copilot analysis failed');
       }
       const incident = data.incident as CopilotIncidentBrief | undefined;
+      onCopilotStateChange?.({
+        loading: false,
+        recordId: payload.record_id ?? data.record_id ?? null,
+        severity: incident?.severity ?? null,
+        mitreTechniqueId: incident?.mitre_technique_id ?? null,
+        error: null,
+      });
       const answerText =
         data.answer ||
         incident?.root_cause_summary ||
@@ -76,12 +93,20 @@ export const CopilotDrawer: React.FC<CopilotDrawerProps> = ({
         },
       ]);
     } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to reach offline Copilot.';
+      onCopilotStateChange?.({
+        loading: false,
+        recordId: payload.record_id ?? null,
+        severity: null,
+        mitreTechniqueId: null,
+        error: msg,
+      });
       setMessages((prev) => [
         ...prev,
         {
           id: `e-${Date.now()}`,
           role: 'assistant',
-          text: err instanceof Error ? err.message : 'Unable to reach offline Copilot.',
+          text: msg,
         },
       ]);
     } finally {

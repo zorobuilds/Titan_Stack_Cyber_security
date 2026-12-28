@@ -157,7 +157,7 @@ export const ChronologicalTimeline: React.FC<ChronologicalTimelineProps> = ({
       </div>
 
       <p className="text-[10px] font-mono text-slate-400 pt-1.5 border-t border-cyan-500/10 truncate">
-        Queued flows stay hidden until scanned.
+        Future flows remain hidden until reached.
       </p>
     </div>
   );

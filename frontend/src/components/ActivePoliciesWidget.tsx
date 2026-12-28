@@ -37,7 +37,7 @@ export const ActivePoliciesWidget: React.FC<ActivePoliciesWidgetProps> = ({
       </div>
 
       {shown.length === 0 ? (
-        <p className="min-h-[3.9rem] flex items-center justify-center text-[11px] text-slate-400">No blocking rules yet at this point in the replay.</p>
+        <p className="min-h-[3.9rem] flex items-center justify-center text-[11px] text-slate-400">No active rules yet.</p>
       ) : (
         <ul className="space-y-1 min-h-[3.9rem]">
           {shown.map(({ policy, phase, flowsLeft }, i) => (
